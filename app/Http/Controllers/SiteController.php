@@ -275,7 +275,7 @@ class SiteController extends Controller
                 $urls[] = [url('/recepti/'.$p->slug), '0.7', $p->updated_at?->toDateString()];
             }
         }
-        foreach (['o-nama', 'kontakt', 'privatnost'] as $s) {
+        foreach (['o-nama', 'kontakt', 'oglasavanje', 'privatnost'] as $s) {
             $urls[] = [url('/'.$s), '0.3', null];
         }
 

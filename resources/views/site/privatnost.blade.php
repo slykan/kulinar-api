@@ -30,6 +30,12 @@
             a više o tome pročitaj na <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">policies.google.com</a>.
             Kalkulatori rade u tvom pregledniku — upisane količine ne šalju se nikamo.
         </p>
+        <p>
+            Uz to na dnu stranica prikazujemo i vlastite bannere oglašivača, označene s „Oglas“, te naš banner
+            „Oglašavajte se na Kulinaru“. Oni ne koriste kolačiće za praćenje. Brojimo samo koliko su puta prikazani i
+            kliknuti, zbirno po danu i mjestu na stranici, bez podataka o tome tko ih je vidio. Klik na oglas vodi na
+            stranicu oglašivača, na koju se primjenjuju njegova pravila.
+        </p>
 
         <h2>5. Kome dajemo podatke</h2>
         <p>Podatke ne prodajemo. Koristimo pružatelje usluga koji ih obrađuju po našem nalogu: hosting poslužitelja, Cloudflare (zaštita i dostava sadržaja) i Google (prijava putem Google računa, oglasi).</p>

@@ -15,6 +15,9 @@ Route::get('/vodici/{slug}', [SiteController::class, 'vodic'])->name('vodic');
 Route::view('/o-nama', 'site.o-nama')->name('o-nama');
 Route::view('/kontakt', 'site.kontakt')->name('kontakt');
 Route::view('/privatnost', 'site.privatnost')->name('privatnost');
+Route::view('/oglasavanje', 'site.oglasavanje')->name('oglasavanje');
+Route::post('/oglas/{oglas}/{mjesto}/prikaz', [\App\Http\Controllers\OglasController::class, 'prikaz'])->where('oglas', '[a-z0-9-]+')->name('oglas.prikaz');
+Route::get('/oglas/{oglas}/{mjesto}/klik', [\App\Http\Controllers\OglasController::class, 'klik'])->where('oglas', '[a-z0-9-]+')->name('oglas.klik');
 Route::get('/sitemap.xml', [SiteController::class, 'sitemap'])->name('sitemap');
 
 // Stare putanje Flutter weba -> nove stranice / aplikacija

@@ -142,6 +142,7 @@
 <main>
     <div class="wrap {{ $narrow ?? false ? 'narrow' : '' }}">
         @yield('content')
+        @include('site._oglas', ['mjesto' => $oglasMjesto ?? ($nav ?? (request()->routeIs('home') ? 'naslovna' : null))])
     </div>
 </main>
 
@@ -170,6 +171,7 @@
                 <li><a href="/app/">Aplikacija</a></li>
                 <li><a href="/o-nama">O nama</a></li>
                 <li><a href="/kontakt">Kontakt</a></li>
+                <li><a href="/oglasavanje">Oglašavanje</a></li>
                 <li><a href="/privatnost">Privatnost</a></li>
             </ul></div>
         </div>

@@ -13,6 +13,8 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->prepend(\App\Http\Middleware\TokenFromQuery::class);
+        // Brojanje prikaza oglasa (samo zbirni brojač, ograničen po IP-u) ne treba sesiju ni CSRF token.
+        $middleware->validateCsrfTokens(except: ['oglas/*']);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
