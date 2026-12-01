@@ -1,0 +1,282 @@
+# kategorija|hr naziv|USDA opis (točno)
+Kruh i žitarice|Bijeli kruh|Bread, white, commercially prepared (includes soft bread crumbs)
+Kruh i žitarice|Miješani kruh s više žitarica|Bread, multi-grain (includes whole-grain)
+Kruh i žitarice|Integralni kruh|Bread, whole-wheat, commercially prepared
+Kruh i žitarice|Raženi kruh|Bread, rye
+Kruh i žitarice|Tost, prepečen|Bread, white, commercially prepared, toasted
+Kruh i žitarice|Krušne mrvice|Bread, crumbs, dry, grated, plain
+Kruh i žitarice|Pšenično brašno, glatko|Wheat flour, white, all-purpose, enriched, bleached
+Kruh i žitarice|Integralno pšenično brašno|Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)
+Kruh i žitarice|Raženo brašno|Rye flour, dark
+Kruh i žitarice|Kukuruzno brašno / palenta|Cornmeal, whole-grain, yellow
+Kruh i žitarice|Zobene pahuljice|Cereals, oats, regular and quick, not fortified, dry
+Kruh i žitarice|Kukuruzne pahuljice|Cereals ready-to-eat, RALSTON Corn Flakes
+Kruh i žitarice|Granola / zapečeni musli|Cereals ready-to-eat, granola, homemade
+Kruh i žitarice|Griz|Semolina, enriched
+Kruh i žitarice|Ječam, oljušteni|Barley, pearled, raw
+Kruh i žitarice|Heljda|Buckwheat
+Kruh i žitarice|Proso|Millet, raw
+Kruh i žitarice|Kvinoja|Quinoa, uncooked
+Kruh i žitarice|Kus-kus|Couscous, dry
+Kruh i žitarice|Bulgur|Bulgur, dry
+Kruh i žitarice|Lisnato tijesto za pite (kore)|Phyllo dough
+Kruh i žitarice|Kokice|Snacks, popcorn, air-popped
+Kruh i žitarice|Slani štapići / pereci|Snacks, pretzels, hard, plain, salted
+Kruh i žitarice|Krekeri|Crackers, standard snack-type, regular
+Kruh i žitarice|Čips od krumpira|Snacks, potato chips, plain, salted
+Kruh i žitarice|Rižini krekeri|Snacks, rice cracker brown rice, plain
+Tjestenina i riža|Tjestenina, suha|Pasta, dry, enriched
+Tjestenina i riža|Tjestenina, kuhana|Pasta, cooked, enriched, without added salt
+Tjestenina i riža|Integralna tjestenina, kuhana|Pasta, whole-wheat, cooked (Includes foods for USDA's Food Distribution Program)
+Tjestenina i riža|Jaja tjestenina (rezanci), kuhana|Noodles, egg, enriched, cooked
+Tjestenina i riža|Bijela riža, sirova|Rice, white, long-grain, regular, raw, enriched
+Tjestenina i riža|Bijela riža, kuhana|Rice, white, long-grain, regular, enriched, cooked
+Tjestenina i riža|Smeđa riža, sirova|Rice, brown, long-grain, raw (Includes foods for USDA's Food Distribution Program)
+Tjestenina i riža|Smeđa riža, kuhana|Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)
+Povrće|Krumpir, sirovi|Potatoes, flesh and skin, raw
+Povrće|Krumpir, kuhani|Potatoes, boiled, cooked without skin, flesh, without salt
+Povrće|Krumpir, pečeni|Potatoes, baked, flesh and skin, without salt
+Povrće|Pomfrit iz pećnice|Potatoes, french fried, steak fries, salt added in processing, frozen, oven-heated
+Povrće|Pire krumpir s mlijekom i maslacem|Potatoes, mashed, home-prepared, whole milk and butter added
+Povrće|Batat|Sweet potato, raw, unprepared (Includes foods for USDA's Food Distribution Program)
+Povrće|Mrkva|Carrots, raw
+Povrće|Crveni luk|Onions, raw
+Povrće|Češnjak|Garlic, raw
+Povrće|Poriluk|Leeks, (bulb and lower leaf-portion), raw
+Povrće|Rajčica|Tomatoes, red, ripe, raw, year round average
+Povrće|Krastavac|Cucumber, with peel, raw
+Povrće|Paprika babura, zelena|Peppers, sweet, green, raw
+Povrće|Paprika, crvena|Peppers, sweet, red, raw
+Povrće|Ljuta papričica|Peppers, hot chili, red, raw
+Povrće|Tikvica|Squash, summer, zucchini, includes skin, raw
+Povrće|Patlidžan|Eggplant, raw
+Povrće|Bundeva|Pumpkin, raw
+Povrće|Bijeli kupus|Cabbage, raw
+Povrće|Crveni kupus|Cabbage, red, raw
+Povrće|Kiseli kupus|Sauerkraut, canned, solids and liquids
+Povrće|Kelj|Cabbage, savoy, raw
+Povrće|Prokulice|Brussels sprouts, raw
+Povrće|Cvjetača|Cauliflower, raw
+Povrće|Brokula|Broccoli, raw
+Povrće|Špinat|Spinach, raw
+Povrće|Blitva|Chard, swiss, raw
+Povrće|Zelena salata|Lettuce, green leaf, raw
+Povrće|Rikola|Arugula, raw
+Povrće|Cikla|Beets, raw
+Povrće|Celer, korijen|Celeriac, raw
+Povrće|Celer, stabljika|Celery, raw
+Povrće|Peršin, list|Parsley, fresh
+Povrće|Pastrnjak|Parsnips, raw
+Povrće|Rotkvica|Radishes, raw
+Povrće|Hren, pripremljeni|Horseradish, prepared
+Povrće|Šparoge|Asparagus, raw
+Povrće|Mahune|Beans, snap, green, raw
+Povrće|Grašak, svježi|Peas, green, raw
+Povrće|Kukuruz šećerac|Corn, sweet, yellow, raw
+Povrće|Šampinjoni|Mushrooms, white, raw
+Povrće|Masline, zelene|Olives, pickled, canned or bottled, green
+Povrće|Masline, crne|Olives, ripe, canned (small-extra large)
+Povrće|Kiseli krastavci|Pickles, cucumber, dill or kosher dill
+Povrće|Koncentrat rajčice|Tomato products, canned, paste, without salt added (Includes foods for USDA's Food Distribution Program)
+Povrće|Pasirana rajčica|Tomato products, canned, puree, without salt added
+Voće|Jabuka|Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)
+Voće|Kruška|Pears, raw
+Voće|Banana|Bananas, raw
+Voće|Naranča|Oranges, raw, all commercial varieties
+Voće|Mandarina|Tangerines, (mandarin oranges), raw
+Voće|Limun|Lemons, raw, without peel
+Voće|Grejp|Grapefruit, raw, pink and red, all areas
+Voće|Grožđe|Grapes, red or green (European type, such as Thompson seedless), raw
+Voće|Jagode|Strawberries, raw
+Voće|Maline|Raspberries, raw
+Voće|Kupine|Blackberries, raw
+Voće|Borovnice|Blueberries, raw
+Voće|Trešnje|Cherries, sweet, raw
+Voće|Višnje|Cherries, sour, red, raw
+Voće|Šljive|Plums, raw
+Voće|Marelice|Apricots, raw
+Voće|Breskve|Peaches, yellow, raw
+Voće|Nektarine|Nectarines, raw
+Voće|Lubenica|Watermelon, raw
+Voće|Dinja|Melons, cantaloupe, raw
+Voće|Ananas|Pineapple, raw, all varieties
+Voće|Kivi|Kiwifruit, green, raw
+Voće|Mango|Mangos, raw
+Voće|Smokve, svježe|Figs, raw
+Voće|Smokve, suhe|Figs, dried, uncooked
+Voće|Šipak (nar)|Pomegranates, raw
+Voće|Dunja|Quinces, raw
+Voće|Kaki jabuka|Persimmons, japanese, raw
+Voće|Avokado|Avocados, raw, all commercial varieties
+Voće|Datulje|Dates, medjool
+Voće|Suhe šljive|Plums, dried (prunes), uncooked
+Voće|Grožđice|Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program)
+Voće|Suhe marelice|Apricots, dried, sulfured, uncooked
+Voće|Brusnice, sušene, zaslađene|Cranberries, dried, sweetened (Includes foods for USDA's Food Distribution Program)
+Orašasti plodovi i sjemenke|Orasi|Nuts, walnuts, english
+Orašasti plodovi i sjemenke|Lješnjaci|Nuts, hazelnuts or filberts
+Orašasti plodovi i sjemenke|Bademi|Nuts, almonds
+Orašasti plodovi i sjemenke|Kikiriki|Peanuts, all types, raw
+Orašasti plodovi i sjemenke|Kikiriki maslac|Peanut butter, smooth style, without salt
+Orašasti plodovi i sjemenke|Indijski oraščići|Nuts, cashew nuts, raw
+Orašasti plodovi i sjemenke|Pistacije|Nuts, pistachio nuts, raw
+Orašasti plodovi i sjemenke|Kesteni, pečeni|Nuts, chestnuts, european, roasted
+Orašasti plodovi i sjemenke|Kokos, ribani|Nuts, coconut meat, dried (desiccated), not sweetened
+Orašasti plodovi i sjemenke|Sjemenke suncokreta|Seeds, sunflower seed kernels, dried
+Orašasti plodovi i sjemenke|Sjemenke bundeve|Seeds, pumpkin and squash seed kernels, dried
+Orašasti plodovi i sjemenke|Laneno sjeme|Seeds, flaxseed
+Orašasti plodovi i sjemenke|Chia sjemenke|Seeds, chia seeds, dried
+Orašasti plodovi i sjemenke|Sezam|Seeds, sesame seeds, whole, dried
+Orašasti plodovi i sjemenke|Mak|Spices, poppy seed
+Mahunarke|Grah, suhi|Beans, kidney, all types, mature seeds, raw
+Mahunarke|Grah, kuhani|Beans, kidney, all types, mature seeds, cooked, boiled, without salt
+Mahunarke|Bijeli grah, kuhani|Beans, white, mature seeds, cooked, boiled, without salt
+Mahunarke|Leća, suha|Lentils, raw
+Mahunarke|Leća, kuhana|Lentils, mature seeds, cooked, boiled, without salt
+Mahunarke|Slanutak, suhi|Chickpeas (garbanzo beans, bengal gram), mature seeds, raw
+Mahunarke|Slanutak, kuhani|Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt
+Mahunarke|Grašak, suhi lomljeni|Peas, green, split, mature seeds, raw
+Mahunarke|Soja, zrno|Soybeans, mature seeds, raw
+Mahunarke|Tofu|Tofu, raw, firm, prepared with calcium sulfate
+Mahunarke|Humus|Hummus, commercial
+Meso|Svinjski but, sirovi|Pork, fresh, leg (ham), whole, separable lean and fat, raw
+Meso|Svinjska lopatica / vrat, sirovo|Pork, fresh, shoulder, whole, separable lean and fat, raw
+Meso|Svinjska pečenica / kare, sirovo|Pork, fresh, loin, whole, separable lean and fat, raw
+Meso|Svinjska rebra, sirova|Pork, fresh, spareribs, separable lean and fat, raw
+Meso|Svinjska potrbušina, sirova|Pork, fresh, belly, raw
+Meso|Mljeveno svinjsko meso, sirovo|Pork, fresh, ground, raw
+Meso|Svinjska mast|Lard
+Meso|Juneći ramstek / but, sirovo|Beef, round, top round, steak, separable lean and fat, trimmed to 1/8" fat, all grades, raw
+Meso|Mljevena junetina 15 % masti, sirova|Beef, ground, 85% lean meat / 15% fat, raw (Includes foods for USDA's Food Distribution Program)
+Meso|Teletina, but, sirovo|Veal, leg (top round), separable lean and fat, raw
+Meso|Janjetina, sirova|Lamb, composite of trimmed retail cuts, separable lean and fat, trimmed to 1/8" fat, choice, raw
+Meso|Pileća prsa bez kože, sirova|Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw
+Meso|Pileća prsa, pečena|Chicken, broilers or fryers, breast, meat only, cooked, roasted
+Meso|Pileći batak s kožom, sirovi|Chicken, broilers or fryers, drumstick, meat and skin, raw
+Meso|Pileća krilca, sirova|Chicken, broilers or fryers, wing, meat and skin, raw
+Meso|Cijelo pile s kožom, sirovo|Chicken, broilers or fryers, meat and skin, raw
+Meso|Pureća prsa, sirova|Turkey, whole, breast, meat only, raw
+Meso|Patka s kožom, sirova|Duck, domesticated, meat and skin, raw
+Meso|Guska s kožom, sirova|Goose, domesticated, meat and skin, raw
+Meso|Zec, sirovo|Game meat, rabbit, domesticated, composite of cuts, raw
+Meso|Jelen / srna, sirovo|Game meat, deer, raw
+Meso|Divlja svinja, sirovo|Game meat, boar, wild, raw
+Meso|Pileća jetrica, sirova|Chicken, liver, all classes, raw
+Meso|Svinjska jetra, sirova|Pork, fresh, variety meats and by-products, liver, raw
+Meso|Tripice, sirove|Beef, variety meats and by-products, tripe, raw
+Mesne prerađevine|Šunka, narezak|Ham, sliced, regular (approximately 11% fat)
+Mesne prerađevine|Dimljena šunka (but), sirova|Pork, cured, ham, whole, separable lean and fat, unheated
+Mesne prerađevine|Slanina, dimljena|Pork, cured, bacon, unprepared
+Mesne prerađevine|Slanina, pečena|Pork, cured, bacon, cooked, baked
+Mesne prerađevine|Salama, suha|Salami, dry or hard, pork
+Mesne prerađevine|Suha kobasica s paprikom (tip pepperoni)|Pepperoni, beef and pork, sliced
+Mesne prerađevine|Svježa svinjska kobasica|Pork sausage, link/patty, unprepared
+Mesne prerađevine|Hrenovke, svinjske|Frankfurter, pork
+Mesne prerađevine|Pileće hrenovke|Frankfurter, chicken
+Mesne prerađevine|Jetrena pašteta|Pate, liver, not specified, canned
+Mesne prerađevine|Mortadela / parizer|Bologna, pork
+Mesne prerađevine|Čvarci|Snacks, pork skins, plain
+Riba i plodovi mora|Bakalar / oslić, sirovi|Fish, cod, Atlantic, raw
+Riba i plodovi mora|Bakalar, sušen i soljen|Fish, cod, Atlantic, dried and salted
+Riba i plodovi mora|Losos, sirovi|Fish, salmon, Atlantic, farmed, raw
+Riba i plodovi mora|Pastrva, sirova|Fish, trout, rainbow, farmed, raw
+Riba i plodovi mora|Šaran, sirovi|Fish, carp, raw
+Riba i plodovi mora|Som, sirovi|Fish, catfish, channel, wild, raw
+Riba i plodovi mora|Smuđ, sirovi|Fish, pike, walleye, raw
+Riba i plodovi mora|Štuka, sirova|Fish, pike, northern, raw
+Riba i plodovi mora|Srdele u umaku od rajčice (konzerva)|Fish, sardine, Pacific, canned in tomato sauce, drained solids with bone
+Riba i plodovi mora|Srdele u ulju (konzerva)|Fish, sardine, Atlantic, canned in oil, drained solids with bone
+Riba i plodovi mora|Tuna u ulju (konzerva)|Fish, tuna, light, canned in oil, drained solids
+Riba i plodovi mora|Tuna u vlastitom soku (konzerva)|Fish, tuna, light, canned in water, without salt, drained solids
+Riba i plodovi mora|Skuša, sirova|Fish, mackerel, Atlantic, raw
+Riba i plodovi mora|Brancin, sirovi|Fish, sea bass, mixed species, raw
+Riba i plodovi mora|Inćuni, svježi|Fish, anchovy, european, raw
+Riba i plodovi mora|Lignje, sirove|Mollusks, squid, mixed species, raw
+Riba i plodovi mora|Hobotnica, sirova|Mollusks, octopus, common, raw
+Riba i plodovi mora|Dagnje, sirove|Mollusks, mussel, blue, raw
+Riba i plodovi mora|Kozice / škampi, sirovi|Crustaceans, shrimp, raw
+Jaja i mliječni proizvodi|Jaje, cijelo|Egg, whole, raw, fresh
+Jaja i mliječni proizvodi|Bjelanjak|Egg, white, raw, fresh
+Jaja i mliječni proizvodi|Žumanjak|Egg, yolk, raw, fresh
+Jaja i mliječni proizvodi|Mlijeko 3,2 %|Milk, whole, 3.25% milkfat, with added vitamin D
+Jaja i mliječni proizvodi|Mlijeko 2 %|Milk, reduced fat, fluid, 2% milkfat, with added vitamin A and vitamin D
+Jaja i mliječni proizvodi|Mlijeko 1 %|Milk, lowfat, fluid, 1% milkfat, with added vitamin A and vitamin D
+Jaja i mliječni proizvodi|Jogurt, punomasni|Yogurt, plain, whole milk
+Jaja i mliječni proizvodi|Grčki jogurt|Yogurt, Greek, plain, whole milk
+Jaja i mliječni proizvodi|Kefir, posni|Kefir, lowfat, plain, LIFEWAY
+Jaja i mliječni proizvodi|Kiselo vrhnje|Cream, sour, cultured
+Jaja i mliječni proizvodi|Slatko vrhnje za šlag|Cream, fluid, heavy whipping
+Jaja i mliječni proizvodi|Svježi kravlji sir, posni|Cheese, cottage, lowfat, 2% milkfat
+Jaja i mliječni proizvodi|Svježi kravlji sir, punomasni|Cheese, cottage, creamed, large or small curd
+Jaja i mliječni proizvodi|Krem sir|Cheese, cream
+Jaja i mliječni proizvodi|Gauda|Cheese, gouda
+Jaja i mliječni proizvodi|Edamer|Cheese, edam
+Jaja i mliječni proizvodi|Ementaler|Cheese, swiss
+Jaja i mliječni proizvodi|Parmezan|Cheese, parmesan, hard
+Jaja i mliječni proizvodi|Mozzarella|Cheese, mozzarella, whole milk
+Jaja i mliječni proizvodi|Feta|Cheese, feta
+Jaja i mliječni proizvodi|Topljeni sir|Cheese, pasteurized process, American, fortified with vitamin D
+Jaja i mliječni proizvodi|Maslac|Butter, without salt
+Jaja i mliječni proizvodi|Sladoled od vanilije|Ice creams, vanilla
+Masti i ulja|Suncokretovo ulje|Oil, sunflower, linoleic, (approx. 65%)
+Masti i ulja|Maslinovo ulje|Oil, olive, salad or cooking
+Masti i ulja|Kokosovo ulje|Oil, coconut
+Masti i ulja|Margarin|Margarine, regular, 80% fat, composite, stick, with salt
+Masti i ulja|Majoneza|Salad dressing, mayonnaise, regular
+Slatko|Šećer, bijeli|Sugars, granulated
+Slatko|Šećer u prahu|Sugars, powdered
+Slatko|Smeđi šećer|Sugars, brown
+Slatko|Med|Honey
+Slatko|Džem / pekmez|Jams and preserves
+Slatko|Čokoladni namaz s lješnjacima|Chocolate-flavored hazelnut spread
+Slatko|Mliječna čokolada|Candies, milk chocolate
+Slatko|Tamna čokolada 70–85 %|Chocolate, dark, 70-85% cacao solids
+Slatko|Kakao prah, nezaslađeni|Cocoa, dry powder, unsweetened
+Slatko|Keksi s maslacem|Cookies, butter, commercially prepared, enriched
+Slatko|Keksi s komadićima čokolade|Cookies, chocolate chip, commercially prepared, regular, higher fat, enriched
+Slatko|Krafna, glazirana|Doughnuts, yeast-leavened, glazed, enriched (includes honey buns)
+Slatko|Kroasan s maslacem|Croissants, butter
+Slatko|Biskvit|Cake, sponge, commercially prepared
+Slatko|Čokoladna torta|Cake, chocolate, commercially prepared with chocolate frosting, in-store bakery
+Slatko|Pita od jabuka|Pie, apple, commercially prepared, enriched flour
+Slatko|Palačinke (debele, američke)|Pancakes, plain, prepared from recipe
+Slatko|Puding od vanilije|Puddings, vanilla, ready-to-eat
+Slatko|Tvrdi bomboni|Candies, hard
+Slatko|Gumeni bomboni|Candies, gumdrops, starch jelly pieces
+Bezalkoholna pića|Voda|Beverages, water, tap, drinking
+Bezalkoholna pića|Kava, filter (bez šećera)|Beverages, coffee, brewed, prepared with tap water
+Bezalkoholna pića|Espresso (bez šećera)|Beverages, coffee, brewed, espresso, restaurant-prepared
+Bezalkoholna pića|Crni čaj (nezaslađen)|Beverages, tea, black, brewed, prepared with tap water
+Bezalkoholna pića|Sok od naranče, 100 %|Orange juice, raw (Includes foods for USDA's Food Distribution Program)
+Bezalkoholna pića|Sok od jabuke, 100 %|Apple juice, canned or bottled, unsweetened, without added ascorbic acid
+Bezalkoholna pića|Sok od rajčice|Tomato juice, canned, without salt added
+Bezalkoholna pića|Kola|Beverages, carbonated, cola, regular
+Bezalkoholna pića|Kola bez šećera|Beverages, carbonated, low calorie, cola or pepper-type, with aspartame, contains caffeine
+Bezalkoholna pića|Gazirani sok limun-limeta|Beverages, carbonated, lemon-lime soda, no caffeine
+Bezalkoholna pića|Ledeni čaj, zaslađen|Beverages, tea, black, ready-to-drink, lemon, sweetened
+Bezalkoholna pića|Energetsko piće|Beverages, Energy drink, RED BULL
+Bezalkoholna pića|Topla čokolada s mlijekom|Beverages, chocolate-flavor beverage mix, powder, prepared with whole milk
+Bezalkoholna pića|Sojin napitak|Soymilk, original and vanilla, unfortified
+Bezalkoholna pića|Bademov napitak, nezaslađen|Beverages, almond milk, unsweetened, shelf stable
+Alkoholna pića|Pivo, svijetlo|Alcoholic beverage, beer, regular, all
+Alkoholna pića|Pivo, light|Alcoholic beverage, beer, light
+Alkoholna pića|Vino, crno|Alcoholic beverage, wine, table, red
+Alkoholna pića|Vino, bijelo|Alcoholic beverage, wine, table, white
+Alkoholna pića|Desertno vino, slatko|Alcoholic beverage, wine, dessert, sweet
+Alkoholna pića|Rakija, votka, viski (40 %)|Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 80 proof
+Alkoholna pića|Liker od kave|Alcoholic beverage, liqueur, coffee, 53 proof
+Začini i umaci|Kečap|Catsup
+Začini i umaci|Senf|Mustard, prepared, yellow
+Začini i umaci|Slatka mljevena paprika|Spices, paprika
+Začini i umaci|Papar, mljeveni|Spices, pepper, black
+Začini i umaci|Cimet|Spices, cinnamon, ground
+Začini i umaci|Alkoholni ocat|Vinegar, distilled
+Začini i umaci|Sojin umak|Soy sauce made from soy (tamari)
+Začini i umaci|Umak od rajčice za tjesteninu|Sauce, pasta, spaghetti/marinara, ready-to-serve
+Začini i umaci|Svježi kvasac|Leavening agents, yeast, baker's, compressed
+Začini i umaci|Kukuruzni škrob (gustin)|Cornstarch
+Gotova jela|Pizza sa sirom|Pizza, cheese topping, regular crust, frozen, cooked
+Gotova jela|Hamburger|Fast foods, hamburger; single, regular patty; plain
+Gotova jela|Pljeskavica, pečena (20 % masti)|Beef, ground, 80% lean meat / 20% fat, patty, cooked, broiled
+Gotova jela|Pohana piletina|Chicken, broilers or fryers, breast, meat and skin, cooked, fried, batter
+Gotova jela|Pomfrit (fast food)|Fast foods, potato, french fried in vegetable oil
