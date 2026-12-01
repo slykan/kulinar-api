@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Route;
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
 Route::get('/auth/google', [AuthController::class, 'googleRedirect']);
-Route::get('/auth/google/callback', [AuthController::class, 'googleCallback']);
+// /api/auth/google/callback je u routes/web.php (treba sesiju za web prijavu); stari state=mobile/web ide ovamo.
 
 // Stats - javna ruta
 Route::get('/stats', [StatsController::class, 'index']);

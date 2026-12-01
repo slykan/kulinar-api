@@ -14,7 +14,7 @@
             <li><strong><a href="/kalkulatori">Kalkulatori</a></strong> — začini za kobasice po kilogramu mesa, salamura za turšiju, tripice za bilo koju količinu.</li>
             <li><strong><a href="/recepti">Recepti zajednice</a></strong> — recepte objavljuju korisnici, a ostali ih mogu ocijeniti i spremiti.</li>
             <li><strong><a href="/vodici">Vodiči</a></strong> — postupci korak po korak, s omjerima i savjetima.</li>
-            <li><strong><a href="/app/">Aplikacija</a></strong> — za web, Android i iOS, s prijavom, favoritima i objavom vlastitih recepata.</li>
+            <li><strong><a href="/moj-kulinar">Moj Kulinar</a></strong> — prijava, spremljeni recepti i objava vlastitih recepata, na webu i u <a href="https://play.google.com/store/apps/details?id=com.kulinar.app" rel="noopener">aplikaciji za Android</a>.</li>
         </ul>
         <h2>Tko stoji iza projekta</h2>
         <p>

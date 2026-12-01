@@ -1,3 +1,4 @@
+@php($uApp = str_contains((string) request()->userAgent(), 'KulinarNative'))
 <!DOCTYPE html>
 <html lang="hr">
 <head>
@@ -15,6 +16,11 @@
     <meta name="theme-color" content="#181818">
     <link rel="icon" type="image/png" href="/favicon.png">
     <link rel="apple-touch-icon" href="/icons/Icon-192.png">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    @if ($uApp)
+        {{-- Android aplikacija: ispis/PDF ide kroz Androidov ispis --}}
+        <script>window.print = function () { window.location.href = '/__aplikacija/ispis'; };</script>
+    @endif
     <meta name="google-adsense-account" content="ca-pub-3054841074530422">
     @if (($ads ?? false) && ($index ?? true))
         <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3054841074530422" crossorigin="anonymous"></script>
@@ -122,6 +128,40 @@
             .tool { padding: 20px; }
             main { padding-top: 32px; }
         }
+
+        /* prijava, obrasci, poruke */
+        .flash { background: rgba(46,160,67,.14); border: 1px solid rgba(46,160,67,.45); color: #c9f1d1; border-radius: 12px; padding: 13px 18px; margin: 0 0 22px; }
+        .greske { background: rgba(229,72,77,.12); border: 1px solid rgba(229,72,77,.45); color: #ffd1d2; border-radius: 12px; padding: 13px 18px; margin: 0 0 20px; }
+        .greske ul { margin: 0 0 0 18px; }
+        .forma { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 28px; }
+        .forma label { display: block; font-size: .86rem; font-weight: 700; color: var(--muted); margin: 16px 0 6px; }
+        .forma input[type=text], .forma input[type=email], .forma input[type=password], .forma input[type=number], .forma input[type=search], .forma textarea, .forma select { width: 100%; padding: 12px 14px; border-radius: 11px; border: 1.5px solid var(--line); background: var(--bg); color: var(--text); font: inherit; font-size: 1rem; }
+        .forma textarea { min-height: 120px; resize: vertical; line-height: 1.55; }
+        .forma input:focus, .forma textarea:focus { outline: none; border-color: var(--o); }
+        .forma .hint { color: var(--dim); font-size: .82rem; margin-top: 5px; }
+        .forma .kvacica { display: flex; gap: 10px; align-items: flex-start; font-weight: 500; color: var(--muted); font-size: .92rem; }
+        .forma .kvacica input { margin-top: 5px; accent-color: var(--o); }
+        .forma .btn { margin-top: 22px; }
+        .ili { display: flex; align-items: center; gap: 12px; color: var(--dim); font-size: .85rem; margin: 22px 0; }
+        .ili::before, .ili::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+        .btn.google { background: #fff; color: #1f1f1f; width: 100%; justify-content: center; }
+        .btn.google:hover { background: #ececec; }
+        .btn.mali { padding: 8px 14px; font-size: .88rem; }
+        .btn.opasno { background: #b4232a; }
+        .avatar { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; background: var(--card2); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; color: var(--o); }
+        nav.main a.korisnik { display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px 4px 4px; }
+
+        /* donja traka na mobitelu (i u aplikaciji) */
+        nav.dolje { display: none; }
+        @media (max-width: 760px) {
+            nav.dolje { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: rgba(24,24,24,.97); backdrop-filter: blur(12px); border-top: 1px solid var(--line); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); }
+            nav.dolje a { display: flex; flex-direction: column; align-items: center; gap: 1px; font-size: .7rem; font-weight: 700; color: var(--dim); padding: 4px 0; }
+            nav.dolje a span { font-size: 1.3rem; line-height: 1.2; filter: grayscale(1); opacity: .75; }
+            nav.dolje a.on { color: var(--o); }
+            nav.dolje a.on span { filter: none; opacity: 1; }
+            body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
+        }
+        @media print { nav.dolje { display: none !important; } body { padding-bottom: 0 !important; } }
         @media print { header.top, footer.bot, .cta, .noprint { display: none !important; } body { background: #fff; color: #000; } }
     </style>
 </head>
@@ -135,13 +175,24 @@
             <a href="/kalkulatori" class="{{ ($nav ?? '') === 'kalkulatori' ? 'on' : '' }}">Kalkulatori</a>
             <a href="/vodici" class="{{ ($nav ?? '') === 'vodici' ? 'on' : '' }}">Vodiči</a>
             <a href="/tablica-kalorija" class="{{ ($nav ?? '') === 'kalorije' ? 'on' : '' }}">Kalorije</a>
-            <a href="/app/" class="btn">Otvori aplikaciju</a>
+            @auth
+                <a href="{{ route('moj-kulinar') }}" class="korisnik {{ ($nav ?? '') === 'moj' ? 'on' : '' }}" title="Moj Kulinar">
+                    @if (auth()->user()->avatar)<img src="{{ auth()->user()->avatar }}" alt="" class="avatar" referrerpolicy="no-referrer">@else<span class="avatar">{{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}</span>@endif
+                    <span>Moj Kulinar</span>
+                </a>
+            @else
+                <a href="{{ route('prijava') }}" class="{{ ($nav ?? '') === 'moj' ? 'on' : '' }}">Prijava</a>
+            @endauth
+            @unless ($uApp)
+                <a href="https://play.google.com/store/apps/details?id=com.kulinar.app" class="btn" rel="noopener">Preuzmi aplikaciju</a>
+            @endunless
         </nav>
     </div>
 </header>
 
 <main>
     <div class="wrap {{ $narrow ?? false ? 'narrow' : '' }}">
+        @if (session('poruka'))<div class="flash" role="status">{{ session('poruka') }}</div>@endif
         @yield('content')
         @include('site._oglas', ['mjesto' => $oglasMjesto ?? ($nav ?? (request()->routeIs('home') ? 'naslovna' : null))])
     </div>
@@ -173,7 +224,7 @@
                 <li><a href="/kalkulatori/proslava">Hrana za proslavu</a></li>
             </ul></div>
             <div><h4>Kulinar.app</h4><ul>
-                <li><a href="/app/">Aplikacija</a></li>
+                <li><a href="https://play.google.com/store/apps/details?id=com.kulinar.app" rel="noopener">Aplikacija za Android</a></li>
                 <li><a href="/o-nama">O nama</a></li>
                 <li><a href="/kontakt">Kontakt</a></li>
                 <li><a href="/oglasavanje">Oglašavanje</a></li>
@@ -183,6 +234,13 @@
         <p>© {{ date('Y') }} Kulinar.app · Napravljeno u Hrvatskoj</p>
     </div>
 </footer>
+<nav class="dolje noprint" aria-label="Glavni izbornik">
+    <a href="/" class="{{ request()->routeIs('home') ? 'on' : '' }}"><span>🏠</span>Početna</a>
+    <a href="/recepti" class="{{ ($nav ?? '') === 'recepti' ? 'on' : '' }}"><span>🍲</span>Recepti</a>
+    <a href="/kalkulatori" class="{{ in_array($nav ?? '', ['kalkulatori', 'kolinje'], true) ? 'on' : '' }}"><span>🧮</span>Kalkulatori</a>
+    <a href="/tablica-kalorija" class="{{ in_array($nav ?? '', ['kalorije', 'vodici'], true) ? 'on' : '' }}"><span>📊</span>Kalorije</a>
+    <a href="{{ auth()->check() ? route('moj-kulinar') : route('prijava') }}" class="{{ ($nav ?? '') === 'moj' ? 'on' : '' }}"><span>👤</span>{{ auth()->check() ? 'Moj Kulinar' : 'Prijava' }}</a>
+</nav>
 @stack('scripts')
 </body>
 </html>

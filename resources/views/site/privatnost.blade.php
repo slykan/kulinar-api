@@ -31,6 +31,10 @@
             Kalkulatori rade u tvom pregledniku — upisane količine ne šalju se nikamo.
         </p>
         <p>
+            Za prijavu koristimo nužne kolačiće sesije i „zapamti me”, bez kojih prijava ne radi. Oni ne služe za praćenje ni oglase.
+            Android aplikacija Kulinar.app prikazuje iste stranice kao web i koristi iste kolačiće.
+        </p>
+        <p>
             Uz to na dnu stranica prikazujemo i vlastite bannere oglašivača, označene s „Oglas“, te naš banner
             „Oglašavajte se na Kulinaru“. Oni ne koriste kolačiće za praćenje. Brojimo samo koliko su puta prikazani i
             kliknuti, zbirno po danu i mjestu na stranici, bez podataka o tome tko ih je vidio. Klik na oglas vodi na
@@ -41,7 +45,7 @@
         <p>Podatke ne prodajemo. Koristimo pružatelje usluga koji ih obrađuju po našem nalogu: hosting poslužitelja, Cloudflare (zaštita i dostava sadržaja) i Google (prijava putem Google računa, oglasi).</p>
 
         <h2>6. Koliko dugo</h2>
-        <p>Podatke čuvamo dok je račun aktivan. Brisanjem računa u aplikaciji brišu se račun i tvoji recepti.</p>
+        <p>Podatke čuvamo dok je račun aktivan. Brisanjem računa (Moj Kulinar → Profil → Obriši račun, na webu ili u aplikaciji) brišu se račun, tvoji recepti, ocjene i spremljeni recepti.</p>
 
         <h2>7. Tvoja prava</h2>
         <p>Imaš pravo na pristup, ispravak, brisanje i prenosivost podataka, prigovor na obradu te povlačenje privole. Zahtjev pošalji na kontakt@kulinar.app. Pritužbu možeš podnijeti Agenciji za zaštitu osobnih podataka (azop.hr).</p>

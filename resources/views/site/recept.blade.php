@@ -63,9 +63,30 @@
         @endif
     </div>
 
-    <div class="cta">
-        <div><h3>Ocijeni ili spremi recept</h3><p>U aplikaciji možeš ocijeniti recept, spremiti ga u favorite i objaviti svoj.</p></div>
-        <a href="/app/#/posts/{{ $post->slug }}" class="btn">Otvori u aplikaciji</a>
+    <div class="cta noprint" id="ocjena">
+        @auth
+            <div>
+                <h3>{{ $mojaOcjena ? 'Tvoja ocjena' : 'Ocijeni recept' }}</h3>
+                <form method="post" action="{{ route('recept.ocijeni', $post->id) }}" class="zvjezdice">
+                    @csrf
+                    @for ($i = 1; $i <= 5; $i++)
+                        <button type="submit" name="ocjena" value="{{ $i }}" class="{{ $mojaOcjena >= $i ? 'on' : '' }}" aria-label="Ocjena {{ $i }}">★</button>
+                    @endfor
+                </form>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <form method="post" action="{{ route('recept.spremljen', $post->id) }}">
+                    @csrf
+                    <button type="submit" class="btn {{ $spremljen ? '' : 'ghost' }}">{{ $spremljen ? '★ Spremljeno' : '☆ Spremi' }}</button>
+                </form>
+                @if (auth()->id() === $post->user_id)
+                    <a href="{{ route('recept.uredi', $post->id) }}" class="btn ghost">Uredi recept</a>
+                @endif
+            </div>
+        @else
+            <div><h3>Ocijeni ili spremi recept</h3><p>Prijavi se da ocijeniš recept, spremiš ga u svoje recepte ili objaviš svoj.</p></div>
+            <a href="{{ route('prijava', ['dalje' => '/recepti/'.$post->slug]) }}" class="btn">Prijava</a>
+        @endauth
     </div>
 
     @if ($slicni->isNotEmpty())
@@ -73,3 +94,13 @@
         <div class="grid">@foreach ($slicni as $p) @include('site._recept-card', ['p' => $p]) @endforeach</div>
     @endif
 @endsection
+
+@push('scripts')
+<style>
+    .zvjezdice { display: flex; gap: 2px; margin-top: 4px; }
+    .zvjezdice button { background: none; border: 0; cursor: pointer; font-size: 2rem; line-height: 1; color: #555; padding: 2px; }
+    .zvjezdice button.on { color: #ffb020; }
+    .zvjezdice:hover button { color: #ffb020; }
+    .zvjezdice button:hover ~ button { color: #555; }
+</style>
+@endpush

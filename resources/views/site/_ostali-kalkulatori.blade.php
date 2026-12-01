@@ -1,6 +1,6 @@
 <div class="cta">
-    <div><h3>Kalkulatori i u aplikaciji</h3><p>U aplikaciji Kulinar.app su recepti zajednice koje možeš ocijeniti i spremiti, uz kalkulatore za kobasice, tripice i turšiju.</p></div>
-    <a href="/app/" class="btn">Otvori aplikaciju</a>
+    <div><h3>Kulinar u džepu</h3><p>Svi kalkulatori, tablica kalorija i recepti zajednice i u aplikaciji za Android, uz spremanje omiljenih recepata.</p></div>
+    <a href="https://play.google.com/store/apps/details?id=com.kulinar.app" class="btn" rel="noopener">Preuzmi aplikaciju</a>
 </div>
 <h2 class="sec">Ostali kalkulatori</h2>
 <div class="grid">

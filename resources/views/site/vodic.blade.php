@@ -28,8 +28,8 @@
     </div>
 
     <div class="cta">
-        <div><h3>Podijeli svoj recept</h3><p>Imaš svoju verziju? Objavi je u Kulinar.app aplikaciji i neka je zajednica ocijeni.</p></div>
-        <a href="/app/" class="btn">Otvori aplikaciju</a>
+        <div><h3>Podijeli svoj recept</h3><p>Imaš svoju verziju? Objavi je na Kulinaru i neka je zajednica ocijeni.</p></div>
+        <a href="/moj-kulinar/novi-recept" class="btn">Objavi recept</a>
     </div>
 
     <h2 class="sec">Pročitaj i ovo</h2>

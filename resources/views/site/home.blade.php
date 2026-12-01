@@ -74,8 +74,8 @@
     </div>
 
     <div class="cta">
-        <div><h3>Imaš recept koji svi traže?</h3><p>Objavi ga u aplikaciji — sa sastojcima, fotografijom i ocjenama zajednice.</p></div>
-        <a href="/app/" class="btn">Otvori aplikaciju</a>
+        <div><h3>Imaš recept koji svi traže?</h3><p>Objavi ga na Kulinaru, sa sastojcima, fotografijom i ocjenama zajednice.</p></div>
+        <a href="/moj-kulinar/novi-recept" class="btn">Objavi recept</a>
     </div>
 
     <style>@media (max-width: 760px) { .hero { grid-template-columns: 1fr !important; } }</style>

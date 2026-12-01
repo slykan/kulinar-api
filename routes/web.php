@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\MojKulinarController;
+use App\Http\Controllers\RacunController;
 use App\Http\Controllers\SiteController;
 use Illuminate\Support\Facades\Route;
 
@@ -20,6 +22,42 @@ Route::view('/oglasavanje', 'site.oglasavanje')->name('oglasavanje');
 Route::post('/oglas/{oglas}/{mjesto}/prikaz', [\App\Http\Controllers\OglasController::class, 'prikaz'])->where('oglas', '[a-z0-9-]+')->name('oglas.prikaz');
 Route::get('/oglas/{oglas}/{mjesto}/klik', [\App\Http\Controllers\OglasController::class, 'klik'])->where('oglas', '[a-z0-9-]+')->name('oglas.klik');
 Route::get('/sitemap.xml', [SiteController::class, 'sitemap'])->name('sitemap');
+
+// Račun: prijava, registracija, Google (web + Android aplikacija), nova lozinka
+Route::middleware('guest')->group(function () {
+    Route::get('/prijava', [RacunController::class, 'prijava'])->name('prijava');
+    Route::post('/prijava', [RacunController::class, 'prijaviSe'])->middleware('throttle:10,1');
+    Route::get('/registracija', [RacunController::class, 'registracija'])->name('registracija');
+    Route::post('/registracija', [RacunController::class, 'registrirajSe'])->middleware('throttle:5,1');
+    Route::get('/lozinka', [RacunController::class, 'lozinka'])->name('lozinka');
+    Route::post('/lozinka', [RacunController::class, 'posaljiLozinku'])->middleware('throttle:5,1');
+    Route::get('/lozinka/nova/{token}', [RacunController::class, 'novaLozinka'])->name('lozinka.nova');
+    Route::post('/lozinka/nova', [RacunController::class, 'spremiLozinku'])->name('lozinka.spremi');
+});
+Route::post('/odjava', [RacunController::class, 'odjava'])->middleware('auth')->name('odjava');
+Route::middleware('throttle:20,1')->group(function () {
+    Route::get('/prijava/google', [RacunController::class, 'google'])->name('google');
+    // adresa upisana u Google konzoli; stara Flutter aplikacija (state=mobile/web) ide u Api\AuthController
+    Route::get('/api/auth/google/callback', [RacunController::class, 'googleCallback']);
+    Route::get('/prijava/google/mobilno', [RacunController::class, 'mobilnoPripremi'])->name('google.mobilno');
+    Route::get('/prijava/google/mobilno/pokreni', [RacunController::class, 'mobilnoPokreni'])->middleware('signed')->name('google.mobilno.pokreni');
+    Route::get('/prijava/google/mobilno/povratak', [RacunController::class, 'mobilnoPovratak'])->name('google.mobilno.povratak');
+    Route::post('/prijava/google/mobilno/dovrsi', [RacunController::class, 'mobilnoDovrsi'])->name('google.mobilno.dovrsi');
+});
+
+// Moj Kulinar (prijavljeni korisnik)
+Route::middleware('auth')->group(function () {
+    Route::get('/moj-kulinar', [MojKulinarController::class, 'index'])->name('moj-kulinar');
+    Route::post('/moj-kulinar/profil', [MojKulinarController::class, 'spremiProfil'])->name('profil.spremi');
+    Route::post('/moj-kulinar/obrisi-racun', [MojKulinarController::class, 'obrisiRacun'])->name('racun.obrisi');
+    Route::get('/moj-kulinar/novi-recept', [MojKulinarController::class, 'novi'])->name('recept.novi');
+    Route::post('/moj-kulinar/novi-recept', [MojKulinarController::class, 'spremi'])->name('recept.spremi')->middleware('throttle:20,1');
+    Route::get('/moj-kulinar/recept/{post}', [MojKulinarController::class, 'uredi'])->whereNumber('post')->name('recept.uredi');
+    Route::post('/moj-kulinar/recept/{post}', [MojKulinarController::class, 'spremi'])->whereNumber('post')->name('recept.azuriraj');
+    Route::post('/moj-kulinar/recept/{post}/obrisi', [MojKulinarController::class, 'obrisi'])->whereNumber('post')->name('recept.obrisi');
+    Route::post('/recept/{post}/ocjena', [MojKulinarController::class, 'ocijeni'])->whereNumber('post')->name('recept.ocijeni');
+    Route::post('/recept/{post}/spremi', [MojKulinarController::class, 'spremiRecept'])->whereNumber('post')->name('recept.spremljen');
+});
 
 // Stare putanje Flutter weba -> nove stranice / aplikacija
 Route::permanentRedirect('/posts/{slug}', '/recepti/{slug}');

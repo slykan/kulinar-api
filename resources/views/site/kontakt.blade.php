@@ -11,6 +11,6 @@
         <h2>Prijava sadržaja</h2>
         <p>Ako u nekom receptu primijetiš neprimjeren sadržaj ili sadržaj koji krši tuđa autorska prava, pošalji nam poveznicu na recept i kratko objašnjenje — provjerit ćemo ga i po potrebi ukloniti.</p>
         <h2>Brisanje računa</h2>
-        <p>Korisnički račun i sve svoje recepte možeš obrisati sam u aplikaciji (Profil), ili nam pišite s adrese kojom ste se registrirali.</p>
+        <p>Korisnički račun i sve svoje recepte možeš obrisati sam u Moj Kulinar → Profil (na webu ili u aplikaciji), ili nam pišite s adrese kojom ste se registrirali.</p>
     </div>
 @endsection

@@ -8,7 +8,7 @@
 @section('content')
     <span class="eyebrow">Recepti</span>
     <h1 class="title">Recepti zajednice</h1>
-    <p class="lead">Domaći recepti koje dijele korisnici Kulinar.app. Svoj recept možeš objaviti u <a href="/app/" style="color:var(--o);font-weight:700;">aplikaciji</a>.</p>
+    <p class="lead">Domaći recepti koje dijele korisnici Kulinar.app. <a href="/moj-kulinar/novi-recept" style="color:var(--o);font-weight:700;">Objavi svoj recept</a>.</p>
 
     <form method="get" action="/recepti" style="margin:26px 0 8px;display:flex;gap:10px;max-width:520px;">
         <input name="q" value="{{ $q }}" placeholder="Traži recept…" style="flex:1;padding:12px 14px;border-radius:11px;border:1.5px solid var(--line);background:var(--card);color:var(--text);font:inherit;">

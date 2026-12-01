@@ -35,6 +35,17 @@ class User extends Authenticatable
         ];
     }
 
+    /** Mail za novu lozinku na hrvatskom. */
+    public function sendPasswordResetNotification($token): void
+    {
+        $this->notify(new \App\Notifications\NovaLozinka($token));
+    }
+
+    public function ratings()
+    {
+        return $this->hasMany(Rating::class);
+    }
+
     public function posts()
     {
         return $this->hasMany(Post::class);

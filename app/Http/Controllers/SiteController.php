@@ -208,6 +208,8 @@ class SiteController extends Controller
             'sastojci' => $sastojci,
             'indeksiraj' => $duljina >= self::MIN_INDEX_CHARS,
             'slicni' => $slicni,
+            'mojaOcjena' => auth()->check() ? DB::table('ratings')->where('user_id', auth()->id())->where('post_id', $post->id)->value('rating') : null,
+            'spremljen' => auth()->check() && DB::table('bookmarks')->where('user_id', auth()->id())->where('post_id', $post->id)->exists(),
         ]);
     }
 
