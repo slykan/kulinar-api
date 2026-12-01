@@ -162,12 +162,15 @@
             nav.dolje a.on { color: var(--o); }
             nav.dolje a.on span { filter: none; opacity: 1; }
             body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
+            /* u aplikaciji Android već odmiče sadržaj od sistemske trake, pa bez dodatnog safe-area razmaka */
+            body.u-app { padding-bottom: 64px; }
+            body.u-app nav.dolje { padding-bottom: 4px; }
         }
         @media print { nav.dolje { display: none !important; } body { padding-bottom: 0 !important; } }
         @media print { header.top, footer.bot, .cta, .noprint { display: none !important; } body { background: #fff; color: #000; } }
     </style>
 </head>
-<body>
+<body class="{{ $uApp ? 'u-app' : '' }}">
 <header class="top">
     <div class="wrap">
         <a href="/" class="brand"><img src="/icons/Icon-192.png" alt=""><b>Kulinar<span>.app</span></b></a>
