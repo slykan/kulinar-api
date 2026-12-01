@@ -18,7 +18,7 @@
 </table>
 <p>
     Premalo soli i kupus omekša i lako se pokvari; previše soli i fermentacija je spora, a kupus preslan. Sol
-    izvaži, ne mjeri žlicom — žlica soli može biti i 15 i 25 g (vidi <a href="/vodici/kuhinjske-mjere-zlica-salica-preracunavanje">kuhinjske mjere</a>).
+    izvaži, ne mjeri žlicom — žlica soli može biti i 15 i 25 g (vidi <a href="/vodici/kuhinjske-mjere-zlica-salica-preracunavanje">kuhinjske mjere</a>). Za svoju količinu sol izračunaj u <a href="/kalkulatori/kiseli-kupus">kalkulatoru kiselog kupusa</a>.
     Mnogi koriste krupnu morsku ili kamenu sol bez dodataka.
 </p>
 

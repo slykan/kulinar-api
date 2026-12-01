@@ -20,6 +20,9 @@ class SiteController extends Controller
 
     public const KALKULATORI = [
         'kobasice' => ['naziv' => 'Kalkulator začina za kobasice', 'ico' => '🌭', 'opis' => 'Upiši kilograme mesa i dobiješ točne grame soli, paprike, papra, češnjaka i šećera.', 'kolinje' => true],
+        'sarma' => ['naziv' => 'Kalkulator sarme', 'ico' => '🥬', 'opis' => 'Broj sarmi, mljeveno meso, riža i glavice kiselog kupusa za tvoj broj gostiju, uz veličinu lonca.'],
+        'pecenje' => ['naziv' => 'Kalkulator pečenja', 'ico' => '🍖', 'opis' => 'Koliko kg odojka, janjetine, purice ili svinjetine kupiti za goste i koliko dugo peći.'],
+        'proslava' => ['naziv' => 'Hrana i piće za proslavu', 'ico' => '🎉', 'opis' => 'Meso, kruh, kolači, pivo, vino, voda i led za rođendan, krštenje, Božić ili roštilj.'],
         'svinja' => ['naziv' => 'Koliko mesa daje svinja', 'ico' => '🐖', 'opis' => 'Upiši težinu žive svinje i vidi koliko kg buta, lopatica, slanine, masti i mesa za kobasice možeš očekivati.', 'kolinje' => true],
         'soljenje' => ['naziv' => 'Soljenje šunke, pancete i slanine', 'ico' => '🥓', 'opis' => 'Koliko soli, nitritne soli i začina za suho soljenje ili salamuru i koliko dana meso stoji u soli.', 'kolinje' => true],
         'mast-cvarci' => ['naziv' => 'Kalkulator masti i čvaraka', 'ico' => '🔥', 'opis' => 'Koliko masti i čvaraka daje slanina, koliko staklenki pripremiti i koliko soli ide u čvarke.', 'kolinje' => true],
@@ -27,6 +30,7 @@ class SiteController extends Controller
         'susenje' => ['naziv' => 'Kalkulator sušenja mesa', 'ico' => '⚖️', 'opis' => 'Koliko kobasica, kulen, šunka ili panceta trebaju izgubiti na težini da bi bili gotovi.', 'kolinje' => true],
         'crijeva' => ['naziv' => 'Koliko crijeva treba', 'ico' => '📏', 'opis' => 'Metri crijeva za kobasice, krvavice, češnjovke i kulen prema kilogramima nadjeva.', 'kolinje' => true],
         'tripice' => ['naziv' => 'Kalkulator tripica', 'ico' => '🍲', 'opis' => 'Klasični recept za tripice preračunat za bilo koju količinu — od jedne porcije do kotlića.'],
+        'kiseli-kupus' => ['naziv' => 'Kalkulator kiselog kupusa', 'ico' => '🥗', 'opis' => 'Koliko soli za ribanac ili glavice u salamuri, koliko vode i kolika posuda treba.'],
         'tursija' => ['naziv' => 'Kalkulator salamure za turšiju', 'ico' => '🥒', 'opis' => 'Koliko octa, vode, soli i šećera treba za tvoju količinu turšije.'],
     ];
 

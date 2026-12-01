@@ -1,5 +1,5 @@
 <div class="cta">
-    <div><h3>Kalkulatori i u aplikaciji</h3><p>Kulinar.app ima iste kalkulatore u aplikaciji, uz recepte zajednice koje možeš ocijeniti i spremiti.</p></div>
+    <div><h3>Kalkulatori i u aplikaciji</h3><p>U aplikaciji Kulinar.app su recepti zajednice koje možeš ocijeniti i spremiti, uz kalkulatore za kobasice, tripice i turšiju.</p></div>
     <a href="/app/" class="btn">Otvori aplikaciju</a>
 </div>
 <h2 class="sec">Ostali kalkulatori</h2>

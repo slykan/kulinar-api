@@ -166,6 +166,9 @@
                 <li><a href="/kalkulatori/mast-cvarci">Mast i čvarci</a></li>
                 <li><a href="/kalkulatori/tursija">Salamura za turšiju</a></li>
                 <li><a href="/kalkulatori/tripice">Tripice</a></li>
+                <li><a href="/kalkulatori/sarma">Sarma</a></li>
+                <li><a href="/kalkulatori/pecenje">Pečenje za goste</a></li>
+                <li><a href="/kalkulatori/proslava">Hrana za proslavu</a></li>
             </ul></div>
             <div><h4>Kulinar.app</h4><ul>
                 <li><a href="/app/">Aplikacija</a></li>
