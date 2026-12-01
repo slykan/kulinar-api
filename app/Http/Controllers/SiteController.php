@@ -226,6 +226,34 @@ class SiteController extends Controller
         ]);
     }
 
+    /** Tablica kalorija i UH na 100 g (config/nutritivne.php, iz USDA FoodData Central). */
+    public function kalorije(): View
+    {
+        $tablica = require config_path('nutritivne.php');
+        $sve = collect($tablica)->flatten(1)->keyBy('n');
+        // [opis porcije, namirnica, grama]
+        $primjeri = collect([
+            ['Kriška bijelog kruha (40 g)', 'Bijeli kruh', 40],
+            ['Tanjur kuhane riže (150 g)', 'Bijela riža, kuhana', 150],
+            ['Tanjur kuhane tjestenine (200 g)', 'Tjestenina, kuhana', 200],
+            ['Srednja banana (120 g)', 'Banana', 120],
+            ['Srednja jabuka (150 g)', 'Jabuka', 150],
+            ['Jaje (55 g)', 'Jaje, cijelo', 55],
+            ['Pivo, 0,5 L', 'Pivo, svijetlo', 500],
+            ['Čaša crnog vina, 1,5 dl', 'Vino, crno', 150],
+            ['Čašica rakije, 0,3 dl', 'Rakija, votka, viski (40 %)', 30],
+            ['Limenka kole, 0,33 L', 'Kola', 330],
+            ['Žlica meda (20 g)', 'Med', 20],
+            ['Četiri kockice mliječne čokolade (25 g)', 'Mliječna čokolada', 25],
+        ])->filter(fn ($p) => $sve->has($p[1]))->map(fn ($p) => [
+            $p[0],
+            (int) round($sve[$p[1]]['kcal'] * $p[2] / 100),
+            number_format(($sve[$p[1]]['uh'] ?? 0) * $p[2] / 100, 1, ',', ''),
+        ])->values()->all();
+
+        return view('site.kalorije', ['tablica' => $tablica, 'ukupno' => $sve->count(), 'primjeri' => $primjeri]);
+    }
+
     /** Recepti koji se vežu uz kolinje (slugovi uredničkih recepata). */
     public const RECEPTI_KOLINJE = ['krvavice-domace', 'svargla-tlacenka', 'cvarci-domaci', 'pogacice-sa-cvarcima', 'pecene-kobasice-s-kiselim-kupusom', 'sarma-od-kiselog-kupusa', 'grah-varivo-s-kobasicom'];
 
@@ -266,6 +294,7 @@ class SiteController extends Controller
             [url('/kalkulatori'), '0.9', null],
             [url('/vodici'), '0.8', null],
             [url('/kolinje'), '0.9', '2026-11-16'],
+            [url('/tablica-kalorija'), '0.9', '2026-12-01'],
         ];
         foreach (array_keys(self::KALKULATORI) as $k) {
             $urls[] = [url('/kalkulatori/'.$k), '0.9', null];

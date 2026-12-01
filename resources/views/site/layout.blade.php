@@ -134,6 +134,7 @@
             <a href="/kolinje" class="{{ ($nav ?? '') === 'kolinje' ? 'on' : '' }}">Kolinje</a>
             <a href="/kalkulatori" class="{{ ($nav ?? '') === 'kalkulatori' ? 'on' : '' }}">Kalkulatori</a>
             <a href="/vodici" class="{{ ($nav ?? '') === 'vodici' ? 'on' : '' }}">Vodiči</a>
+            <a href="/tablica-kalorija" class="{{ ($nav ?? '') === 'kalorije' ? 'on' : '' }}">Kalorije</a>
             <a href="/app/" class="btn">Otvori aplikaciju</a>
         </nav>
     </div>
@@ -158,6 +159,7 @@
                 <li><a href="/kolinje">Kolinje</a></li>
                 <li><a href="/kalkulatori">Kalkulatori</a></li>
                 <li><a href="/vodici">Vodiči</a></li>
+                <li><a href="/tablica-kalorija">Tablica kalorija</a></li>
             </ul></div>
             <div><h4>Kalkulatori</h4><ul>
                 <li><a href="/kalkulatori/kobasice">Začini za kobasice</a></li>
