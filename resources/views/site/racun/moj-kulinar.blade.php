@@ -51,6 +51,7 @@
                 <input id="email" type="email" name="email" value="{{ old('email', $user->email) }}" required>
                 <label for="avatar">Profilna slika</label>
                 <input id="avatar" type="file" name="avatar" accept="image/*">
+                <label class="kvacica" style="margin-top:18px;"><input type="hidden" name="push_obavijesti" value="0"><input type="checkbox" name="push_obavijesti" value="1" @checked(old('push_obavijesti', $user->push_obavijesti))> <span>Obavijesti na mobitelu (aplikacija za Android): kad netko ocijeni ili spremi moj recept i kad Kulinar objavi nešto novo</span></label>
                 <label for="password">Nova lozinka</label>
                 <input id="password" type="password" name="password" minlength="8" autocomplete="new-password">
                 <div class="hint">Ostavi prazno ako ne mijenjaš lozinku.@if ($user->google_id) Prijavljuješ se Googleom, pa lozinka nije potrebna.@endif</div>
@@ -59,6 +60,12 @@
                 <button class="btn" type="submit">Spremi profil</button>
             </form>
 
+            @if (str_contains((string) request()->userAgent(), 'KulinarNative') && $user->push_obavijesti)
+                <form method="post" action="{{ route('push.mobile.test') }}" style="margin-top:18px;">
+                    @csrf
+                    <button class="btn ghost" type="submit">Pošalji probnu obavijest</button>
+                </form>
+            @endif
             <form method="post" action="{{ route('odjava') }}" style="margin-top:18px;">
                 @csrf
                 <button class="btn ghost" type="submit">Odjava</button>

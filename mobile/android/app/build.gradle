@@ -1,5 +1,14 @@
 plugins { id 'com.android.application' }
 
+// Firebase (push): google-services.json je izvan gita, kopira se iz Desktop/CLAUDE/kulinar-builds u app/.
+def firebaseIzvor = rootProject.file('../../../../Desktop/CLAUDE/kulinar-builds/google-services.json')
+if (!file('google-services.json').exists() && firebaseIzvor.exists()) {
+    copy { from firebaseIzvor; into projectDir }
+}
+if (file('google-services.json').exists()) {
+    apply plugin: 'com.google.gms.google-services'
+}
+
 // Upload ključ je izvan gita: Desktop/CLAUDE/kulinar-builds (keystore.properties + kulinar-release.jks),
 // isti ključ kojim je potpisana Flutter verzija 1.0.12 (13) na Play Storeu.
 def keystoreFile = rootProject.file('../../../../Desktop/CLAUDE/kulinar-builds/keystore.properties')
@@ -44,5 +53,7 @@ android {
 }
 
 dependencies {
+    implementation platform('com.google.firebase:firebase-bom:35.1.0')
+    implementation 'com.google.firebase:firebase-messaging'
     testImplementation 'junit:junit:4.13.2'
 }

@@ -17,6 +17,8 @@
     <link rel="icon" type="image/png" href="/favicon.png">
     <link rel="apple-touch-icon" href="/icons/Icon-192.png">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    {{-- Android aplikacija nakon svake stranice čita tko je prijavljen; bez oznake misli da je korisnik odjavljen --}}
+    <meta name="kulinar-native-push" data-user="{{ auth()->id() }}" data-enabled="{{ auth()->user()?->push_obavijesti ? '1' : '0' }}">
     @if ($uApp)
         {{-- Android aplikacija: ispis/PDF ide kroz Androidov ispis --}}
         <script>window.print = function () { window.location.href = '/__aplikacija/ispis'; };</script>

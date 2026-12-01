@@ -56,6 +56,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/moj-kulinar/recept/{post}', [MojKulinarController::class, 'spremi'])->whereNumber('post')->name('recept.azuriraj');
     Route::post('/moj-kulinar/recept/{post}/obrisi', [MojKulinarController::class, 'obrisi'])->whereNumber('post')->name('recept.obrisi');
     Route::post('/recept/{post}/ocjena', [MojKulinarController::class, 'ocijeni'])->whereNumber('post')->name('recept.ocijeni');
+    Route::post('/push/mobile/device', [\App\Http\Controllers\MobilePushController::class, 'register'])->middleware('throttle:30,1')->name('push.mobile.register');
+    Route::post('/push/mobile/test', [\App\Http\Controllers\MobilePushController::class, 'test'])->middleware('throttle:5,1')->name('push.mobile.test');
     Route::post('/recept/{post}/spremi', [MojKulinarController::class, 'spremiRecept'])->whereNumber('post')->name('recept.spremljen');
 });
 

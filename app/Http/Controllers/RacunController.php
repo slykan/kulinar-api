@@ -83,6 +83,9 @@ class RacunController extends Controller
 
     public function odjava(Request $request): RedirectResponse
     {
+        // push token ove sesije (ovog mobitela) se briše, ostali uređaji ostaju prijavljeni
+        \App\Models\MobilePushDevice::where('user_id', $request->user()->id)
+            ->where('session_hash', hash('sha256', $request->session()->getId()))->delete();
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();

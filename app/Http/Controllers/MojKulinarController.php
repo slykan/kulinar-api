@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Bookmark;
 use App\Models\Post;
 use App\Models\Rating;
+use App\Support\MobilePush;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -37,10 +38,15 @@ class MojKulinarController extends Controller
             'email' => 'required|email|max:190|unique:users,email,'.$user->id,
             'avatar' => 'nullable|image|max:4096',
             'password' => ['nullable', 'confirmed', PasswordRule::min(8)],
+            'push_obavijesti' => 'nullable|boolean',
         ], [], ['name' => 'ime', 'email' => 'e-mail', 'avatar' => 'slika', 'password' => 'nova lozinka']);
 
         $user->name = $data['name'];
         $user->email = $data['email'];
+        $user->push_obavijesti = $request->boolean('push_obavijesti');
+        if (! $user->push_obavijesti) {
+            \App\Models\MobilePushDevice::where('user_id', $user->id)->delete();
+        }
         if ($request->hasFile('avatar')) {
             $user->avatar = url('/storage/'.$request->file('avatar')->store('avatars', 'public'));
         }
@@ -158,7 +164,11 @@ class MojKulinarController extends Controller
     public function ocijeni(Request $request, Post $post): RedirectResponse
     {
         $data = $request->validate(['ocjena' => 'required|integer|min:1|max:5']);
-        Rating::updateOrCreate(['user_id' => $request->user()->id, 'post_id' => $post->id], ['rating' => $data['ocjena']]);
+        $r = Rating::updateOrCreate(['user_id' => $request->user()->id, 'post_id' => $post->id], ['rating' => $data['ocjena']]);
+        if ($r->wasRecentlyCreated && $post->user_id !== $request->user()->id && $post->user) {
+            MobilePush::korisniku($post->user, 'Nova ocjena '.str_repeat('★', $data['ocjena']),
+                $request->user()->name.' je ocijenio tvoj recept „'.$post->title.'”.', route('recept', $post->slug));
+        }
 
         return redirect()->to(route('recept', $post->slug).'#ocjena')->with('poruka', 'Hvala na ocjeni!');
     }
@@ -167,6 +177,10 @@ class MojKulinarController extends Controller
     {
         $b = Bookmark::where('user_id', $request->user()->id)->where('post_id', $post->id)->first();
         $b ? $b->delete() : Bookmark::create(['user_id' => $request->user()->id, 'post_id' => $post->id]);
+        if (! $b && $post->user_id !== $request->user()->id && $post->user) {
+            MobilePush::korisniku($post->user, 'Tvoj recept je spremljen',
+                $request->user()->name.' je spremio tvoj recept „'.$post->title.'”.', route('recept', $post->slug));
+        }
 
         return redirect()->to(route('recept', $post->slug).'#ocjena')->with('poruka', $b ? 'Recept je maknut iz spremljenih.' : 'Recept je spremljen. Nađeš ga u Moj Kulinar → Spremljeni.');
     }

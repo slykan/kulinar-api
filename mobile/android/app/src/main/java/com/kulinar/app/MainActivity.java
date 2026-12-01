@@ -39,10 +39,12 @@ public class MainActivity extends Activity {
     private final Handler launchHandler = new Handler(Looper.getMainLooper());
     private final Runnable releaseSplash = () -> splashReady = true;
     private android.webkit.ValueCallback<Uri[]> fileCallback;
+    private NativePush nativePush;
 
     @Override public void onCreate(Bundle state) {
         setTheme(R.style.AppTheme);
         super.onCreate(state);
+        nativePush = new NativePush(this);
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(BG);
@@ -161,6 +163,7 @@ public class MainActivity extends Activity {
                 finishSplash();
                 progress.setVisibility(View.GONE);
                 CookieManager.getInstance().flush();
+                nativePush.sync(web);
                 if (failed) showError();
             }
             @Override public void onPageCommitVisible(WebView view, String url) { finishSplash(); }
@@ -174,7 +177,7 @@ public class MainActivity extends Activity {
         if (android.os.Build.VERSION.SDK_INT >= 33) {
             getOnBackInvokedDispatcher().registerOnBackInvokedCallback(0, this::goBack);
         }
-        if (!handleGoogleReturn(getIntent()) && !handleLink(getIntent())) {
+        if (!handleGoogleReturn(getIntent()) && !handlePush(getIntent()) && !handleLink(getIntent())) {
             if (state == null || web.restoreState(state) == null) web.loadUrl(NavigationPolicy.HOME);
         }
     }
@@ -189,7 +192,26 @@ public class MainActivity extends Activity {
     @Override protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         setIntent(intent);
-        if (!handleGoogleReturn(intent)) handleLink(intent);
+        if (!handleGoogleReturn(intent) && !handlePush(intent)) handleLink(intent);
+    }
+
+    /** Dodir na obavijest: otvori njezinu poveznicu (samo kulinar.app). */
+    private boolean handlePush(Intent intent) {
+        String url = intent.getStringExtra("push_url");
+        intent.removeExtra("push_url");
+        if (url == null) return false;
+        web.loadUrl(NavigationPolicy.isInternal(url) ? url : NavigationPolicy.HOME);
+        return true;
+    }
+
+    @Override public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] results) {
+        super.onRequestPermissionsResult(requestCode, permissions, results);
+        if (requestCode == NativePush.REQUEST_PERMISSION) nativePush.sync(web);
+    }
+
+    @Override protected void onResume() {
+        super.onResume();
+        if (web != null) nativePush.sync(web);
     }
 
     /** Poveznica https://kulinar.app/... otvorena iz druge aplikacije. */
