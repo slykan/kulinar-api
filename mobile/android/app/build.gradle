@@ -1,0 +1,48 @@
+plugins { id 'com.android.application' }
+
+// Upload ključ je izvan gita: Desktop/CLAUDE/kulinar-builds (keystore.properties + kulinar-release.jks),
+// isti ključ kojim je potpisana Flutter verzija 1.0.12 (13) na Play Storeu.
+def keystoreFile = rootProject.file('../../../../Desktop/CLAUDE/kulinar-builds/keystore.properties')
+def keystoreProps = new Properties()
+if (keystoreFile.exists()) {
+    keystoreFile.withInputStream { keystoreProps.load(it) }
+}
+
+android {
+    namespace 'com.kulinar.app'
+    signingConfigs {
+        if (keystoreFile.exists()) {
+            upload {
+                storeFile new File(keystoreFile.parentFile, keystoreProps['storeFile'])
+                storePassword keystoreProps['storePassword']
+                keyAlias keystoreProps['keyAlias']
+                keyPassword keystoreProps['keyPassword']
+            }
+        }
+    }
+    buildTypes {
+        release {
+            if (keystoreFile.exists()) {
+                signingConfig signingConfigs.upload
+            }
+        }
+    }
+    compileSdk 36
+    defaultConfig {
+        applicationId 'com.kulinar.app'
+        minSdk 26
+        targetSdk 36
+        // Flutter verzija na Play Storeu bila je 1.0.12 (13); WebView aplikacija nastavlja od 14.
+        versionCode 14
+        versionName '2.0.0'
+    }
+    buildFeatures { buildConfig true }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+}
