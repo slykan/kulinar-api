@@ -8,7 +8,7 @@
 
 @section('content')
     <div class="crumbs"><a href="/">Kulinar.app</a> › <a href="/kalkulatori">Kalkulatori</a> › Tjestenina</div>
-    <h1 class="title">🍝 Koliko tjestenine po osobi</h1>
+    @include('site._kalkulator-naslov', ['h1' => '🍝 Koliko tjestenine po osobi'])
     <p class="lead">
         Za glavno jelo računaj oko <strong>100 g suhe tjestenine po osobi</strong>, a za prilog ili predjelo oko 70 g.
         Upiši koliko vas jede i kalkulator izračuna koliko tjestenine i pakiranja treba, koliko vode i soli ide u lonac i koliko umaka napraviti.

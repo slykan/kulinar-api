@@ -8,7 +8,7 @@
 
 @section('content')
     <div class="crumbs"><a href="/">Kulinar.app</a> › <a href="/kolinje">Kolinje</a> › Crijeva</div>
-    <h1 class="title">📏 Koliko crijeva treba</h1>
+    @include('site._kalkulator-naslov', ['h1' => '📏 Koliko crijeva treba'])
     <p class="lead">Upiši koliko kilograma nadjeva planiraš za svaku vrstu, a kalkulator izračuna koliko metara crijeva ili komada treba kupiti, s rezervom za pucanje i krajeve.</p>
 
     <div class="tool">

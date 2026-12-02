@@ -232,8 +232,26 @@ class SiteController extends Controller
     {
         abort_unless(isset(self::KALKULATORI[$slug]), 404);
 
+        // ocjene kalkulatora (tablica možda još ne postoji prije migracije)
+        $ocjene = ['prosjek' => null, 'broj' => 0, 'moja' => null];
+        try {
+            $r = DB::table('kalkulator_ocjene')->where('slug', $slug)->selectRaw('AVG(ocjena) AS p, COUNT(*) AS n')->first();
+            $ocjene = [
+                'prosjek' => $r && $r->n ? round((float) $r->p, 1) : null,
+                'broj' => (int) ($r->n ?? 0),
+                'moja' => auth()->check() ? DB::table('kalkulator_ocjene')->where('slug', $slug)->where('user_id', auth()->id())->value('ocjena') : null,
+            ];
+        } catch (\Throwable) {
+        }
+
+        $og = public_path('og/kalkulatori/'.$slug.'.png');
+
         return view('site.kalkulator-'.$slug, [
             'k' => self::KALKULATORI[$slug],
+            'slug' => $slug,
+            'ocjene' => $ocjene,
+            'ogImage' => is_file($og) ? url('og/kalkulatori/'.$slug.'.png').'?v='.filemtime($og) : null,
+            'ogImageSize' => [1200, 630],
             'ostali' => array_diff_key(self::KALKULATORI, [$slug => true]),
         ]);
     }

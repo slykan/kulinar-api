@@ -29,7 +29,10 @@
 
 @section('content')
     <div class="crumbs"><a href="/">Kulinar.app</a> › <a href="/recepti">Recepti</a> › {{ $post->title }}</div>
-    <h1 class="title">{{ $post->title }}</h1>
+    <div class="naslov-red">
+        <h1 class="title">{{ $post->title }}</h1>
+        @include('site._podijeli', ['naslov' => $post->title.' — recept', 'tekst' => \App\Http\Controllers\SiteController::sazetak($post, 120)])
+    </div>
     <div class="meta" style="font-size:.95rem;margin-bottom:22px;">
         @if ($post->user?->avatar)<img src="{{ $post->user->avatar }}" alt="" style="width:28px;height:28px;border-radius:50%;" referrerpolicy="no-referrer">@endif
         <span>{{ $post->user?->name }}</span>
@@ -98,6 +101,11 @@
         @endauth
     </div>
 
+    <div class="dno-dijeljenje noprint">
+        <div><h3>Svidio ti se recept?</h3><p>Pošalji ga prijateljima ili obitelji na WhatsApp, Viber ili Facebook.</p></div>
+        @include('site._podijeli', ['naslov' => $post->title.' — recept', 'tekst' => \App\Http\Controllers\SiteController::sazetak($post, 120), 'veliki' => true])
+    </div>
+
     @if ($slicni->isNotEmpty())
         <h2 class="sec">Još recepata</h2>
         <div class="grid">@foreach ($slicni as $p) @include('site._recept-card', ['p' => $p]) @endforeach</div>
@@ -106,11 +114,6 @@
 
 @push('scripts')
 <style>
-    .zvjezdice { display: flex; gap: 2px; margin-top: 4px; }
-    .zvjezdice button { background: none; border: 0; cursor: pointer; font-size: 2rem; line-height: 1; color: #555; padding: 2px; }
-    .zvjezdice button.on { color: #ffb020; }
-    .zvjezdice:hover button { color: #ffb020; }
-    .zvjezdice button:hover ~ button { color: #555; }
     .porcije { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: -4px 0 14px; color: var(--dim); font-weight: 600; }
     .porcije button { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line); background: transparent; color: inherit; font-size: 1.2rem; cursor: pointer; }
     .porcije input { width: 70px; height: 36px; text-align: center; font-weight: 700; background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 10px; }

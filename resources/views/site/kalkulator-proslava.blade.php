@@ -8,7 +8,7 @@
 
 @section('content')
     <div class="crumbs"><a href="/">Kulinar.app</a> › <a href="/kalkulatori">Kalkulatori</a> › Proslava</div>
-    <h1 class="title">🎉 Kalkulator hrane i pića za proslavu</h1>
+    @include('site._kalkulator-naslov', ['h1' => '🎉 Kalkulator hrane i pića za proslavu'])
     <p class="lead">Rođendan, krštenje, pričest, krizma, Božić ili roštilj u dvorištu: upiši koliko dolazi odraslih i djece, kakva je gozba i koliko traje, a kalkulator složi popis hrane, pića i leda.</p>
 
     <div class="tool">

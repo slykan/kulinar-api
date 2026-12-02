@@ -8,7 +8,7 @@
 
 @section('content')
     <div class="crumbs"><a href="/">Kulinar.app</a> › <a href="/kalkulatori">Kalkulatori</a> › Peka</div>
-    <h1 class="title">🔥 Kalkulator za peku</h1>
+    @include('site._kalkulator-naslov', ['h1' => '🔥 Kalkulator za peku'])
     <p class="lead">
         Pod peku po osobi ide oko <strong>400 g mesa s kosti i 300 g krumpira</strong>. Odaberi meso i upiši broj osoba, a kalkulator
         izračuna koliko mesa, krumpira, povrća i začina staviti, kolika peka treba i koliko dugo peći.

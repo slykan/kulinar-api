@@ -8,7 +8,7 @@
 
 @section('content')
     <div class="crumbs"><a href="/">Kulinar.app</a> › <a href="/kolinje">Kolinje</a> › Soljenje mesa</div>
-    <h1 class="title">🥓 Kalkulator soljenja šunke, pancete i slanine</h1>
+    @include('site._kalkulator-naslov', ['h1' => '🥓 Kalkulator soljenja šunke, pancete i slanine'])
     <p class="lead">Odaberi komad mesa i način soljenja, upiši težinu, a kalkulator izračuna sol, nitritnu sol, začine i okvirno koliko dana meso treba stajati u soli prije dimljenja i sušenja.</p>
 
     <div class="tool">

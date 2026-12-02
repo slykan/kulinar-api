@@ -8,7 +8,7 @@
 
 @section('content')
     <div class="crumbs"><a href="/">Kulinar.app</a> › <a href="/kalkulatori">Kalkulatori</a> › Krumpir</div>
-    <h1 class="title">🥔 Koliko krumpira po osobi</h1>
+    @include('site._kalkulator-naslov', ['h1' => '🥔 Koliko krumpira po osobi'])
     <p class="lead">
         Za prilog računaj <strong>200–250 g neoguljenog krumpira po osobi</strong>, što je jedan veći ili dva manja krumpira.
         Odaberi kako ga spremaš i za koliko osoba, a kalkulator izračuna koliko kilograma kupiti, koliko ostane nakon guljenja

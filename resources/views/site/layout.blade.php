@@ -12,7 +12,12 @@
     <meta property="og:title" content="{{ $title ?? 'Kulinar.app' }}">
     <meta property="og:description" content="{{ $description ?? '' }}">
     <meta property="og:image" content="{{ $ogImage ?? url('/icons/Icon-512.png') }}">
+    @if (! empty($ogImageSize))<meta property="og:image:width" content="{{ $ogImageSize[0] }}"><meta property="og:image:height" content="{{ $ogImageSize[1] }}">@endif
+    <meta property="og:image:alt" content="{{ $title ?? 'Kulinar.app' }}">
+    <meta property="og:url" content="{{ $canonical ?? url()->current() }}">
+    <meta property="og:site_name" content="Kulinar.app">
     <meta property="og:locale" content="hr_HR">
+    <meta name="twitter:card" content="{{ ! empty($ogImage) ? 'summary_large_image' : 'summary' }}">
     <meta name="theme-color" content="#181818">
     <link rel="icon" type="image/png" href="/favicon.png">
     <link rel="apple-touch-icon" href="/icons/Icon-192.png">
@@ -59,6 +64,25 @@
         .btn.ghost:hover { border-color: var(--o); }
         nav.main .btn { margin-left: 8px; padding: 9px 16px; color: #fff; }
         .app-btn .kratko { display: none; }
+        /* naslov s gumbom Podijeli desno; ocjena ispod naslova */
+        .naslov-red { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+        .naslov-red h1.title { min-width: 0; }
+        .naslov-red .podijeli { margin-top: 10px; }
+        .podijeli { position: relative; flex: none; }
+        .podijeli .btn.mali { padding: 8px 13px; font-size: .86rem; }
+        .podijeli-izbor { position: absolute; right: 0; top: calc(100% + 6px); z-index: 60; min-width: 180px; background: var(--card2); border: 1px solid var(--line); border-radius: 12px; padding: 6px; box-shadow: 0 12px 30px rgba(0,0,0,.45); }
+        .podijeli-izbor a, .podijeli-izbor button { display: block; width: 100%; text-align: left; padding: 9px 12px; border-radius: 8px; color: var(--text); font: 600 .93rem inherit; background: none; border: 0; cursor: pointer; font-family: inherit; }
+        .podijeli-izbor a:hover, .podijeli-izbor button:hover { background: var(--ol); color: var(--o); }
+        .zvjezdice { display: flex; gap: 2px; margin-top: 4px; }
+        .zvjezdice button { background: none; border: 0; cursor: pointer; font-size: 2rem; line-height: 1; color: #555; padding: 2px; }
+        .zvjezdice button.on { color: #ffb020; }
+        .zvjezdice:hover button { color: #ffb020; }
+        .zvjezdice button:hover ~ button { color: #555; }
+        .ocjena-sazetak { color: var(--muted); font-size: .95rem; margin: -4px 0 18px; }
+        .dno-dijeljenje { margin-top: 40px; display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px 26px; }
+        .dno-dijeljenje h3 { margin: 0 0 4px; }
+        .dno-dijeljenje p { color: var(--muted); margin: 0; font-size: .93rem; }
+        @media (max-width: 560px) { .naslov-red .podijeli { margin-top: 4px; } }
 
         main { padding: 48px 0 72px; }
         .eyebrow { display: inline-block; font-size: .78rem; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: var(--o); margin-bottom: 12px; }

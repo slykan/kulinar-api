@@ -8,7 +8,7 @@
 
 @section('content')
     <div class="crumbs"><a href="/">Kulinar.app</a> › <a href="/kolinje">Kolinje</a> › Mast i čvarci</div>
-    <h1 class="title">🔥 Kalkulator masti i čvaraka</h1>
+    @include('site._kalkulator-naslov', ['h1' => '🔥 Kalkulator masti i čvaraka'])
     <p class="lead">Koliko masti i čvaraka daje slanina? Upiši kilograme i odaberi kakvu slaninu topiš, a kalkulator procijeni prinos, potrebne staklenke i sol za čvarke.</p>
 
     <div class="tool">

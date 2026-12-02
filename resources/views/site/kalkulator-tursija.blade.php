@@ -8,7 +8,7 @@
 
 @section('content')
     <div class="crumbs"><a href="/">Kulinar.app</a> › <a href="/kalkulatori">Kalkulatori</a> › Turšija</div>
-    <h1 class="title">🥒 Kalkulator salamure za turšiju</h1>
+    @include('site._kalkulator-naslov', ['h1' => '🥒 Kalkulator salamure za turšiju'])
     <p class="lead">Klasična salamura za miješanu turšiju: ocat i voda u omjeru 1:3, uz sol, šećer, papar i lovor. Upiši litre octa — ostalo kalkulator preračuna.</p>
 
     <div class="tool">

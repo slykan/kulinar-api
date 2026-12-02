@@ -8,7 +8,7 @@
 
 @section('content')
     <div class="crumbs"><a href="/">Kulinar.app</a> › <a href="/kalkulatori">Kalkulatori</a> › Pečenje</div>
-    <h1 class="title">🍖 Kalkulator pečenja</h1>
+    @include('site._kalkulator-naslov', ['h1' => '🍖 Kalkulator pečenja'])
     <p class="lead">Koliko mesa kupiti za tvoje goste i koliko ga dugo peći. Odaberi meso, upiši broj odraslih i djece, a kalkulator izračuna kilograme, temperaturu pećnice, okvirno vrijeme i kada je meso gotovo.</p>
 
     <div class="tool">

@@ -8,7 +8,7 @@
 
 @section('content')
     <div class="crumbs"><a href="/">Kulinar.app</a> › <a href="/kalkulatori">Kalkulatori</a> › Tripice</div>
-    <h1 class="title">🍲 Kalkulator tripica</h1>
+    @include('site._kalkulator-naslov', ['h1' => '🍲 Kalkulator tripica'])
     <p class="lead">Osnova je recept za 500 g tripica, dovoljno za 3 osobe. Upiši svoju količinu i kalkulator preračuna povrće, slaninu, začine i vodu.</p>
 
     <div class="tool">

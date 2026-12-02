@@ -8,7 +8,7 @@
 
 @section('content')
     <div class="crumbs"><a href="/">Kulinar.app</a> › <a href="/kalkulatori">Kalkulatori</a> › Kobasice</div>
-    <h1 class="title">🌭 Kalkulator začina za kobasice</h1>
+    @include('site._kalkulator-naslov', ['h1' => '🌭 Kalkulator začina za kobasice'])
     <p class="lead">Upiši koliko kilograma mesa imaš, a kalkulator izračuna koliko grama svakog začina treba za klasične domaće kobasice za pečenje.</p>
 
     <div class="tool">

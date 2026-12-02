@@ -8,7 +8,7 @@
 
 @section('content')
     <div class="crumbs"><a href="/">Kulinar.app</a> › <a href="/kalkulatori">Kalkulatori</a> › Kiseli kupus</div>
-    <h1 class="title">🥬 Kalkulator kiselog kupusa</h1>
+    @include('site._kalkulator-naslov', ['h1' => '🥬 Kalkulator kiselog kupusa'])
     <p class="lead">Odaberi ribani kupus ili cijele glavice, upiši koliko kupusa imaš, a kalkulator izračuna sol, vodu za salamuru, začine i kolika ti posuda treba.</p>
 
     <div class="tool">

@@ -8,7 +8,7 @@
 
 @section('content')
     <div class="crumbs"><a href="/">Kulinar.app</a> › <a href="/kolinje">Kolinje</a> › Koliko mesa daje svinja</div>
-    <h1 class="title">🐖 Koliko mesa daje svinja</h1>
+    @include('site._kalkulator-naslov', ['h1' => '🐖 Koliko mesa daje svinja'])
     <p class="lead">Upiši težinu žive svinje, a kalkulator procijeni koliko ćeš dobiti polovica, buta, lopatica, slanine, masti i mesa za kobasice. Tako na vrijeme znaš koliko začina, crijeva i staklenki treba.</p>
 
     <div class="tool">

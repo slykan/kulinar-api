@@ -8,7 +8,7 @@
 
 @section('content')
     <div class="crumbs"><a href="/">Kulinar.app</a> › <a href="/kalkulatori">Kalkulatori</a> › Sarma</div>
-    <h1 class="title">🥬 Kalkulator sarme</h1>
+    @include('site._kalkulator-naslov', ['h1' => '🥬 Kalkulator sarme'])
     <p class="lead">Upiši koliko ljudi jede i koliko je tko gladan, a kalkulator izračuna broj sarmi, mljeveno meso, rižu, glavice kiselog kupusa, suho meso i začine. Osnova je naš <a href="/recepti/sarma-od-kiselog-kupusa">recept za sarmu</a>.</p>
 
     <div class="tool">

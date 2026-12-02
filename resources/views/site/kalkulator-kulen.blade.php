@@ -8,7 +8,7 @@
 
 @section('content')
     <div class="crumbs"><a href="/">Kulinar.app</a> › <a href="/kolinje">Kolinje</a> › Kulen</div>
-    <h1 class="title">🌶️ Kalkulator za kulen</h1>
+    @include('site._kalkulator-naslov', ['h1' => '🌶️ Kalkulator za kulen'])
     <p class="lead">Kulen je ponos svakog kolinja i u njega idu samo meso, sol, paprika i češnjak, zato svaki gram ima težinu. Upiši koliko mesa imaš i koliko ljut voliš, a kalkulator izračuna sve začine i koliko će kulena ostati nakon sušenja.</p>
 
     <div class="tool">

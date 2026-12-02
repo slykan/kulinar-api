@@ -9,6 +9,7 @@ use App\Support\MobilePush;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -171,6 +172,18 @@ class MojKulinarController extends Controller
         }
 
         return redirect()->to(route('recept', $post->slug).'#ocjena')->with('poruka', 'Hvala na ocjeni!');
+    }
+
+    public function ocijeniKalkulator(Request $request, string $slug): RedirectResponse
+    {
+        abort_unless(isset(SiteController::KALKULATORI[$slug]), 404);
+        $data = $request->validate(['ocjena' => 'required|integer|min:1|max:5']);
+        DB::table('kalkulator_ocjene')->updateOrInsert(
+            ['slug' => $slug, 'user_id' => $request->user()->id],
+            ['ocjena' => $data['ocjena'], 'updated_at' => now(), 'created_at' => now()],
+        );
+
+        return redirect()->to(route('kalkulator', $slug).'#ocjena')->with('poruka', 'Hvala na ocjeni!');
     }
 
     public function spremiRecept(Request $request, Post $post): RedirectResponse

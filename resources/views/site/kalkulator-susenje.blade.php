@@ -8,7 +8,7 @@
 
 @section('content')
     <div class="crumbs"><a href="/">Kulinar.app</a> › <a href="/kolinje">Kolinje</a> › Sušenje mesa</div>
-    <h1 class="title">⚖️ Kalkulator sušenja mesa</h1>
+    @include('site._kalkulator-naslov', ['h1' => '⚖️ Kalkulator sušenja mesa'])
     <p class="lead">Najpouzdaniji znak da je suho meso gotovo nije kalendar nego vaga. Izvaži komad kad ga objesiš, a kalkulator kaže koliko treba težiti kad je gotov. Kad ga kasnije izvažeš, vidiš koliko je posla ostalo.</p>
 
     <div class="tool">
