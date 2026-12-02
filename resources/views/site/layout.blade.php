@@ -226,6 +226,9 @@
                 <li><a href="/kalkulatori/tripice">Tripice</a></li>
                 <li><a href="/kalkulatori/sarma">Sarma</a></li>
                 <li><a href="/kalkulatori/pecenje">Pečenje za goste</a></li>
+                <li><a href="/kalkulatori/tjestenina">Tjestenina po osobi</a></li>
+                <li><a href="/kalkulatori/krumpir">Krumpir po osobi</a></li>
+                <li><a href="/kalkulatori/peka">Peka</a></li>
                 <li><a href="/kalkulatori/proslava">Hrana za proslavu</a></li>
             </ul></div>
             <div><h4>Kulinar.app</h4><ul>

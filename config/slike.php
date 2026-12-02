@@ -23,4 +23,6 @@ return [
     'posts/recept-blagdani-francuska-salata.jpg' => ['autor' => 'Miansari66', 'licenca' => 'CC0', 'licenca_url' => 'http://creativecommons.org/publicdomain/zero/1.0/deed.en', 'izvor' => 'https://commons.wikimedia.org/wiki/File:Russian_Salad..JPG'],
     'posts/recept-blagdani-vanilin-kiflice.jpg' => ['autor' => 'Schlurcher ', 'licenca' => 'CC BY 4.0', 'licenca_url' => 'https://creativecommons.org/licenses/by/4.0', 'izvor' => 'https://commons.wikimedia.org/wiki/File:Vanillekipferl-Nahaufnahme.jpg'],
     'posts/recept-blagdani-medenjaci.jpg' => ['autor' => 'Michele Purin', 'licenca' => 'Unsplash License', 'licenca_url' => 'https://unsplash.com/license', 'izvor' => 'https://unsplash.com/', 'platforma' => 'Unsplash'],
+    // 02.12.2026. — dimljene kobasice s kiselim kupusom (migracija 2026_12_02_000001)
+    'posts/recept-dimljene-kobasice-kupus.jpg' => ['autor' => 'Dominik Schwind', 'licenca' => 'CC BY 2.0', 'licenca_url' => 'https://creativecommons.org/licenses/by/2.0', 'izvor' => 'https://commons.wikimedia.org/wiki/File:Bratwurst_with_sauerkraut,_potatoes_and_beer.jpg'],
 ];

@@ -53,8 +53,17 @@
 
     <div class="prose">
         @if ($sastojci->isNotEmpty())
-            <h2>Sastojci @if ($post->servings)<span style="color:var(--dim);font-weight:600;font-size:1rem;">{{ \App\Http\Controllers\SiteController::osobe($post->servings, true) }}</span>@endif</h2>
-            <ul>@foreach ($sastojci as $s)<li>{{ $s }}</li>@endforeach</ul>
+            <h2>Sastojci @if ($post->servings)<span style="color:var(--dim);font-weight:600;font-size:1rem;" id="zaOsoba">{{ \App\Http\Controllers\SiteController::osobe($post->servings, true) }}</span>@endif</h2>
+            @if ($post->servings)
+                <div class="porcije noprint" data-osnova="{{ $post->servings }}">
+                    <span>Preračunaj za</span>
+                    <button type="button" data-k="-1" aria-label="Manje osoba">−</button>
+                    <input type="number" id="brojOsoba" min="1" max="500" value="{{ $post->servings }}" inputmode="numeric" aria-label="Broj osoba">
+                    <button type="button" data-k="1" aria-label="Više osoba">+</button>
+                    <span id="osobaRijec">{{ trim(str_replace((string) $post->servings, '', \App\Http\Controllers\SiteController::osobe($post->servings))) }}</span>
+                </div>
+            @endif
+            <ul class="sastojci">@foreach ($sastojciKol as $s)<li>@if ($s['q'] !== '')<strong class="kol" data-q="{{ $s['q'] }}" data-j="{{ $s['j'] }}">{{ trim($s['q'].' '.$s['j']) }}</strong> {{ $s['ime'] }}@else{{ trim($s['j'].' '.$s['ime']) }}@endif</li>@endforeach</ul>
         @endif
 
         @if ($koraci->isNotEmpty())
@@ -102,5 +111,60 @@
     .zvjezdice button.on { color: #ffb020; }
     .zvjezdice:hover button { color: #ffb020; }
     .zvjezdice button:hover ~ button { color: #555; }
+    .porcije { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: -4px 0 14px; color: var(--dim); font-weight: 600; }
+    .porcije button { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line); background: transparent; color: inherit; font-size: 1.2rem; cursor: pointer; }
+    .porcije input { width: 70px; height: 36px; text-align: center; font-weight: 700; background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 10px; }
+    .sastojci .kol.prom { color: var(--o); }
 </style>
+<script>
+(function () {
+    var box = document.querySelector('.porcije');
+    if (!box) return;
+    var osnova = +box.dataset.osnova, inp = document.getElementById('brojOsoba');
+    var RAZ = { '½': 0.5, '¼': 0.25, '¾': 0.75, '⅓': 1 / 3, '⅔': 2 / 3 };
+    var nf = new Intl.NumberFormat('hr-HR', { maximumFractionDigits: 1 });
+    // "1,5" / "½" / "1 ½" / "20–40" → [brojevi] ili null ako nije količina (npr. "po ukusu")
+    function broj(t) {
+        t = t.trim();
+        var m = t.match(/^(\d+)?\s*([½¼¾⅓⅔])$/);
+        if (m) return (m[1] ? +m[1] : 0) + RAZ[m[2]];
+        if (/^\d+([.,]\d+)?$/.test(t)) return parseFloat(t.replace(',', '.'));
+        m = t.match(/^(\d+)\/(\d+)$/);
+        return m ? m[1] / m[2] : null;
+    }
+    function oblik(x) {
+        if (x >= 100) return nf.format(Math.round(x / 10) * 10);
+        if (x >= 10) return nf.format(Math.round(x));
+        var h = Math.round(x * 4) / 4; if (h === 0) h = 0.25;
+        var c = Math.floor(h), r = h - c, z = { 0.25: '¼', 0.5: '½', 0.75: '¾' }[r] || '';
+        return (c ? c + (z ? ' ' : '') : '') + z;
+    }
+    // metričke jedinice: decimale i prelazak g → kg, ml → L; ostale (kom, žlica…) na četvrtine
+    var VECA = { g: ['kg', 1000], ml: ['L', 1000], dl: ['L', 10], dag: ['kg', 100] }, METR = /^(g|kg|dag|ml|dl|l|L)$/;
+    function kolicina(brojevi, j, f) {
+        var x = brojevi.map(function (b) { return b * f; });
+        if (VECA[j] && x[0] * 1 >= VECA[j][1]) { var d = VECA[j][1]; x = x.map(function (b) { return b / d; }); j = VECA[j][0]; }
+        var fmt = METR.test(j) ? function (b) { return b >= 100 ? nf.format(Math.round(b / 10) * 10) : b >= 10 ? nf.format(Math.round(b)) : nf.format(Math.round(b * 10) / 10); } : oblik;
+        return (x.map(fmt).join('–') + ' ' + j).trim();
+    }
+    function rijec(n) { var z = n % 10, s = n % 100; return (s >= 11 && s <= 14) ? 'osoba' : z === 1 ? 'osobu' : (z >= 2 && z <= 4) ? 'osobe' : 'osoba'; }
+    function racunaj() {
+        var n = Math.max(1, Math.min(500, parseInt(inp.value, 10) || osnova)), f = n / osnova;
+        document.getElementById('osobaRijec').textContent = rijec(n);
+        var za = document.getElementById('zaOsoba'); if (za) za.textContent = 'za ' + n + ' ' + rijec(n);
+        document.querySelectorAll('.sastojci .kol').forEach(function (el) {
+            var q = el.dataset.q, j = el.dataset.j || '', brojevi = q.split(/\s*[–-]\s*/).map(broj);
+            if (brojevi.some(function (b) { return b === null; })) return;
+            el.textContent = f === 1 ? (q + ' ' + j).trim() : kolicina(brojevi, j, f);
+            el.classList.toggle('prom', f !== 1);
+        });
+    }
+    box.addEventListener('click', function (e) {
+        var k = e.target.dataset && e.target.dataset.k; if (!k) return;
+        inp.value = Math.max(1, (parseInt(inp.value, 10) || osnova) + (+k)); racunaj();
+    });
+    inp.addEventListener('input', racunaj);
+    racunaj();
+})();
+</script>
 @endpush

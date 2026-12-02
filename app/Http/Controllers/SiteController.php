@@ -22,6 +22,9 @@ class SiteController extends Controller
         'kobasice' => ['naziv' => 'Kalkulator začina za kobasice', 'ico' => '🌭', 'opis' => 'Upiši kilograme mesa i dobiješ točne grame soli, paprike, papra, češnjaka i šećera.', 'kolinje' => true],
         'sarma' => ['naziv' => 'Kalkulator sarme', 'ico' => '🥬', 'opis' => 'Broj sarmi, mljeveno meso, riža i glavice kiselog kupusa za tvoj broj gostiju, uz veličinu lonca.'],
         'pecenje' => ['naziv' => 'Kalkulator pečenja', 'ico' => '🍖', 'opis' => 'Koliko kg odojka, janjetine, purice ili svinjetine kupiti za goste i koliko dugo peći.'],
+        'tjestenina' => ['naziv' => 'Koliko tjestenine po osobi', 'ico' => '🍝', 'opis' => 'Tjestenina, pakiranja, voda, sol i umak za tvoj broj osoba, i za svježu tjesteninu, tortelline i njoke.'],
+        'krumpir' => ['naziv' => 'Koliko krumpira po osobi', 'ico' => '🥔', 'opis' => 'Kilogrami i broj krumpira za pire, pečeni, kuhani krumpir, krumpir salatu ili pomfrit, uz mlijeko, maslac i začine.'],
+        'peka' => ['naziv' => 'Kalkulator za peku', 'ico' => '🔥', 'opis' => 'Teletina, janjetina, piletina ili hobotnica s krumpirom ispod peke: količine, veličina peke, vrijeme i drva.'],
         'proslava' => ['naziv' => 'Hrana i piće za proslavu', 'ico' => '🎉', 'opis' => 'Meso, kruh, kolači, pivo, vino, voda i led za rođendan, krštenje, Božić ili roštilj.'],
         'svinja' => ['naziv' => 'Koliko mesa daje svinja', 'ico' => '🐖', 'opis' => 'Upiši težinu žive svinje i vidi koliko kg buta, lopatica, slanine, masti i mesa za kobasice možeš očekivati.', 'kolinje' => true],
         'soljenje' => ['naziv' => 'Soljenje šunke, pancete i slanine', 'ico' => '🥓', 'opis' => 'Koliko soli, nitritne soli i začina za suho soljenje ili salamuru i koliko dana meso stoji u soli.', 'kolinje' => true],
@@ -197,6 +200,12 @@ class SiteController extends Controller
             ->map(fn ($s) => trim(implode(' ', array_filter([trim($s['quantity'] ?? ''), trim($s['unit'] ?? ''), trim($s['name'])]))))
             ->values();
 
+        // isti sastojci rastavljeni na količinu i ostatak, za preračun po broju osoba na stranici recepta
+        $sastojciKol = collect($post->ingredients ?? [])
+            ->filter(fn ($s) => trim($s['name'] ?? '') !== '')
+            ->map(fn ($s) => ['q' => trim($s['quantity'] ?? ''), 'j' => trim($s['unit'] ?? ''), 'ime' => trim($s['name'])])
+            ->values();
+
         $duljina = self::duljina($post);
 
         $slicni = $this->withRatings(Post::with('user')->where('published', true)->where('id', '!=', $post->id)
@@ -206,6 +215,7 @@ class SiteController extends Controller
             'post' => $post,
             'koraci' => $koraci,
             'sastojci' => $sastojci,
+            'sastojciKol' => $sastojciKol,
             'indeksiraj' => $duljina >= self::MIN_INDEX_CHARS,
             'slicni' => $slicni,
             'mojaOcjena' => auth()->check() ? DB::table('ratings')->where('user_id', auth()->id())->where('post_id', $post->id)->value('rating') : null,
