@@ -58,6 +58,7 @@
         .btn.ghost { background: transparent; border: 1.5px solid var(--line); color: var(--text); }
         .btn.ghost:hover { border-color: var(--o); }
         nav.main .btn { margin-left: 8px; padding: 9px 16px; color: #fff; }
+        .app-btn .kratko { display: none; }
 
         main { padding: 48px 0 72px; }
         .eyebrow { display: inline-block; font-size: .78rem; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: var(--o); margin-bottom: 12px; }
@@ -126,6 +127,10 @@
 
         @media (max-width: 760px) {
             nav.main a:not(.btn) { display: none; }
+            /* mobitel: mala tipka u zaglavlju */
+            nav.main .app-btn { margin-left: 0; padding: 6px 11px; font-size: .78rem; border-radius: 8px; white-space: nowrap; }
+            .app-btn .dugo { display: none; }
+            .app-btn .kratko { display: inline; }
             footer.bot .cols { grid-template-columns: 1fr 1fr; }
             .tool { padding: 20px; }
             main { padding-top: 32px; }
@@ -189,7 +194,7 @@
                 <a href="{{ route('prijava') }}" class="{{ ($nav ?? '') === 'moj' ? 'on' : '' }}">Prijava</a>
             @endauth
             @unless ($uApp)
-                <a href="https://play.google.com/store/apps/details?id=com.kulinar.app" class="btn" rel="noopener">Preuzmi aplikaciju</a>
+                <a href="https://play.google.com/store/apps/details?id=com.kulinar.app" class="btn app-btn" rel="noopener" aria-label="Preuzmi aplikaciju"><span class="dugo">Preuzmi aplikaciju</span><span class="kratko">Aplikacija</span></a>
             @endunless
         </nav>
     </div>
