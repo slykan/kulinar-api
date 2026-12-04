@@ -8,7 +8,8 @@
 <p>
     Kolači koji dobro podnose stajanje peku se već početkom prosinca: <a href="/recepti/medenjaci-bozicni">medenjaci</a> nakon nekoliko dana
     u limenci postaju mekši i mirisniji, a <a href="/recepti/vanilin-kiflice">vanilin kiflice</a> u zatvorenoj kutiji traju dva do tri tjedna.
-    Za hladne večeri i adventske posjete tu je <a href="/recepti/kuhano-vino-crno">kuhano vino</a>, koje se pripremi za deset minuta.
+    Za hladne večeri i adventske posjete tu je <a href="/recepti/kuhano-vino-crno">crno kuhano vino</a>, koje se pripremi za deset minuta, ili blaže
+    <a href="/recepti/kuhano-vino-bijelo">bijelo kuhano vino</a> s jabukom i đumbirom. Uz njih idu <a href="/recepti/fritule">fritule</a>, tople i posute šećerom.
 </p>
 
 <h2>Badnjak: posni stol</h2>
@@ -20,7 +21,7 @@
 <ul>
     <li>Predjelo: bakalar na bijelo s prepečenim kruhom ili palentom</li>
     <li>Glavno jelo: pečena ili pohana riba, krumpir salata, blitva</li>
-    <li>Kolač: orahnjača, makovnjača ili fritule</li>
+    <li>Kolač: orahnjača, makovnjača ili <a href="/recepti/fritule">fritule</a></li>
 </ul>
 
 <h2>Božić: pečenka i mlinci</h2>
