@@ -41,6 +41,13 @@ class SiteController extends Controller
     {
         return [
             [
+                'slug' => 'smije-li-se-podgrijavati-spinat-i-gljive',
+                'title' => 'Smije li se podgrijavati špinat i gljive?',
+                'excerpt' => 'Odakle pravilo da se špinat i gljive ne podgrijavaju, što su nitrati i nitriti, zašto bebe ne smiju jesti podgrijani špinat i kako sigurno ohladiti, čuvati i podgrijati ostatke.',
+                'date' => '2026-12-04',
+                'read' => '5 min',
+            ],
+            [
                 'slug' => 'advent-badnjak-bozic-stara-godina-jelovnik',
                 'title' => 'Advent, Badnjak, Božić i Stara godina: jelovnik i plan kuhanja',
                 'excerpt' => 'Što se tradicionalno jede na Badnjak, za Božić i na Staru godinu, koja jela možeš pripremiti danima unaprijed i kako rasporediti kuhanje da blagdane ne provedeš u kuhinji.',

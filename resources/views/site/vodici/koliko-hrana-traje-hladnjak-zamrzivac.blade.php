@@ -59,6 +59,7 @@
     <li><strong>Ohladi brzo</strong> — velike lonce variva podijeli u manje posude da se brže ohlade, i u hladnjak ih stavi unutar 2 sata od kuhanja.</li>
     <li><strong>Podgrijavaj temeljito</strong> — do vrenja, odnosno do 74 °C u sredini. Vidi <a href="/vodici/temperatura-pecenja-mesa">temperature pečenja mesa</a>.</li>
     <li><strong>Označi posude</strong> — naziv i datum na poklopcu zamrznute hrane uštedi puno pogađanja.</li>
+    <li><strong>Špinat, gljive i riža</strong> imaju svoja pravila. Vidi <a href="/vodici/smije-li-se-podgrijavati-spinat-i-gljive">smije li se podgrijavati špinat i gljive</a>.</li>
     <li><strong>Zamrzavaj u porcijama</strong> — sarma, gulaš ili grah u porcijama za jedan obrok odmrzavaju se brže i ne baca se ništa.</li>
 </ul>
 <p>
