@@ -28,4 +28,10 @@ return [
     // 04.12.2026. — advent: bijelo kuhano vino + slika za fritule (migracija 2026_12_04_000001)
     'posts/recept-kuhano-vino-bijelo.jpg' => ['autor' => 'Brücke-Osteuropa', 'licenca' => 'CC0', 'licenca_url' => 'http://creativecommons.org/publicdomain/zero/1.0/deed.en', 'izvor' => 'https://commons.wikimedia.org/wiki/File:Wei%C3%9Fer_Gl%C3%BChwein.jpg'],
     'posts/recept-fritule.jpg' => ['autor' => 'Klenje', 'licenca' => 'CC BY-SA 3.0', 'licenca_url' => 'https://creativecommons.org/licenses/by-sa/3.0', 'izvor' => 'https://commons.wikimedia.org/wiki/File:Fritulis.jpg'],
+    // 04.12.2026. — recepti s kobasicama (migracija 2026_12_04_000002)
+    'posts/recept-cesnjovke-domace.jpg' => ['autor' => 'young shanahan', 'licenca' => 'CC BY 2.0', 'licenca_url' => 'https://creativecommons.org/licenses/by/2.0', 'izvor' => 'https://commons.wikimedia.org/wiki/File:Slovene_Carniolan_sausage._(52869766295).jpg'],
+    'posts/recept-kobasice-u-umaku-od-rajcice.jpg' => ['autor' => 'regan76', 'licenca' => 'CC BY 2.0', 'licenca_url' => 'https://creativecommons.org/licenses/by/2.0', 'izvor' => 'https://commons.wikimedia.org/wiki/File:Tomato_sauce_with_sausages.jpg'],
+    'posts/recept-kobasice-s-grahom-iz-pecnice.jpg' => ['autor' => 'ignis', 'licenca' => 'CC BY-SA 3.0', 'licenca_url' => 'https://creativecommons.org/licenses/by-sa/3.0', 'izvor' => 'https://commons.wikimedia.org/wiki/File:Cassoulet_Carcassonne_FRA_001.JPG'],
+    'posts/recept-krumpir-paprikas-s-kobasicom.jpg' => ['autor' => 'Nillerdk', 'licenca' => 'CC BY 3.0', 'licenca_url' => 'https://creativecommons.org/licenses/by/3.0', 'izvor' => 'https://commons.wikimedia.org/wiki/File:Svensk_p%C3%B8lseret.jpg'],
+    'posts/recept-kobasice-u-tijestu.jpg' => ['autor' => 'anokarina', 'licenca' => 'CC BY-SA 2.0', 'licenca_url' => 'https://creativecommons.org/licenses/by-sa/2.0', 'izvor' => 'https://commons.wikimedia.org/wiki/File:Little_pigs_in_little_blankets_(26153037072).jpg'],
 ];

@@ -19,7 +19,7 @@ class SiteController extends Controller
     public const MIN_INDEX_CHARS = 600; // kraći korisnički recepti su noindex, bez oglasa i izvan sitemapa
 
     public const KALKULATORI = [
-        'kobasice' => ['naziv' => 'Kalkulator začina za kobasice', 'ico' => '🌭', 'opis' => 'Upiši kilograme mesa i dobiješ točne grame soli, paprike, papra, češnjaka i šećera.', 'kolinje' => true],
+        'kobasice' => ['naziv' => 'Kalkulator začina za kobasice', 'ico' => '🌭', 'opis' => 'Kobasice za pečenje, češnjovke, suhe, bijele ili ćevapi: grami začina, meso i slanina, crijeva i trošak za tvoje kilograme.', 'kolinje' => true],
         'sarma' => ['naziv' => 'Kalkulator sarme', 'ico' => '🥬', 'opis' => 'Broj sarmi, mljeveno meso, riža i glavice kiselog kupusa za tvoj broj gostiju, uz veličinu lonca.'],
         'pecenje' => ['naziv' => 'Kalkulator pečenja', 'ico' => '🍖', 'opis' => 'Koliko kg odojka, janjetine, purice ili svinjetine kupiti za goste i koliko dugo peći.'],
         'tjestenina' => ['naziv' => 'Koliko tjestenine po osobi', 'ico' => '🍝', 'opis' => 'Tjestenina, pakiranja, voda, sol i umak za tvoj broj osoba, i za svježu tjesteninu, tortelline i njoke.'],
@@ -40,6 +40,21 @@ class SiteController extends Controller
     public static function vodici(): array
     {
         return [
+            [
+                'slug' => 'zasto-kobasica-puca-suha-mrvicasta',
+                'title' => 'Zašto je kobasica suha, mrvičasta ili puca: najčešće greške',
+                'excerpt' => 'Premalo masnoće, toplo meso, prekratko miješanje, prečvrsto punjenje i prejaka vatra: kako prepoznati grešku i što napraviti drugačije, uz kontrolni popis prije punjenja.',
+                'date' => '2026-12-04',
+                'read' => '5 min',
+                'kolinje' => true,
+            ],
+            [
+                'slug' => 'kako-peci-kobasice-pecnica-rostilj-tava-air-fryer',
+                'title' => 'Kako peći kobasice: pećnica, roštilj, tava i air fryer',
+                'excerpt' => 'Temperature i vremena pečenja svježih i dimljenih kobasica u pećnici, na roštilju, u tavi i u air fryeru, treba li ih prije kuhati i koliko kobasica po osobi.',
+                'date' => '2026-12-04',
+                'read' => '5 min',
+            ],
             [
                 'slug' => 'smije-li-se-podgrijavati-spinat-i-gljive',
                 'title' => 'Smije li se podgrijavati špinat i gljive?',
