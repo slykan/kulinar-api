@@ -195,6 +195,9 @@
     .klizaci output { color: var(--text); font-weight: 800; margin-left: 4px; }
     .cijene { margin-bottom: 6px; }
     h3.pod { margin: 24px 0 4px; font-size: 1.05rem; }
+    .cesnjevi { display: block; color: var(--dim); font-weight: 400; font-size: .82rem; }
+    .tool table.t { table-layout: auto; }
+    @media (max-width: 760px) { .tool table.t td, .tool table.t th { padding: 10px 6px; } }
     @media (max-width: 760px) { .red3, .klizaci { grid-template-columns: 1fr; } }
     @media print { .prilagodi { display: none; } }
 </style>
@@ -259,7 +262,7 @@
             var x = g * z[1] / 100; trosakZacina += x / 1000 * z[3];
             if (z[2] === 'g') sum += x;
             var dod = '';
-            if (/Češnjak/.test(z[0]) && x >= 5) dod = ' <span style="color:var(--dim);font-weight:400;">(~' + Math.max(1, Math.round(x / 4)) + ' češnjeva)</span>';
+            if (/Češnjak/.test(z[0]) && x >= 5) dod = '<span class="cesnjevi">oko ' + Math.max(1, Math.round(x / 4)) + ' češnjeva</span>';
             h += '<tr><td>' + z[0] + '</td><td class="num">' + nf.format(z[1]) + ' %</td><td class="num"><strong>' + fmt(x, z[2]) + '</strong>' + dod + '</td></tr>';
         });
         h += '<tr class="total"><td>Ukupno suhih začina</td><td class="num"></td><td class="num">' + fmt(sum) + '</td></tr>';
