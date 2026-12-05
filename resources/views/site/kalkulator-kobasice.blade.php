@@ -71,7 +71,7 @@
         <h3 class="pod">Meso za kupiti</h3>
         <table class="t"><tbody id="meso"></tbody></table>
         <h3 class="pod">Začini</h3>
-        <table class="t">
+        <table class="t zacini">
             <thead><tr><th>Začin</th><th class="num">% mase</th><th class="num">Količina</th></tr></thead>
             <tbody id="rows"></tbody>
         </table>
@@ -90,13 +90,13 @@
             Svi omjeri računaju se na <strong>ukupnu masu nadjeva</strong>, mesa i slanine zajedno. Za 10 kg nadjeva i 1,8 % soli
             to je 180 g soli.
         </p>
-        <table class="t">
+        <table class="t omjeri">
             <thead><tr><th>Vrsta</th><th class="num">Sol</th><th class="num">Paprika</th><th class="num">Češnjak</th><th class="num">Papar</th></tr></thead>
-            <tr><td>Kobasice za pečenje</td><td class="num">1,8 %</td><td class="num">1 %</td><td class="num">0,5 %</td><td class="num">0,3 %</td></tr>
-            <tr><td>Češnjovke</td><td class="num">2 % nitritne</td><td class="num">0,6 %</td><td class="num">1 %</td><td class="num">0,3 %</td></tr>
-            <tr><td>Suhe kobasice</td><td class="num">2,6 % nitritne</td><td class="num">1,6 %</td><td class="num">0,4 %</td><td class="num">0,3 %</td></tr>
-            <tr><td>Bijele kobasice</td><td class="num">1,7 %</td><td class="num">—</td><td class="num">0,2 %</td><td class="num">0,3 % bijeli</td></tr>
-            <tr><td>Ćevapi</td><td class="num">1,5 %</td><td class="num">—</td><td class="num">0,5 %</td><td class="num">0,3 %</td></tr>
+            <tr><td>Kobasice za pečenje</td><td class="num" data-l="Sol">1,8 %</td><td class="num" data-l="Paprika">1 %</td><td class="num" data-l="Češnjak">0,5 %</td><td class="num" data-l="Papar">0,3 %</td></tr>
+            <tr><td>Češnjovke</td><td class="num" data-l="Sol">2 % nitritne</td><td class="num" data-l="Paprika">0,6 %</td><td class="num" data-l="Češnjak">1 %</td><td class="num" data-l="Papar">0,3 %</td></tr>
+            <tr><td>Suhe kobasice</td><td class="num" data-l="Sol">2,6 % nitritne</td><td class="num" data-l="Paprika">1,6 %</td><td class="num" data-l="Češnjak">0,4 %</td><td class="num" data-l="Papar">0,3 %</td></tr>
+            <tr><td>Bijele kobasice</td><td class="num" data-l="Sol">1,7 %</td><td class="num" data-l="Paprika">—</td><td class="num" data-l="Češnjak">0,2 %</td><td class="num" data-l="Papar">0,3 % bijeli</td></tr>
+            <tr><td>Ćevapi</td><td class="num" data-l="Sol">1,5 %</td><td class="num" data-l="Paprika">—</td><td class="num" data-l="Češnjak">0,5 %</td><td class="num" data-l="Papar">0,3 %</td></tr>
         </table>
         <ul>
             <li><strong>Kobasice za pečenje</strong>: svježe, peku se ili kuhaju unutar par dana ili se zamrznu. Većini je ispod 1,5 % soli bljutavo, a iznad 2,2 % preslano.</li>
@@ -134,7 +134,7 @@
             <tr><td>Sol</td><td class="num">1,8 %</td><td class="num">90 g</td></tr>
             <tr><td>Slatka paprika</td><td class="num">0,5 %</td><td class="num">25 g</td></tr>
             <tr><td>Ljuta paprika</td><td class="num">0,5 %</td><td class="num">25 g</td></tr>
-            <tr><td>Češnjak (svježi)</td><td class="num">0,5 %</td><td class="num">25 g (oko 6–8 češnjeva)</td></tr>
+            <tr><td>Češnjak (svježi)</td><td class="num">0,5 %</td><td class="num">25 g<span class="cesnjevi">oko 6–8 češnjeva</span></td></tr>
             <tr><td>Šećer</td><td class="num">0,5 %</td><td class="num">25 g</td></tr>
             <tr><td>Mljeveni papar</td><td class="num">0,3 %</td><td class="num">15 g</td></tr>
         </table>
@@ -198,6 +198,17 @@
     .cesnjevi { display: block; color: var(--dim); font-weight: 400; font-size: .82rem; }
     .tool table.t { table-layout: auto; }
     @media (max-width: 760px) { .tool table.t td, .tool table.t th { padding: 10px 6px; } }
+    table.zacini .pct { display: none; }
+    @media (max-width: 560px) {
+        table.zacini th:nth-child(2), table.zacini td:nth-child(2) { display: none; }
+        table.zacini .pct { display: block; color: var(--dim); font-size: .8rem; margin-top: 2px; }
+        table.omjeri thead { display: none; }
+        table.omjeri, table.omjeri tbody, table.omjeri tr { display: block; }
+        table.omjeri tr { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px 8px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+        table.omjeri td { border: 0; padding: 0; text-align: left !important; white-space: normal !important; font-size: .9rem; }
+        table.omjeri td:first-child { grid-column: 1 / -1; font-weight: 700; color: #fff; margin-bottom: 4px; }
+        table.omjeri td[data-l]::before { content: attr(data-l); display: block; color: #ffb27a; font-size: .72rem; font-weight: 700; }
+    }
     @media (max-width: 760px) { .red3, .klizaci { grid-template-columns: 1fr; } }
     @media print { .prilagodi { display: none; } }
 </style>
@@ -263,7 +274,7 @@
             if (z[2] === 'g') sum += x;
             var dod = '';
             if (/Češnjak/.test(z[0]) && x >= 5) dod = '<span class="cesnjevi">oko ' + Math.max(1, Math.round(x / 4)) + ' češnjeva</span>';
-            h += '<tr><td>' + z[0] + '</td><td class="num">' + nf.format(z[1]) + ' %</td><td class="num"><strong>' + fmt(x, z[2]) + '</strong>' + dod + '</td></tr>';
+            h += '<tr><td>' + z[0] + '<span class="pct">' + nf.format(z[1]) + ' % mase</span></td><td class="num">' + nf.format(z[1]) + ' %</td><td class="num"><strong>' + fmt(x, z[2]) + '</strong>' + dod + '</td></tr>';
         });
         h += '<tr class="total"><td>Ukupno suhih začina</td><td class="num"></td><td class="num">' + fmt(sum) + '</td></tr>';
         $('rows').innerHTML = masa ? h : '';
