@@ -399,6 +399,31 @@ class SiteController extends Controller
     }
 
     /** „4 osobe", „6 osoba" — s $za: „za 1 osobu", „za 4 osobe", „za 6 osoba". */
+    /** Kategorija recepta za schema.org (recipeCategory), iz naslova jer recepti nemaju kategoriju u bazi. */
+    public static function receptKategorija(string $naslov): string
+    {
+        $t = mb_strtolower($naslov);
+        $ima = fn (array $rijeci) => collect($rijeci)->contains(fn ($r) => str_contains($t, $r));
+        return match (true) {
+            $ima(['vino', 'napitak', 'sok', 'čaj']) => 'Napitak',
+            $ima(['kolač', 'fritule', 'palačink', 'buhtle', 'orahnjač', 'medenjac', 'kiflice', 'torta', 'kolači']) => 'Desert',
+            $ima(['kiseli kupus', 'zimnica', 'ajvar', 'turšij']) => 'Zimnica',
+            $ima(['krvavice', 'švargla', 'čvarci', 'domaće kobasice', 'domaće češnjovke', 'kulen']) => 'Kolinje',
+            $ima(['kruh', 'pecivo', 'pogačice', 'burek']) => 'Kruh i pecivo',
+            $ima(['salata', 'namaz']) => 'Predjelo',
+            $ima(['juha', 'čorba']) => 'Juha',
+            default => 'Glavno jelo',
+        };
+    }
+
+    /** Ključne riječi recepta (schema.org keywords). */
+    public static function receptKljucneRijeci(string $naslov): string
+    {
+        $cisto = trim(preg_replace('/\s*[(—].*$/u', '', str_replace('"', '', $naslov)));
+
+        return implode(', ', array_unique([mb_strtolower($cisto), 'recept', mb_strtolower(self::receptKategorija($naslov)), 'domaća kuhinja', 'hrvatska kuhinja']));
+    }
+
     public static function osobe(int $n, bool $za = false): string
     {
         $zadnja = $n % 10;

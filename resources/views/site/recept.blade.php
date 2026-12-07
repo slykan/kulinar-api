@@ -11,6 +11,9 @@
         'recipeYield' => $post->servings ? \App\Http\Controllers\SiteController::osobe($post->servings) : null,
         'recipeIngredient' => $sastojci->all() ?: null,
         'recipeInstructions' => $koraci->map(fn ($k) => ['@type' => 'HowToStep', 'text' => $k])->all() ?: null,
+        'recipeCategory' => \App\Http\Controllers\SiteController::receptKategorija($post->title),
+        'recipeCuisine' => 'Hrvatska',
+        'keywords' => \App\Http\Controllers\SiteController::receptKljucneRijeci($post->title),
         'inLanguage' => 'hr',
         'aggregateRating' => $post->rating_count > 0 ? ['@type' => 'AggregateRating', 'ratingValue' => $post->rating_average, 'ratingCount' => $post->rating_count] : null,
     ]);
