@@ -40,7 +40,7 @@ return new class extends Migration
             ['2', 'kom', 'glavice crvenog luka'],
             ['3', 'žlice', 'svinjske masti ili ulja'],
             ['100', 'g', 'dimljene slanine (po želji)'],
-            ['1', 'žličica', 'slatke mljevene paprike'],
+            ['1', 'žličica', 'dimljene crvene paprike'],
             ['½', 'žličice', 'kima'],
             ['2', 'lista', 'lovora'],
             ['5', 'zrna', 'papra'],
