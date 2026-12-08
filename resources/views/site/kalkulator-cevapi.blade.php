@@ -173,6 +173,8 @@
             Mogu, sirove. Oblikovane ćevape smrzni na pladnju, pa ih prebaci u vrećicu. Traju 2 do 3 mjeseca. Odmrzavaj ih preko noći
             u hladnjaku. Vidi i <a href="/vodici/koliko-hrana-traje-hladnjak-zamrzivac">koliko hrana traje u hladnjaku i zamrzivaču</a>.
         </p>
+        <p>Cijeli postupak korak po korak: <a href="/recepti/domaci-cevapi">recept za domaće ćevape</a>.</p>
+
         <h3>Što poslužiti uz ćevape?</h3>
         <p>
             Klasično: lepinju ili somun, sjeckani crveni luk, kajmak i ajvar. Za veće društvo i ostatak roštilja i pića
