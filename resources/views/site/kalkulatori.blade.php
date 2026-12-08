@@ -13,7 +13,7 @@
     <div class="grid" style="margin-top:32px;">
         @foreach ($kalkulatori as $slug => $k)
             <a href="/kalkulatori/{{ $slug }}" class="card"><div class="body">
-                <div class="ico">{{ $k['ico'] }}</div><h3>{{ $k['naziv'] }}</h3><p>{{ $k['opis'] }}</p>
+                <div class="ico">{{ $k['ico'] }}</div><h3>{{ $k['naziv'] }}</h3><p>{{ $k['opis'] }}</p>@if (($n = \App\Support\Pregledi::broj('kalkulator', $slug)) > 0)<div class="meta" style="margin-top:auto;padding-top:8px;">@include('site._pregledi', ['pregleda' => $n, 'kratko' => true])</div>@endif
             </div></a>
         @endforeach
     </div>

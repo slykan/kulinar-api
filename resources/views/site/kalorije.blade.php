@@ -9,6 +9,7 @@
 @section('content')
     <div class="crumbs"><a href="/">Kulinar.app</a> › Tablica kalorija</div>
     <h1 class="title">🍽️ Tablica kalorija i ugljikohidrata</h1>
+    @if ($pregleda > 0)<p class="ocjena-sazetak">@include('site._pregledi')</p>@endif
     <p class="lead">Kalorije (kcal), ugljikohidrati (UH), šećeri, vlakna, bjelančevine i masti za {{ $ukupno }} namirnica i pića, na 100 g. Upiši naziv da brže nađeš namirnicu, a ako upišeš svoju količinu, sve vrijednosti se preračunaju.</p>
 
     <div class="tool kal-alat noprint">

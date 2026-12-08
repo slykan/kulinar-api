@@ -9,6 +9,7 @@
                 <span class="stars">★ {{ number_format($p->rating_average, 1, ',', '') }}</span><span>({{ $p->rating_count }})</span>
             @endif
             @if ($p->servings)<span>{{ $p->servings }} os.</span>@endif
+            @include('site._pregledi', ['pregleda' => \App\Support\Pregledi::broj('recept', $p->slug), 'kratko' => true])
             <span>{{ $p->user?->name }}</span>
         </div>
     </div>

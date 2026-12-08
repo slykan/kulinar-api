@@ -306,7 +306,8 @@ class SiteController extends Controller
             number_format(($sve[$p[1]]['uh'] ?? 0) * $p[2] / 100, 1, ',', ''),
         ])->values()->all();
 
-        return view('site.kalorije', ['tablica' => $tablica, 'ukupno' => $sve->count(), 'primjeri' => $primjeri]);
+        return view('site.kalorije', ['tablica' => $tablica, 'ukupno' => $sve->count(), 'primjeri' => $primjeri,
+            'pregleda' => \App\Support\Pregledi::zabiljezi(request(), 'stranica', 'tablica-kalorija')]);
     }
 
     /** Recepti koji se vežu uz kolinje (slugovi uredničkih recepata). */
@@ -338,6 +339,7 @@ class SiteController extends Controller
         return view('site.vodic', [
             'v' => $v,
             'ostali' => collect(self::vodici())->where('slug', '!=', $slug)->values()->all(),
+            'pregleda' => \App\Support\Pregledi::zabiljezi(request(), 'vodic', $slug),
         ]);
     }
 
