@@ -36,7 +36,7 @@ return new class extends Migration
         $sastojci = [
             ['600', 'g', 'dimljenih kobasica (jedna od oko 150 g po osobi)'],
             ['800', 'g', 'kiselog kupusa (ribanca)'],
-            ['1', 'kg', 'krumpira'],
+            ['1,2', 'kg', 'krumpira'],
             ['2', 'kom', 'glavice crvenog luka'],
             ['3', 'žlice', 'svinjske masti ili ulja'],
             ['100', 'g', 'dimljene slanine (po želji)'],
