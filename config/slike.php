@@ -34,4 +34,6 @@ return [
     'posts/recept-kobasice-s-grahom-iz-pecnice.jpg' => ['autor' => 'ignis', 'licenca' => 'CC BY-SA 3.0', 'licenca_url' => 'https://creativecommons.org/licenses/by-sa/3.0', 'izvor' => 'https://commons.wikimedia.org/wiki/File:Cassoulet_Carcassonne_FRA_001.JPG'],
     'posts/recept-krumpir-paprikas-s-kobasicom.jpg' => ['autor' => 'Nillerdk', 'licenca' => 'CC BY 3.0', 'licenca_url' => 'https://creativecommons.org/licenses/by/3.0', 'izvor' => 'https://commons.wikimedia.org/wiki/File:Svensk_p%C3%B8lseret.jpg'],
     'posts/recept-kobasice-u-tijestu.jpg' => ['autor' => 'anokarina', 'licenca' => 'CC BY-SA 2.0', 'licenca_url' => 'https://creativecommons.org/licenses/by-sa/2.0', 'izvor' => 'https://commons.wikimedia.org/wiki/File:Little_pigs_in_little_blankets_(26153037072).jpg'],
+    // 08.12.2026. — fitness burek od rižinog papira (migracija 2026_12_08_000001); ilustracija dok ne stigne vlastita fotografija
+    'posts/recept-fitness-burek-rizin-papir.jpg' => ['autor' => 'bryan... from Taipei, Taiwan', 'licenca' => 'CC BY-SA 2.0', 'licenca_url' => 'https://creativecommons.org/licenses/by-sa/2.0', 'izvor' => 'https://commons.wikimedia.org/wiki/File:Food_%E8%8F%A0%E8%8F%9C%26%E7%91%9E%E5%8F%AF%E9%81%94%E8%B5%B7%E5%8F%B8%E5%8D%83%E5%B1%A4%E9%BA%B5,_Spinach_%26_Ricotta_Lasagna,_LONGTABLE,_%E5%8F%B0%E5%8C%97_(15708119113).jpg'],
 ];
