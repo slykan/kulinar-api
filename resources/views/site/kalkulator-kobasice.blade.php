@@ -1,6 +1,6 @@
 @extends('site.layout', [
     'title' => 'Kalkulator začina za kobasice po kg mesa',
-    'description' => 'Koliko soli, paprike, papra i češnjaka ide u domaće kobasice, češnjovke, suhe kobasice, bijele kobasice ili ćevape? Upiši kilograme, a kalkulator izračuna začine, meso i slaninu, crijeva i trošak. Npr. 10 kg mesa = 180 g soli.',
+    'description' => 'Koliko soli, paprike, papra i češnjaka ide u domaće kobasice, češnjovke, suhe kobasice ili bijele kobasice? Upiši kilograme, a kalkulator izračuna začine, meso i slaninu, crijeva i trošak. Npr. 10 kg mesa = 180 g soli.',
     'nav' => 'kalkulatori',
     'narrow' => true,
     'ads' => true,
@@ -22,7 +22,6 @@
                     <option value="cesnjovke">češnjovke (dimljene)</option>
                     <option value="suhe">suhe kobasice (sušene i dimljene)</option>
                     <option value="bijele">bijele kobasice (bez paprike)</option>
-                    <option value="cevapi">ćevapi</option>
                 </select>
             </div>
             <div>
@@ -96,14 +95,13 @@
             <tr><td>Češnjovke</td><td class="num" data-l="Sol">2 % nitritne</td><td class="num" data-l="Paprika">0,6 %</td><td class="num" data-l="Češnjak">1 %</td><td class="num" data-l="Papar">0,3 %</td></tr>
             <tr><td>Suhe kobasice</td><td class="num" data-l="Sol">2,6 % nitritne</td><td class="num" data-l="Paprika">1,6 %</td><td class="num" data-l="Češnjak">0,4 %</td><td class="num" data-l="Papar">0,3 %</td></tr>
             <tr><td>Bijele kobasice</td><td class="num" data-l="Sol">1,7 %</td><td class="num" data-l="Paprika">—</td><td class="num" data-l="Češnjak">0,2 %</td><td class="num" data-l="Papar">0,3 % bijeli</td></tr>
-            <tr><td>Ćevapi</td><td class="num" data-l="Sol">1,5 %</td><td class="num" data-l="Paprika">—</td><td class="num" data-l="Češnjak">0,5 %</td><td class="num" data-l="Papar">0,3 %</td></tr>
         </table>
         <ul>
             <li><strong>Kobasice za pečenje</strong>: svježe, peku se ili kuhaju unutar par dana ili se zamrznu. Većini je ispod 1,5 % soli bljutavo, a iznad 2,2 % preslano.</li>
             <li><strong>Češnjovke</strong> imaju dvostruko više češnjaka i kratko se dime. Zbog dimljenja idu s nitritnom soli.</li>
             <li><strong>Suhe kobasice</strong> se dime i suše tjednima, pa trebaju više soli i obavezno nitritnu sol. Pogledaj i <a href="/kalkulatori/susenje">kalkulator sušenja</a>.</li>
             <li><strong>Bijele kobasice</strong> su bez paprike, s bijelim paprom, muškatnim oraščićem, koricom limuna i peršinom.</li>
-            <li><strong>Ćevapi</strong> se ne pune u crijeva, nego oblikuju rukom. Soda bikarbona i gazirana voda čine ih mekanima i sočnima.</li>
+            <li><strong>Ćevapi</strong> se ne pune u crijeva i imaju drugačije meso i začine, pa imaju <a href="/kalkulatori/cevapi">svoj kalkulator za ćevape</a>.</li>
         </ul>
         <div class="warn">
             <strong>Za sušene i dimljene kobasice</strong> (češnjovke, suhe kobasice, kulen) obična sol nije dovoljna. Takve
@@ -224,9 +222,7 @@
             extra: [], crijeva: ['svinjska crijeva 32–36 mm', 0.9], komG: 200, kom: ['kobasica', 'kobasice', 'kobasica'], porcija: 0, gubitak: 0.35, meso: 'Svinjsko meso (but, lopatica, obrezci)', cMeso: 7 },
         bijele: { fat: 25, sol: 1.7, solMin: 1.2, solMax: 2.2, nitrit: false, pap: 0, ljuta: 0, ces: 0.2, papar: ['Mljeveni bijeli papar', 0.3], secer: 0,
             extra: [['Muškatni oraščić', 0.05, 'g', 60], ['Naribana korica limuna', 0.1, 'g', 10], ['Svježi peršin, sitno sjeckan', 0.5, 'g', 15], ['Bijelo vino, hladno', 3, 'ml', 4]],
-            crijeva: ['svinjska crijeva 28–32 mm', 0.7], komG: 120, kom: ['kobasica', 'kobasice', 'kobasica'], porcija: 250, meso: 'Svinjsko meso (vrat, lopatica)', cMeso: 7.5 },
-        cevapi: { fat: 20, sol: 1.5, solMin: 1.0, solMax: 2.0, nitrit: false, pap: 0, ljuta: 0, ces: 0.5, papar: ['Mljeveni papar', 0.3], secer: 0,
-            extra: [['Soda bikarbona', 0.3, 'g', 4], ['Gazirana mineralna voda', 10, 'ml', 0.8]], crijeva: null, komG: 30, kom: ['ćevap', 'ćevapa', 'ćevapa'], porcija: 300, cevapi: true, cMeso: 10 }
+            crijeva: ['svinjska crijeva 28–32 mm', 0.7], komG: 120, kom: ['kobasica', 'kobasice', 'kobasica'], porcija: 250, meso: 'Svinjsko meso (vrat, lopatica)', cMeso: 7.5 }
     };
     var C = { sol: 0.8, nitrit: 3, pap: 20, ces: 8, papar: 30, secer: 1.2 };
     var nf = new Intl.NumberFormat('hr-HR', { maximumFractionDigits: 2 }), nf1 = new Intl.NumberFormat('hr-HR', { maximumFractionDigits: 1 });
@@ -248,7 +244,6 @@
         $('ljutina').disabled = !v.pap;
         $('bezsecera').disabled = !v.secer;
         $('nitrit').hidden = !v.nitrit;
-        $('cCrijeva').parentNode.style.display = v.crijeva ? '' : 'none';
     }
 
     function calc() {
@@ -282,22 +277,17 @@
         // masnoća: čisto meso ~10 %, slanina ~70 %
         var f = +$('mast').value / 100, udioSlanine = Math.min(1, Math.max(0, (f - 0.10) / 0.60));
         var slanina = masa * udioSlanine, meso = masa - slanina, m = '';
-        if (v.cevapi) m = '<tr><td>Junetina (vrat, plećka)</td><td class="num"><strong>' + kg(meso / 2) + '</strong></td></tr><tr><td>Svinjetina ili janjetina</td><td class="num"><strong>' + kg(meso / 2) + '</strong></td></tr>';
-        else m = '<tr><td>' + v.meso + '</td><td class="num"><strong>' + kg(meso) + '</strong></td></tr>';
-        m += '<tr><td>' + (v.cevapi ? 'Masnije meso ili slanina' : 'Slanina (leđna ili potrbušina)') + '</td><td class="num"><strong>' + kg(slanina) + '</strong></td></tr>';
+        m = '<tr><td>' + v.meso + '</td><td class="num"><strong>' + kg(meso) + '</strong></td></tr>'
+            + '<tr><td>Slanina (leđna ili potrbušina)</td><td class="num"><strong>' + kg(slanina) + '</strong></td></tr>';
         $('meso').innerHTML = masa ? m : '';
         $('hint').innerHTML = masa ? 'Na ' + kg(masa) + ' nadjeva s ' + Math.round(f * 100) + ' % masnoće ide oko <strong>' + Math.round(udioSlanine * 100) + ' % slanine</strong> i ' + Math.round((1 - udioSlanine) * 100) + ' % mesa.' : '';
 
         // crijeva, broj komada, porcije, trošak
         var s = [], trosak = meso * num('cMeso') + slanina * num('cSlanina') + trosakZacina;
         if (masa) {
-            if (v.crijeva) {
-                var metri = Math.ceil(masa / v.crijeva[1] * 1.1 * 2) / 2;
-                trosak += metri * num('cCrijeva');
-                s.push('Crijeva: <strong>oko ' + nf1.format(metri) + ' m</strong> (' + v.crijeva[0] + ', s 10 % rezerve)');
-            } else {
-                s.push('Crijeva ne trebaju, ćevapi se oblikuju rukom na komade od oko 30 g');
-            }
+            var metri = Math.ceil(masa / v.crijeva[1] * 1.1 * 2) / 2;
+            trosak += metri * num('cCrijeva');
+            s.push('Crijeva: <strong>oko ' + nf1.format(metri) + ' m</strong> (' + v.crijeva[0] + ', s 10 % rezerve)');
             s.push('Dobiješ oko <strong>' + kom(Math.max(1, Math.round(g / v.komG)), v.kom) + '</strong> (po ' + v.komG + ' g)');
             if (v.gubitak) s.push('Nakon sušenja ostaje oko <strong>' + kg(masa * (1 - v.gubitak)) + '</strong> suhih kobasica (gube 30–40 % mase)');
             if (v.porcija) s.push('Dovoljno za oko <strong>' + Math.max(1, Math.round(g / v.porcija)) + ' porcija</strong> (' + v.porcija + ' g po osobi)');
@@ -312,6 +302,8 @@
     }
 
     var q = new URLSearchParams(location.search);
+    // ćevapi su prije bili ovdje, sad imaju svoj kalkulator
+    if (q.get('vrsta') === 'cevapi') { location.replace('/kalkulatori/cevapi' + (+q.get('kg') > 0 ? '?kg=' + q.get('kg') : '')); return; }
     if (V[q.get('vrsta')]) $('vrsta').value = q.get('vrsta');
     if (+q.get('kg') > 0) $('kg').value = q.get('kg');
     postavi(true);
