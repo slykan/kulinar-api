@@ -79,6 +79,9 @@
         .zvjezdice:hover button { color: #ffb020; }
         .zvjezdice button:hover ~ button { color: #555; }
         .ocjena-sazetak { color: var(--muted); font-size: .95rem; margin: -4px 0 18px; }
+        .ocjena-sazetak { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+        .pregledi { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); white-space: nowrap; }
+        .pregledi svg { color: var(--o); flex: none; }
         .dno-dijeljenje { margin-top: 40px; display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px 26px; }
         .dno-dijeljenje h3 { margin: 0 0 4px; }
         .dno-dijeljenje p { color: var(--muted); margin: 0; font-size: .93rem; }

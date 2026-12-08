@@ -42,6 +42,7 @@
         @if ($post->published_at)<span>· {{ $post->published_at->format('d.m.Y.') }}</span>@endif
         @if ($post->servings)<span>· {{ \App\Http\Controllers\SiteController::osobe($post->servings) }}</span>@endif
         @if ($post->rating_count > 0)<span>· <span class="stars">★ {{ number_format($post->rating_average, 1, ',', '') }}</span> ({{ $post->rating_count }} ocjena)</span>@endif
+        @if ($pregleda > 0)<span>· @include('site._pregledi')</span>@endif
     </div>
 
     @if ($img)

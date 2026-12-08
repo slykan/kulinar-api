@@ -241,6 +241,7 @@ class SiteController extends Controller
             'sastojciKol' => $sastojciKol,
             'indeksiraj' => $duljina >= self::MIN_INDEX_CHARS,
             'slicni' => $slicni,
+            'pregleda' => \App\Support\Pregledi::zabiljezi(request(), 'recept', $post->slug),
             'mojaOcjena' => auth()->check() ? DB::table('ratings')->where('user_id', auth()->id())->where('post_id', $post->id)->value('rating') : null,
             'spremljen' => auth()->check() && DB::table('bookmarks')->where('user_id', auth()->id())->where('post_id', $post->id)->exists(),
         ]);
@@ -275,6 +276,7 @@ class SiteController extends Controller
             'ocjene' => $ocjene,
             'ogImage' => is_file($og) ? url('og/kalkulatori/'.$slug.'.png').'?v='.filemtime($og) : null,
             'ogImageSize' => [1200, 630],
+            'pregleda' => \App\Support\Pregledi::zabiljezi(request(), 'kalkulator', $slug),
             'ostali' => array_diff_key(self::KALKULATORI, [$slug => true]),
         ]);
     }
