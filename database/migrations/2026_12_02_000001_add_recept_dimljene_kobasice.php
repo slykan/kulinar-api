@@ -44,7 +44,6 @@ return new class extends Migration
             ['½', 'žličice', 'kima'],
             ['2', 'lista', 'lovora'],
             ['5', 'zrna', 'papra'],
-            ['300', 'ml', 'vode ili juhe'],
             ['1', 'žlica', 'brašna (za zapršku, po želji)'],
             ['', '', 'sol, senf i hren za posluživanje'],
         ];
@@ -52,7 +51,7 @@ return new class extends Migration
         $koraci = [
             'Kiseli kupus probaj. Ako je jako kiseo ili slan, isperi ga u cjedilu pod hladnom vodom i dobro ocijedi rukama.',
             'U širem loncu na 1 žlici masti kratko popirjaj pola luka narezanog na tanko i slaninu narezanu na kockice. Kad luk omekša, makni lonac s vatre, umiješaj papriku i odmah dodaj kupus, kim, lovor i papar u zrnu.',
-            'Nalij vodu ili juhu, poklopi i pirjaj na laganoj vatri 30 minuta. Povremeno promiješaj i dolij malo vode ako se kupus počne hvatati za dno.',
+            'Poklopi i pirjaj na laganoj vatri 30 minuta. Kupus se pirja u vlastitom soku, bez vode. Povremeno promiješaj, a ako se počne hvatati za dno, smanji vatru i dodaj žlicu-dvije rasola od kupusa.',
             'Kobasice izbockaj iglom na nekoliko mjesta ili zareži kožu, da ne popucaju. Utisni ih u kupus, poklopi i pirjaj još 20 do 25 minuta, dok se ne zagriju do sredine i kupus ne upije njihov dimljeni okus.',
             'Dok se kupus pirja, krumpir oguli, nareži na kocke od 3 cm i kuhaj u posoljenoj vodi 12 do 15 minuta, dok ne omekša. Ocijedi ga i pusti da se 5 minuta posuši na pari.',
             'U velikoj tavi zagrij preostalu mast, dodaj ostatak luka i krumpir. Prži na srednje jakoj vatri 10 minuta, povremeno okreći, dok krumpir ne dobije zlatnu koricu. Posoli i popapri.',
