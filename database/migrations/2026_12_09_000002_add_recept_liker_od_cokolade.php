@@ -34,7 +34,7 @@ return new class extends Migration
             ['1', 'L', 'mlijeka (punomasno, 3,2 % m.m.)'],
             ['300', 'g', 'čokolade za kuhanje'],
             ['200', 'g', 'šećera'],
-            ['1', 'vrećica', 'vanilin šećera'],
+            ['2', 'vrećice', 'vanilin šećera'],
             ['300', 'ml', 'ruma (domaći ili tamni)'],
         ];
 
