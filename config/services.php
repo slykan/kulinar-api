@@ -58,4 +58,7 @@ return [
         'secret'   => env('TURNSTILE_SECRET_KEY'),
     ],
 
+    // Puls: tajna za provjeru poziva /s/podaci (ID posjetitelja), ista kao u postavkama stranice na Pulsu
+    'puls' => ['veza_tajna' => env('PULS_VEZA_TAJNA')],
+
 ];

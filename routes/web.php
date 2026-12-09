@@ -69,3 +69,7 @@ Route::permanentRedirect('/privacy', '/privatnost');
 foreach (['login', 'register', 'profil', 'posts/create'] as $p) {
     Route::redirect('/'.$p, '/app/#/'.$p);
 }
+
+// Puls: ID posjetitelja (p.js data-veza) i podaci o prijavljenom korisniku za Puls
+Route::get('/s/veza', [\App\Http\Controllers\PulsVezaController::class, 'veza'])->middleware('throttle:120,1');
+Route::get('/s/podaci', [\App\Http\Controllers\PulsVezaController::class, 'podaci'])->middleware('throttle:300,1');
