@@ -88,6 +88,9 @@
 @push('scripts')
 <style>
     .mk-glava { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+    .mk-glava h1.title { overflow-wrap: anywhere; }
+    /* mobitel: „Novi recept“ u svom retku ispod imena, preko cijele širine */
+    @media (max-width: 600px) { .mk-glava { gap: 12px 14px; } .mk-glava h1.title { font-size: 1.5rem !important; } .mk-glava > .btn { flex: 1 0 100%; justify-content: center; } }
     .mk-tabovi { display: flex; gap: 6px; border-bottom: 1px solid var(--line); margin-bottom: 24px; overflow-x: auto; }
     .mk-tabovi a { padding: 10px 14px; font-weight: 700; color: var(--muted); border-bottom: 2px solid transparent; white-space: nowrap; }
     .mk-tabovi a.on { color: var(--text); border-color: var(--o); }
