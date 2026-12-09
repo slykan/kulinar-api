@@ -8,7 +8,10 @@
 
 @section('content')
     <div class="crumbs"><a href="/">Kulinar.app</a> › Tablica kalorija</div>
-    <h1 class="title">🍽️ Tablica kalorija i ugljikohidrata</h1>
+    <div class="naslov-red">
+        <h1 class="title">🍽️ Tablica kalorija i ugljikohidrata</h1>
+        @include('site._podijeli', ['naslov' => 'Tablica kalorija i ugljikohidrata — Kulinar.app', 'tekst' => 'Kalorije, ugljikohidrati, bjelančevine i masti na 100 g za '.$ukupno.' namirnica i pića.'])
+    </div>
     @if (isset($pregleda))<p class="ocjena-sazetak">@include('site._pregledi')</p>@endif
     <p class="lead">Kalorije (kcal), ugljikohidrati (UH), šećeri, vlakna, bjelančevine i masti za {{ $ukupno }} namirnica i pića, na 100 g. Upiši naziv da brže nađeš namirnicu, a ako upišeš svoju količinu, sve vrijednosti se preračunaju.</p>
 
