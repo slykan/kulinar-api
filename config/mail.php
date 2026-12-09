@@ -110,6 +110,9 @@ return [
     |
     */
 
+    // admin dobije skrivenu kopiju pozdravnog maila novih korisnika
+    'admin' => env('MAIL_ADMIN'),
+
     'from' => [
         'address' => env('MAIL_FROM_ADDRESS', 'hello@example.com'),
         'name' => env('MAIL_FROM_NAME', env('APP_NAME', 'Laravel')),

@@ -47,6 +47,27 @@ class User extends Authenticatable
         return $this->hasMany(Rating::class);
     }
 
+    /** Svaki novi korisnik (web, aplikacija, e-mail ili Google) dobije pozdravni mail; admin (MAIL_ADMIN) skrivenu kopiju. Šalje se nakon odgovora. */
+    protected static function booted(): void
+    {
+        static::created(function (User $user): void {
+            if (! $user->email || $user->email === self::UREDNISTVO_EMAIL) {
+                return;
+            }
+            dispatch(function () use ($user): void {
+                try {
+                    $mail = \Illuminate\Support\Facades\Mail::to($user->email);
+                    if ($admin = config('mail.admin')) {
+                        $mail->bcc($admin);
+                    }
+                    $mail->send(new \App\Mail\DobrodoslicaMail($user));
+                } catch (\Throwable $e) {
+                    report($e);
+                }
+            })->afterResponse();
+        });
+    }
+
     /** Račun uredništva (recepti Kulinar.app): slika profila je logo. */
     public const UREDNISTVO_EMAIL = 'urednistvo@kulinar.app';
 
