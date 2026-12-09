@@ -100,6 +100,7 @@
     .klizac-str:hover { border-color: var(--o); color: var(--o); }
     .klizac-tocke { display: flex; gap: 7px; flex-wrap: wrap; justify-content: center; max-width: 70%; }
     .klizac-tocke button { width: 9px; height: 9px; border-radius: 50%; border: 0; padding: 0; background: var(--line); cursor: pointer; transition: background .2s, width .2s; }
+    .klizac-tocke.broj { font-size: .9rem; font-weight: 700; color: var(--muted); min-width: 64px; }
     .klizac-tocke button.on { background: var(--o); width: 22px; border-radius: 6px; }
     @media (max-width: 900px) { .klizac-traka { grid-auto-columns: calc((100% - 18px) / 2); } }
     @media (max-width: 600px) { .klizac-traka { grid-auto-columns: 86%; gap: 12px; } }
@@ -120,6 +121,10 @@
         }
         function crtajTocke() {
             var n = brojStr();
+            k.querySelector('.klizac-kontrole').hidden = n < 2;
+            // puno stranica (mobitel, 1 po stranici): umjesto točkica broj „3 / 18”
+            if (n > 8) { tocke.classList.add('broj'); tocke.textContent = (trenutna() + 1) + ' / ' + n; return; }
+            tocke.classList.remove('broj');
             if (tocke.children.length !== n) {
                 tocke.innerHTML = '';
                 for (var i = 0; i < n; i++) { var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Stranica ' + (i + 1)); b.dataset.i = i; tocke.appendChild(b); }
