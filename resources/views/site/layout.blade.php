@@ -85,7 +85,8 @@
         .dno-dijeljenje { margin-top: 40px; display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px 26px; }
         .dno-dijeljenje h3 { margin: 0 0 4px; }
         .dno-dijeljenje p { color: var(--muted); margin: 0; font-size: .93rem; }
-        @media (max-width: 560px) { .naslov-red .podijeli { margin-top: 4px; } }
+        /* mobitel: Podijeli iznad naslova (desno), naslov preko cijele širine */
+        @media (max-width: 560px) { .naslov-red { flex-direction: column-reverse; align-items: stretch; gap: 6px; } .naslov-red .podijeli { margin-top: 0; align-self: flex-end; } .naslov-red h1.title { width: 100%; } }
 
         main { padding: 48px 0 72px; }
         .eyebrow { display: inline-block; font-size: .78rem; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: var(--o); margin-bottom: 12px; }
