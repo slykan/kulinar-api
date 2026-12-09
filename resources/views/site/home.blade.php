@@ -48,12 +48,20 @@
     </a>
 
     <h2 class="sec">Kalkulatori <a href="/kalkulatori">Svi kalkulatori →</a></h2>
-    <div class="grid">
+    {{-- klizač: 3 kalkulatora po stranici (mobitel 1, tablet 2), sam se prebacuje svakih 6 s, staje kad je miš/prst na njemu --}}
+    <div class="klizac" data-klizac>
+        <div class="klizac-traka" tabindex="0" aria-label="Kalkulatori">
         @foreach ($kalkulatori as $slug => $k)
             <a href="/kalkulatori/{{ $slug }}" class="card"><div class="body">
                 <div class="ico">{{ $k['ico'] }}</div><h3>{{ $k['naziv'] }}</h3><p>{{ $k['opis'] }}</p>@if (($n = \App\Support\Pregledi::broj('kalkulator', $slug)) >= 0)<div class="meta" style="margin-top:auto;padding-top:8px;">@include('site._pregledi', ['pregleda' => $n, 'kratko' => true])</div>@endif
             </div></a>
         @endforeach
+        </div>
+        <div class="klizac-kontrole">
+            <button type="button" class="klizac-str" data-smjer="-1" aria-label="Prethodni kalkulatori">‹</button>
+            <div class="klizac-tocke"></div>
+            <button type="button" class="klizac-str" data-smjer="1" aria-label="Sljedeći kalkulatori">›</button>
+        </div>
     </div>
 
     @if ($recepti->isNotEmpty())
@@ -80,3 +88,63 @@
 
     <style>@media (max-width: 760px) { .hero { grid-template-columns: 1fr !important; } }</style>
 @endsection
+
+@push('scripts')
+<style>
+    .klizac-traka { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 36px) / 3); gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; overscroll-behavior-x: contain; position: relative; padding-bottom: 2px; }
+    .klizac-traka::-webkit-scrollbar { display: none; }
+    .klizac-traka > .card { scroll-snap-align: start; }
+    .klizac-traka > .card:hover { transform: none; }
+    .klizac-kontrole { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 14px; }
+    .klizac-str { width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--card); color: var(--text); font-size: 1.4rem; line-height: 1; cursor: pointer; display: grid; place-items: center; padding: 0 0 3px; font-family: inherit; }
+    .klizac-str:hover { border-color: var(--o); color: var(--o); }
+    .klizac-tocke { display: flex; gap: 7px; flex-wrap: wrap; justify-content: center; max-width: 70%; }
+    .klizac-tocke button { width: 9px; height: 9px; border-radius: 50%; border: 0; padding: 0; background: var(--line); cursor: pointer; transition: background .2s, width .2s; }
+    .klizac-tocke button.on { background: var(--o); width: 22px; border-radius: 6px; }
+    @media (max-width: 900px) { .klizac-traka { grid-auto-columns: calc((100% - 18px) / 2); } }
+    @media (max-width: 600px) { .klizac-traka { grid-auto-columns: 86%; gap: 12px; } }
+    @media (prefers-reduced-motion: reduce) { .klizac-traka { scroll-behavior: auto; } }
+</style>
+<script>
+(function () {
+    document.querySelectorAll('[data-klizac]').forEach(function (k) {
+        var traka = k.querySelector('.klizac-traka'), kartice = [].slice.call(traka.children), tocke = k.querySelector('.klizac-tocke');
+        var mirno = window.matchMedia('(prefers-reduced-motion: reduce)').matches, stoji = false, tajmer = null;
+        function poStr() { return Math.max(1, Math.round(traka.clientWidth / (kartice[0].getBoundingClientRect().width + 1))); }
+        function brojStr() { return Math.ceil(kartice.length / poStr()); }
+        function trenutna() { var po = poStr(), i = 0, x = traka.scrollLeft; kartice.forEach(function (c, j) { if (c.offsetLeft - kartice[0].offsetLeft <= x + 5) i = j; }); return Math.min(brojStr() - 1, Math.round(i / po)); }
+        function idi(s) {
+            var n = brojStr(); s = (s + n) % n;
+            var c = kartice[Math.min(kartice.length - 1, s * poStr())];
+            traka.scrollTo({ left: c.offsetLeft - kartice[0].offsetLeft, behavior: mirno ? 'auto' : 'smooth' });
+        }
+        function crtajTocke() {
+            var n = brojStr();
+            if (tocke.children.length !== n) {
+                tocke.innerHTML = '';
+                for (var i = 0; i < n; i++) { var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Stranica ' + (i + 1)); b.dataset.i = i; tocke.appendChild(b); }
+            }
+            var t = trenutna();
+            [].forEach.call(tocke.children, function (b, i) { b.classList.toggle('on', i === t); });
+            k.querySelector('.klizac-kontrole').hidden = n < 2;
+        }
+        tocke.addEventListener('click', function (e) { if (e.target.dataset.i) { idi(+e.target.dataset.i); odgodi(); } });
+        k.querySelectorAll('.klizac-str').forEach(function (b) { b.addEventListener('click', function () { idi(trenutna() + (+b.dataset.smjer)); odgodi(); }); });
+        var crt = null;
+        traka.addEventListener('scroll', function () { clearTimeout(crt); crt = setTimeout(crtajTocke, 80); }, { passive: true });
+        window.addEventListener('resize', crtajTocke);
+
+        // samo se prebacuje svakih 6 s; staje dok je miš ili fokus na njemu, a nakon dodira ili klika čeka 12 s
+        function kreni() { clearInterval(tajmer); if (!mirno) tajmer = setInterval(function () { if (!stoji && document.visibilityState === 'visible') idi(trenutna() + 1); }, 6000); }
+        var odgoda = null;
+        function odgodi() { clearInterval(tajmer); clearTimeout(odgoda); odgoda = setTimeout(kreni, 12000); }
+        k.addEventListener('mouseenter', function () { stoji = true; });
+        k.addEventListener('mouseleave', function () { stoji = false; });
+        k.addEventListener('focusin', function () { stoji = true; });
+        k.addEventListener('focusout', function () { stoji = false; });
+        traka.addEventListener('touchstart', odgodi, { passive: true });
+        crtajTocke(); kreni();
+    });
+})();
+</script>
+@endpush
