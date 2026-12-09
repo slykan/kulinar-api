@@ -457,7 +457,7 @@ class SiteController extends Controller
         $ima = fn (array $rijeci) => collect($rijeci)->contains(fn ($r) => str_contains($t, $r));
         return match (true) {
             $ima(['fitness', 'rižin papir', 'rižinog papira']) => 'Fitness',
-            $ima(['vino', 'napitak', 'sok', 'čaj']) => 'Napitak',
+            $ima(['vino', 'napitak', 'sok', 'čaj', 'liker']) => 'Napitak',
             $ima(['kolač', 'fritule', 'palačink', 'buhtle', 'orahnjač', 'medenjac', 'kiflice', 'torta', 'kolači']) => 'Desert',
             $ima(['kiseli kupus', 'zimnica', 'ajvar', 'turšij']) => 'Zimnica',
             $ima(['krvavice', 'švargla', 'čvarci', 'domaće kobasice', 'domaće češnjovke', 'kulen']) => 'Kolinje',
