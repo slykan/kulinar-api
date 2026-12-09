@@ -147,7 +147,7 @@
     h3.pod { margin: 24px 0 4px; font-size: 1.05rem; }
     .sitno { display: block; color: var(--dim); font-weight: 400; font-size: .82rem; }
     .tool table.t { table-layout: auto; }
-    .kartice { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0 6px; }
+    .kartice { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 18px 0 6px; }
     .kartica { background: var(--card2, rgba(255,255,255,.04)); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
     .kartica .k-n { color: var(--muted); font-size: .85rem; font-weight: 600; }
     .kartica .k-b { font-size: 1.7rem; font-weight: 800; line-height: 1.15; margin-top: 4px; }
@@ -159,13 +159,12 @@
     @media (max-width: 760px) {
         .red3 { grid-template-columns: 1fr 1fr; }
         .kartice { grid-template-columns: 1fr 1fr; }
-        .kartice .glavna { grid-column: 1 / -1; }
         .tool table.t td, .tool table.t th { padding: 10px 6px; }
     }
 </style>
 <script>
 (function () {
-    var nf = new Intl.NumberFormat('hr-HR', { maximumFractionDigits: 1 }), n0 = new Intl.NumberFormat('hr-HR', { maximumFractionDigits: 0 });
+    var nf = new Intl.NumberFormat('hr-HR', { maximumFractionDigits: 1 }), nf2 = new Intl.NumberFormat('hr-HR', { maximumFractionDigits: 2 }), n0 = new Intl.NumberFormat('hr-HR', { maximumFractionDigits: 0 });
     function $(id) { return document.getElementById(id); }
     function num(id) { return Math.max(0, parseFloat(String($(id).value).replace(',', '.')) || 0); }
     function kcal(x) { return n0.format(Math.round(x / 10) * 10); }
@@ -201,7 +200,7 @@
         $('hint').innerHTML = 'BMI <strong>' + nf.format(bmi) + '</strong> (' + bmiOpis + '). Zdrava težina za tvoju visinu je otprilike <strong>'
             + n0.format(zdravoOd) + '–' + n0.format(zdravoDo) + ' kg</strong>.';
 
-        var k = kartica(mrsavi ? 'Jedi dnevno za mršavljenje' : 'Jedi dnevno da zadržiš težinu', kcal(p.kcal), 'kcal', mrsavi ? 'oko ' + nf.format(p.tjedno) + ' kg manje tjedno' : '', true)
+        var k = kartica(mrsavi ? 'Jedi dnevno za mršavljenje' : 'Jedi dnevno da zadržiš težinu', kcal(p.kcal), 'kcal', mrsavi ? 'oko ' + nf2.format(Math.round(p.tjedno * 20) / 20) + ' kg manje tjedno' : '', true)
             + kartica('Dnevna potrošnja', kcal(tdee), 'kcal', 's ovoliko ostaješ na istoj težini')
             + kartica('Bazalni metabolizam', kcal(bmr), 'kcal', 'potrošnja u mirovanju');
         if (mrsavi && isFinite(p.tjedana)) {
@@ -212,9 +211,9 @@
 
         // upozorenja: minimum kalorija, cilj ispod zdrave težine, prebrz tempo
         var u = [];
-        if (p.ogranicen) u.push('Za tempo od ' + nf.format(tempo) + ' kg tjedno trebalo bi jesti manje od ' + n0.format(minimum) + ' kcal, a ispod toga se bez liječnika ne preporučuje ići. Zato je računano s ' + n0.format(minimum) + ' kcal i oko ' + nf.format(p.tjedno) + ' kg tjedno. Brže možeš uz više kretanja.');
+        if (p.ogranicen) u.push('Za tempo od ' + nf2.format(tempo) + ' kg tjedno trebalo bi jesti manje od ' + n0.format(minimum) + ' kcal, a ispod toga se bez liječnika ne preporučuje ići. Zato je računano s ' + n0.format(minimum) + ' kcal i oko ' + nf.format(p.tjedno) + ' kg tjedno. Brže možeš uz više kretanja.');
         if (mrsavi && cilj < zdravoOd) u.push('Ciljna težina je ispod zdravog raspona za tvoju visinu (BMI ispod 18,5). Razmisli o višem cilju.');
-        if (mrsavi && tempo > kg * 0.01) u.push('Tempo od ' + nf.format(tempo) + ' kg tjedno je više od 1 % tvoje težine. Sporije mršavljenje lakše se održi i manje troši mišiće.');
+        if (mrsavi && tempo > kg * 0.01) u.push('Tempo od ' + nf2.format(tempo) + ' kg tjedno je više od 1 % tvoje težine. Sporije mršavljenje lakše se održi i manje troši mišiće.');
         $('upoz').hidden = !u.length; $('upoz').innerHTML = u.join('<br><br>');
 
         // makronutrijenti: bjelančevine 1,8 g/kg ciljne težine (kod pretilosti računato od gornje zdrave težine), masti 25 % (barem 0,6 g/kg), ostatak UH
@@ -230,7 +229,7 @@
 
         $('tempa').innerHTML = mrsavi ? [0.25, 0.5, 0.75, 1].map(function (t) {
             var x = plan(t);
-            return '<tr' + (t === tempo ? ' style="font-weight:800"' : '') + '><td>' + nf.format(t) + ' kg tjedno' + (x.ogranicen ? '<span class="sitno">ispod minimuma, stvarno ' + nf.format(x.tjedno) + ' kg</span>' : '') + '</td><td class="num">' + kcal(x.kcal) + '</td><td class="num">' + (isFinite(x.tjedana) ? trajanje(x.tjedana) : '–') + '</td></tr>';
+            return '<tr' + (t === tempo ? ' style="font-weight:800"' : '') + '><td>' + nf2.format(t) + ' kg tjedno' + (x.ogranicen ? '<span class="sitno">ispod minimuma, stvarno ' + nf.format(x.tjedno) + ' kg</span>' : '') + '</td><td class="num">' + kcal(x.kcal) + '</td><td class="num">' + (isFinite(x.tjedana) ? trajanje(x.tjedana) : '–') + '</td></tr>';
         }).join('') : '<tr><td colspan="3">Ciljna težina nije manja od trenutne, pa je prikazan unos za održavanje.</td></tr>';
 
         var s = [];

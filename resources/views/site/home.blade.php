@@ -72,13 +72,20 @@
     @endif
 
     <h2 class="sec">Vodiči <a href="/vodici">Svi vodiči →</a></h2>
-    <div class="grid">
+    <div class="klizac" data-klizac>
+        <div class="klizac-traka" tabindex="0" aria-label="Vodiči">
         @foreach ($vodici as $v)
             <a href="/vodici/{{ $v['slug'] }}" class="card"><div class="body">
                 <span class="pill" style="align-self:flex-start;">Vodič · {{ $v['read'] }}</span>
                 <h3>{{ $v['title'] }}</h3><p>{{ $v['excerpt'] }}</p>@if (($n = \App\Support\Pregledi::broj('vodic', $v['slug'])) >= 0)<div class="meta" style="margin-top:auto;padding-top:8px;">@include('site._pregledi', ['pregleda' => $n, 'kratko' => true])</div>@endif
             </div></a>
         @endforeach
+        </div>
+        <div class="klizac-kontrole">
+            <button type="button" class="klizac-str" data-smjer="-1" aria-label="Prethodni vodiči">‹</button>
+            <div class="klizac-tocke"></div>
+            <button type="button" class="klizac-str" data-smjer="1" aria-label="Sljedeći vodiči">›</button>
+        </div>
     </div>
 
     <div class="cta">
@@ -108,7 +115,7 @@
 </style>
 <script>
 (function () {
-    document.querySelectorAll('[data-klizac]').forEach(function (k) {
+    document.querySelectorAll('[data-klizac]').forEach(function (k, idx) {
         var traka = k.querySelector('.klizac-traka'), kartice = [].slice.call(traka.children), tocke = k.querySelector('.klizac-tocke');
         var mirno = window.matchMedia('(prefers-reduced-motion: reduce)').matches, stoji = false, tajmer = null;
         function poStr() { return Math.max(1, Math.round(traka.clientWidth / (kartice[0].getBoundingClientRect().width + 1))); }
@@ -148,7 +155,7 @@
         k.addEventListener('focusin', function () { stoji = true; });
         k.addEventListener('focusout', function () { stoji = false; });
         traka.addEventListener('touchstart', odgodi, { passive: true });
-        crtajTocke(); kreni();
+        crtajTocke(); setTimeout(kreni, idx * 3000);   // drugi klizač kasni 3 s, da se ne prebacuju zajedno
     });
 })();
 </script>
