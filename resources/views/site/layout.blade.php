@@ -265,19 +265,18 @@
                 <li><a href="/tablica-kalorija">Tablica kalorija</a></li>
             </ul></div>
             <div><h4>Kalkulatori</h4><ul>
-                {{-- 5 najposjećenijih kalkulatora (brojač pregleda), kratki nazivi --}}
-                @php
-                    $kratko = ['kobasice' => 'Začini za kobasice', 'svinja' => 'Koliko mesa daje svinja', 'mast-cvarci' => 'Mast i čvarci', 'tursija' => 'Salamura za turšiju', 'sarma' => 'Sarma', 'peka' => 'Peka', 'kulen' => 'Kulen', 'tripice' => 'Tripice', 'kiseli-kupus' => 'Kiseli kupus', 'susenje' => 'Sušenje mesa', 'soljenje' => 'Soljenje šunke i slanine', 'crijeva' => 'Koliko crijeva treba',
-                        'pecenje' => 'Pečenje za goste', 'tjestenina' => 'Tjestenina po osobi', 'krumpir' => 'Krumpir po osobi', 'proslava' => 'Hrana za proslavu',
-                        'kalorije-za-mrsavljenje' => 'Kalorije za mršavljenje', 'cevapi' => 'Ćevapi'];
-                    $najKalk = collect(\App\Http\Controllers\SiteController::KALKULATORI)
-                        ->map(fn ($k, $slug) => ['slug' => $slug, 'naziv' => $kratko[$slug] ?? \Illuminate\Support\Str::ucfirst(preg_replace('/^Kalkulator (za )?/u', '', $k['naziv'])), 'n' => \App\Support\Pregledi::broj('kalkulator', $slug)])
-                        ->sortByDesc('n')->take(5);
-                @endphp
-                @foreach ($najKalk as $nk)
-                    <li><a href="/kalkulatori/{{ $nk['slug'] }}">{{ $nk['naziv'] }}</a></li>
-                @endforeach
-                <li><a href="/kalkulatori" style="color:var(--o);font-weight:700;">Svi kalkulatori →</a></li>
+                <li><a href="/kalkulatori/kobasice">Začini za kobasice</a></li>
+                <li><a href="/kalkulatori/svinja">Koliko mesa daje svinja</a></li>
+                <li><a href="/kalkulatori/kulen">Kulen</a></li>
+                <li><a href="/kalkulatori/mast-cvarci">Mast i čvarci</a></li>
+                <li><a href="/kalkulatori/tursija">Salamura za turšiju</a></li>
+                <li><a href="/kalkulatori/tripice">Tripice</a></li>
+                <li><a href="/kalkulatori/sarma">Sarma</a></li>
+                <li><a href="/kalkulatori/pecenje">Pečenje za goste</a></li>
+                <li><a href="/kalkulatori/tjestenina">Tjestenina po osobi</a></li>
+                <li><a href="/kalkulatori/krumpir">Krumpir po osobi</a></li>
+                <li><a href="/kalkulatori/peka">Peka</a></li>
+                <li><a href="/kalkulatori/proslava">Hrana za proslavu</a></li>
             </ul></div>
             <div><h4>Kulinar.app</h4><ul>
                 <li><a href="https://play.google.com/store/apps/details?id=com.kulinar.app" rel="noopener">Aplikacija za Android</a></li>
