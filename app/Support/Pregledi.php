@@ -25,21 +25,21 @@ class Pregledi
         }
     }
 
-    /** @var array<string, array<string, int>> brojke po tipu, učitane jednom po zahtjevu (za popise) */
-    private static array $svi = [];
-
-    /** Broj pregleda za karticu u popisu (recepti, kalkulatori), bez brojanja. */
+    /** Broj pregleda za karticu u popisu (recepti, kalkulatori), bez brojanja. Brojke po tipu učitaju se jednom po zahtjevu. */
     public static function broj(string $tip, string $kljuc): int
     {
-        if (! isset(self::$svi[$tip])) {
+        $atributi = request()->attributes;
+        $svi = $atributi->get('pregledi', []);
+        if (! isset($svi[$tip])) {
             try {
-                self::$svi[$tip] = DB::table('pregledi')->where('tip', $tip)->pluck('broj', 'kljuc')->map(fn ($n) => (int) $n)->all();
+                $svi[$tip] = DB::table('pregledi')->where('tip', $tip)->pluck('broj', 'kljuc')->map(fn ($n) => (int) $n)->all();
             } catch (\Throwable) {
-                self::$svi[$tip] = [];
+                $svi[$tip] = [];
             }
+            $atributi->set('pregledi', $svi);
         }
 
-        return self::$svi[$tip][$kljuc] ?? 0;
+        return $svi[$tip][$kljuc] ?? 0;
     }
 
     /** „1 pregled", „2 pregleda", „1.795 pregleda". */

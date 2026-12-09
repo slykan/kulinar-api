@@ -21,6 +21,7 @@ class SiteController extends Controller
     public const KALKULATORI = [
         'kobasice' => ['naziv' => 'Kalkulator začina za kobasice', 'ico' => '🌭', 'opis' => 'Kobasice za pečenje, češnjovke, suhe ili bijele: grami začina, meso i slanina, crijeva i trošak za tvoje kilograme.', 'kolinje' => true],
         'cevapi' => ['naziv' => 'Kalkulator za ćevape', 'ico' => '🥙', 'opis' => 'Koliko mesa, začina, sode i gazirane vode za ćevape, broj ćevapa po osobi, lepinje, luk, kajmak i ajvar za tvoje goste.'],
+        'kalorije-za-mrsavljenje' => ['naziv' => 'Kalkulator kalorija za mršavljenje', 'ico' => '⚖️', 'opis' => 'Koliko kalorija dnevno trošiš i koliko jesti da smršaviš: upiši spol, dob, visinu, težinu i kretanje, pa dobiješ kalorije, bjelančevine i datum do cilja.'],
         'sarma' => ['naziv' => 'Kalkulator sarme', 'ico' => '🥬', 'opis' => 'Broj sarmi, mljeveno meso, riža i glavice kiselog kupusa za tvoj broj gostiju, uz veličinu lonca.'],
         'pecenje' => ['naziv' => 'Kalkulator pečenja', 'ico' => '🍖', 'opis' => 'Koliko kg odojka, janjetine, purice ili svinjetine kupiti za goste i koliko dugo peći.'],
         'tjestenina' => ['naziv' => 'Koliko tjestenine po osobi', 'ico' => '🍝', 'opis' => 'Tjestenina, pakiranja, voda, sol i umak za tvoj broj osoba, i za svježu tjesteninu, tortelline i njoke.'],
