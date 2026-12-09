@@ -90,7 +90,7 @@
                 </form>
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
-                <form method="post" action="{{ route('recept.spremljen', $post->id) }}">
+                <form method="post" action="{{ route('recept.spremljen', $post->id) }}" data-tiho="spremi">
                     @csrf
                     <button type="submit" class="btn {{ $spremljen ? '' : 'ghost' }}">{{ $spremljen ? '★ Spremljeno' : '☆ Spremi' }}</button>
                 </form>

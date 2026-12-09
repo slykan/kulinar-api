@@ -173,6 +173,9 @@
         }
 
         /* prijava, obrasci, poruke */
+        .tiha-obavijest { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); z-index: 200; max-width: calc(100% - 32px); background: #1f3b26; border: 1px solid rgba(46,160,67,.6); color: #d6f5dc; border-radius: 12px; padding: 12px 18px; font-weight: 600; box-shadow: 0 12px 30px rgba(0,0,0,.45); transition: opacity .4s, transform .4s; }
+        .tiha-obavijest.van { opacity: 0; transform: translate(-50%, 10px); }
+        form.salje { opacity: .6; pointer-events: none; }
         .flash { background: rgba(46,160,67,.14); border: 1px solid rgba(46,160,67,.45); color: #c9f1d1; border-radius: 12px; padding: 13px 18px; margin: 0 0 22px; }
         .greske { background: rgba(229,72,77,.12); border: 1px solid rgba(229,72,77,.45); color: #ffd1d2; border-radius: 12px; padding: 13px 18px; margin: 0 0 20px; }
         .greske ul { margin: 0 0 0 18px; }
@@ -290,6 +293,36 @@
     <a href="/tablica-kalorija" class="{{ in_array($nav ?? '', ['kalorije', 'vodici'], true) ? 'on' : '' }}"><span>📊</span>Kalorije</a>
     <a href="{{ auth()->check() ? route('moj-kulinar') : route('prijava') }}" class="{{ ($nav ?? '') === 'moj' ? 'on' : '' }}"><span>👤</span>{{ auth()->check() ? 'Moj Kulinar' : 'Prijava' }}</a>
 </nav>
-@stack('scripts')
+<script>
+// ocjena (zvjezdice) i „Spremi” bez ponovnog učitavanja stranice: šalje se u pozadini, stranica ostaje gdje je
+(function () {
+    function obavijest(tekst) {
+        var o = document.createElement('div'); o.className = 'tiha-obavijest'; o.setAttribute('role', 'status'); o.textContent = tekst;
+        document.body.appendChild(o); setTimeout(function () { o.classList.add('van'); }, 2600); setTimeout(function () { o.remove(); }, 3100);
+    }
+    document.addEventListener('submit', function (e) {
+        var f = e.target;
+        if (!f.matches('form.zvjezdice, form[data-tiho]') || !window.fetch) return;
+        e.preventDefault();
+        var gumb = e.submitter, podaci = new FormData(f);
+        if (gumb && gumb.name) podaci.set(gumb.name, gumb.value);
+        f.classList.add('salje');
+        fetch(f.action, { method: 'POST', body: podaci, headers: { 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' }, credentials: 'same-origin' })
+            .then(function (r) { if (!r.ok) throw r; return r.json(); })
+            .then(function (d) {
+                if (d.ocjena) {
+                    f.querySelectorAll('button[name=ocjena]').forEach(function (b) { b.classList.toggle('on', +b.value <= d.ocjena); });
+                    var h = f.previousElementSibling; if (h && h.tagName === 'H3') h.textContent = 'Tvoja ocjena';
+                }
+                if (typeof d.spremljen === 'boolean') {
+                    var b = f.querySelector('button'); b.textContent = d.spremljen ? '★ Spremljeno' : '☆ Spremi'; b.classList.toggle('ghost', !d.spremljen);
+                }
+                if (d.poruka) obavijest(d.poruka);
+            })
+            .catch(function () { f.submit(); })   // npr. istekla sesija: klasično slanje
+            .finally(function () { f.classList.remove('salje'); });
+    });
+})();
+</script>@stack('scripts')
 </body>
 </html>

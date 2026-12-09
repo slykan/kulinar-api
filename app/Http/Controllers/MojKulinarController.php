@@ -6,6 +6,7 @@ use App\Models\Bookmark;
 use App\Models\Post;
 use App\Models\Rating;
 use App\Support\MobilePush;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -162,7 +163,7 @@ class MojKulinarController extends Controller
 
     // ---- Ocjena i spremanje ----
 
-    public function ocijeni(Request $request, Post $post): RedirectResponse
+    public function ocijeni(Request $request, Post $post): RedirectResponse|JsonResponse
     {
         $data = $request->validate(['ocjena' => 'required|integer|min:1|max:5']);
         $r = Rating::updateOrCreate(['user_id' => $request->user()->id, 'post_id' => $post->id], ['rating' => $data['ocjena']]);
@@ -171,10 +172,14 @@ class MojKulinarController extends Controller
                 $request->user()->name.' je ocijenio tvoj recept „'.$post->title.'”.', route('recept', $post->slug));
         }
 
+        if ($request->wantsJson()) {
+            return response()->json(['ocjena' => (int) $data['ocjena'], 'poruka' => 'Hvala na ocjeni!']);
+        }
+
         return redirect()->to(route('recept', $post->slug).'#ocjena')->with('poruka', 'Hvala na ocjeni!');
     }
 
-    public function ocijeniKalkulator(Request $request, string $slug): RedirectResponse
+    public function ocijeniKalkulator(Request $request, string $slug): RedirectResponse|JsonResponse
     {
         abort_unless(isset(SiteController::KALKULATORI[$slug]), 404);
         $data = $request->validate(['ocjena' => 'required|integer|min:1|max:5']);
@@ -183,16 +188,25 @@ class MojKulinarController extends Controller
             ['ocjena' => $data['ocjena'], 'updated_at' => now(), 'created_at' => now()],
         );
 
+        if ($request->wantsJson()) {
+            return response()->json(['ocjena' => (int) $data['ocjena'], 'poruka' => 'Hvala na ocjeni!']);
+        }
+
         return redirect()->to(route('kalkulator', $slug).'#ocjena')->with('poruka', 'Hvala na ocjeni!');
     }
 
-    public function spremiRecept(Request $request, Post $post): RedirectResponse
+    public function spremiRecept(Request $request, Post $post): RedirectResponse|JsonResponse
     {
         $b = Bookmark::where('user_id', $request->user()->id)->where('post_id', $post->id)->first();
         $b ? $b->delete() : Bookmark::create(['user_id' => $request->user()->id, 'post_id' => $post->id]);
         if (! $b && $post->user_id !== $request->user()->id && $post->user) {
             MobilePush::korisniku($post->user, 'Tvoj recept je spremljen',
                 $request->user()->name.' je spremio tvoj recept „'.$post->title.'”.', route('recept', $post->slug));
+        }
+
+        $poruka = $b ? 'Recept je maknut iz spremljenih.' : 'Recept je spremljen. Nađeš ga u Moj Kulinar → Spremljeni.';
+        if ($request->wantsJson()) {
+            return response()->json(['spremljen' => ! $b, 'poruka' => $poruka]);
         }
 
         return redirect()->to(route('recept', $post->slug).'#ocjena')->with('poruka', $b ? 'Recept je maknut iz spremljenih.' : 'Recept je spremljen. Nađeš ga u Moj Kulinar → Spremljeni.');
