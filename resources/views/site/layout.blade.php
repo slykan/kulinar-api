@@ -176,6 +176,9 @@
         .tiha-obavijest { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); z-index: 200; max-width: calc(100% - 32px); background: #1f3b26; border: 1px solid rgba(46,160,67,.6); color: #d6f5dc; border-radius: 12px; padding: 12px 18px; font-weight: 600; box-shadow: 0 12px 30px rgba(0,0,0,.45); transition: opacity .4s, transform .4s; }
         .tiha-obavijest.van { opacity: 0; transform: translate(-50%, 10px); }
         form.salje { opacity: .6; pointer-events: none; }
+        .ocjena-spremljena { margin: 6px 0 0; color: #6fd08a; font-weight: 700; font-size: .92rem; }
+        .ocjena-spremljena.pokazi { animation: ocjena-ulaz .35s ease; }
+        @keyframes ocjena-ulaz { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
         .flash { background: rgba(46,160,67,.14); border: 1px solid rgba(46,160,67,.45); color: #c9f1d1; border-radius: 12px; padding: 13px 18px; margin: 0 0 22px; }
         .greske { background: rgba(229,72,77,.12); border: 1px solid rgba(229,72,77,.45); color: #ffd1d2; border-radius: 12px; padding: 13px 18px; margin: 0 0 20px; }
         .greske ul { margin: 0 0 0 18px; }
@@ -313,11 +316,15 @@
                 if (d.ocjena) {
                     f.querySelectorAll('button[name=ocjena]').forEach(function (b) { b.classList.toggle('on', +b.value <= d.ocjena); });
                     var h = f.previousElementSibling; if (h && h.tagName === 'H3') h.textContent = 'Tvoja ocjena';
+                    // ispod zvjezdica: „Spremljeno ✓” (ocjena se sprema već klikom na zvjezdicu)
+                    var s = f.nextElementSibling;
+                    if (!s || !s.classList.contains('ocjena-spremljena')) { s = document.createElement('p'); s.className = 'ocjena-spremljena'; f.after(s); }
+                    s.textContent = 'Spremljeno ✓ Tvoja ocjena: ' + d.ocjena + ' od 5'; s.classList.remove('van'); void s.offsetWidth; s.classList.add('pokazi');
                 }
                 if (typeof d.spremljen === 'boolean') {
-                    var b = f.querySelector('button'); b.textContent = d.spremljen ? '★ Spremljeno' : '☆ Spremi'; b.classList.toggle('ghost', !d.spremljen);
+                    var b = f.querySelector('button'); b.textContent = d.spremljen ? '♥ U mojim receptima' : '♡ Spremi u moje recepte'; b.classList.toggle('ghost', !d.spremljen);
                 }
-                if (d.poruka) obavijest(d.poruka);
+                if (d.poruka && !d.ocjena) obavijest(d.poruka);
             })
             .catch(function () { f.submit(); })   // npr. istekla sesija: klasično slanje
             .finally(function () { f.classList.remove('salje'); });
