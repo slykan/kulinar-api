@@ -282,6 +282,22 @@ class SiteController extends Controller
         return view('site.kalkulatori', ['kalkulatori' => self::KALKULATORI]);
     }
 
+    /** Kratki nazivi kalkulatora za podnožje. */
+    private const KRATKO = ['kobasice' => 'Začini za kobasice', 'cevapi' => 'Ćevapi', 'kalorije-za-mrsavljenje' => 'Kalorije za mršavljenje', 'sarma' => 'Sarma',
+        'pecenje' => 'Pečenje za goste', 'tjestenina' => 'Tjestenina po osobi', 'krumpir' => 'Krumpir po osobi', 'peka' => 'Peka', 'proslava' => 'Hrana za proslavu',
+        'svinja' => 'Koliko mesa daje svinja', 'soljenje' => 'Soljenje šunke i slanine', 'mast-cvarci' => 'Mast i čvarci', 'kulen' => 'Kulen', 'susenje' => 'Sušenje mesa',
+        'crijeva' => 'Koliko crijeva treba', 'tripice' => 'Tripice', 'kiseli-kupus' => 'Kiseli kupus', 'tursija' => 'Salamura za turšiju'];
+
+    /** @return array<string, string> najposjećeniji kalkulatori (slug => kratki naziv), za podnožje */
+    public static function najposjecenijiKalkulatori(int $koliko = 5): array
+    {
+        return collect(self::KALKULATORI)
+            ->map(fn (array $k, string $slug) => \App\Support\Pregledi::broj('kalkulator', $slug))
+            ->sortDesc()->take($koliko)
+            ->map(fn (int $n, string $slug) => self::KRATKO[$slug] ?? self::KALKULATORI[$slug]['naziv'])
+            ->all();
+    }
+
     public function kalkulator(string $slug): View
     {
         abort_unless(isset(self::KALKULATORI[$slug]), 404);

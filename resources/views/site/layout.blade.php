@@ -265,18 +265,10 @@
                 <li><a href="/tablica-kalorija">Tablica kalorija</a></li>
             </ul></div>
             <div><h4>Kalkulatori</h4><ul>
-                <li><a href="/kalkulatori/kobasice">Začini za kobasice</a></li>
-                <li><a href="/kalkulatori/svinja">Koliko mesa daje svinja</a></li>
-                <li><a href="/kalkulatori/kulen">Kulen</a></li>
-                <li><a href="/kalkulatori/mast-cvarci">Mast i čvarci</a></li>
-                <li><a href="/kalkulatori/tursija">Salamura za turšiju</a></li>
-                <li><a href="/kalkulatori/tripice">Tripice</a></li>
-                <li><a href="/kalkulatori/sarma">Sarma</a></li>
-                <li><a href="/kalkulatori/pecenje">Pečenje za goste</a></li>
-                <li><a href="/kalkulatori/tjestenina">Tjestenina po osobi</a></li>
-                <li><a href="/kalkulatori/krumpir">Krumpir po osobi</a></li>
-                <li><a href="/kalkulatori/peka">Peka</a></li>
-                <li><a href="/kalkulatori/proslava">Hrana za proslavu</a></li>
+                @foreach (\App\Http\Controllers\SiteController::najposjecenijiKalkulatori(5) as $kSlug => $kNaziv)
+                    <li><a href="/kalkulatori/{{ $kSlug }}">{{ $kNaziv }}</a></li>
+                @endforeach
+                <li><a href="/kalkulatori" style="color:var(--o);font-weight:700;">Svi kalkulatori →</a></li>
             </ul></div>
             <div><h4>Kulinar.app</h4><ul>
                 <li><a href="https://play.google.com/store/apps/details?id=com.kulinar.app" rel="noopener">Aplikacija za Android</a></li>
