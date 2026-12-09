@@ -209,6 +209,35 @@ class SiteController extends Controller
         return view('site.recepti', ['posts' => $posts, 'q' => $q]);
     }
 
+    /** Stranica autora: slika, ime, brojke i svi njegovi objavljeni recepti. Bez objavljenih recepata nema stranice. */
+    public function kuhar(string $kljuc): View|\Illuminate\Http\RedirectResponse
+    {
+        $user = \App\Models\User::findOrFail((int) $kljuc);
+        $upit = Post::with('user')->where('published', true)->where('user_id', $user->id);
+        abort_unless((clone $upit)->exists(), 404);
+        if ('/kuhari/'.$kljuc !== $user->profilUrl()) {
+            return redirect($user->profilUrl(), 301);
+        }
+
+        $posts = (clone $upit)->latest('published_at')->paginate(24);
+        $this->withRatings($posts->getCollection());
+        $slugovi = (clone $upit)->pluck('slug');
+        $ocjena = null;
+        try {
+            $ocjena = DB::table('ratings')->whereIn('post_id', (clone $upit)->pluck('id'))->selectRaw('AVG(rating) AS p, COUNT(*) AS n')->first();
+        } catch (\Throwable) {
+        }
+
+        return view('site.kuhar', [
+            'kuhar' => $user,
+            'posts' => $posts,
+            'brojRecepata' => $slugovi->count(),
+            'pregleda' => $slugovi->sum(fn ($s) => \App\Support\Pregledi::broj('recept', $s)),
+            'ocjena' => $ocjena && $ocjena->n ? ['prosjek' => round((float) $ocjena->p, 1), 'broj' => (int) $ocjena->n] : null,
+            'prvi' => (clone $upit)->min('published_at'),
+        ]);
+    }
+
     public function recept(string $slug): View
     {
         $post = Post::with('user')->where('published', true)->where('slug', $slug)->firstOrFail();

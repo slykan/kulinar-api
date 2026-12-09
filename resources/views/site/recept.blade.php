@@ -5,7 +5,7 @@
         '@type' => 'Recipe',
         'name' => $post->title,
         'image' => $img ? [$img] : null,
-        'author' => ['@type' => 'Person', 'name' => $post->user?->name ?? 'Kulinar.app'],
+        'author' => ['@type' => 'Person', 'name' => $post->user?->name ?? 'Kulinar.app', 'url' => $post->user ? url($post->user->profilUrl()) : null],
         'datePublished' => $post->published_at?->toDateString(),
         'description' => \App\Http\Controllers\SiteController::sazetak($post, 160),
         'recipeYield' => $post->servings ? \App\Http\Controllers\SiteController::osobe($post->servings) : null,
@@ -37,8 +37,7 @@
         @include('site._podijeli', ['naslov' => $post->title.' — recept', 'tekst' => \App\Http\Controllers\SiteController::sazetak($post, 120)])
     </div>
     <div class="meta" style="font-size:.95rem;margin-bottom:22px;">
-        @if ($post->user?->avatar)<img src="{{ $post->user->avatar }}" alt="" style="width:28px;height:28px;border-radius:50%;" referrerpolicy="no-referrer">@endif
-        <span>{{ $post->user?->name }}</span>
+        @if ($post->user)<a href="{{ $post->user->profilUrl() }}" class="autor-link">@include('site._autor-slika', ['u' => $post->user, 'vel' => 28])<span>{{ $post->user->name }}</span></a>@endif
         @if ($post->published_at)<span>· {{ $post->published_at->format('d.m.Y.') }}</span>@endif
         @if ($post->servings)<span>· {{ \App\Http\Controllers\SiteController::osobe($post->servings) }}</span>@endif
         @if ($post->rating_count > 0)<span>· <span class="stars">★ {{ number_format($post->rating_average, 1, ',', '') }}</span> ({{ $post->rating_count }} ocjena)</span>@endif

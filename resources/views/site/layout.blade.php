@@ -102,6 +102,14 @@
         .card .body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
         .card h3 { font-size: 1.12rem; font-weight: 800; line-height: 1.3; }
         .card p { color: var(--muted); font-size: .93rem; }
+        /* autor recepta: slika profila, čip na slici kartice, link na stranicu autora */
+        .card .img { position: relative; }
+        .autor-slika { border-radius: 50%; object-fit: cover; flex: none; display: inline-block; vertical-align: middle; }
+        .autor-slovo { display: inline-grid; place-items: center; background: var(--o); color: #fff; font-weight: 800; line-height: 1; }
+        .autor-cip { position: absolute; left: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 7px; max-width: calc(100% - 20px); padding: 3px 11px 3px 3px; border-radius: 99px; background: rgba(15,15,15,.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); color: #fff; font-size: .8rem; font-weight: 700; }
+        .autor-cip > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .autor-link { display: inline-flex; align-items: center; gap: 8px; color: var(--text); font-weight: 700; }
+        .autor-link:hover span { color: var(--o); text-decoration: underline; }
         .meta { color: var(--dim); font-size: .84rem; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
         .stars { color: #ffb020; letter-spacing: 1px; }
         .ico { font-size: 2rem; }

@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [SiteController::class, 'home'])->name('home');
 Route::get('/recepti', [SiteController::class, 'recepti'])->name('recepti');
 Route::get('/recepti/{slug}', [SiteController::class, 'recept'])->name('recept');
+Route::get('/kuhari/{kljuc}', [SiteController::class, 'kuhar'])->where('kljuc', '[0-9]+(-[a-z0-9-]*)?')->name('kuhar');
 Route::get('/kalkulatori', [SiteController::class, 'kalkulatori'])->name('kalkulatori');
 Route::get('/kalkulatori/{slug}', [SiteController::class, 'kalkulator'])->name('kalkulator');
 Route::get('/kolinje', [SiteController::class, 'kolinje'])->name('kolinje');

@@ -1,6 +1,6 @@
 @php($img = \App\Http\Controllers\SiteController::slika($p->image))
 <a href="/recepti/{{ $p->slug }}" class="card">
-    <div class="img" @if ($img) style="background-image:url('{{ $img }}')" @endif>@unless ($img)🍽️@endunless</div>
+    <div class="img" @if ($img) style="background-image:url('{{ $img }}')" @endif>@unless ($img)🍽️@endunless @if ($p->user)<span class="autor-cip">@include('site._autor-slika', ['u' => $p->user, 'vel' => 22])<span>{{ $p->user->name }}</span></span>@endif</div>
     <div class="body">
         <h3>{{ $p->title }}</h3>
         <p>{{ \App\Http\Controllers\SiteController::sazetak($p, 110) }}</p>
@@ -10,7 +10,6 @@
             @endif
             @if ($p->servings)<span>{{ $p->servings }} os.</span>@endif
             @include('site._pregledi', ['pregleda' => \App\Support\Pregledi::broj('recept', $p->slug), 'kratko' => true])
-            <span>{{ $p->user?->name }}</span>
         </div>
     </div>
 </a>

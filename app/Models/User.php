@@ -47,6 +47,21 @@ class User extends Authenticatable
         return $this->hasMany(Rating::class);
     }
 
+    /** Račun uredništva (recepti Kulinar.app): slika profila je logo. */
+    public const UREDNISTVO_EMAIL = 'urednistvo@kulinar.app';
+
+    /** Slika profila za prikaz uz recepte; null = prikaži prvo slovo imena. */
+    public function slikaUrl(): ?string
+    {
+        return $this->avatar ?: ($this->email === self::UREDNISTVO_EMAIL ? '/icons/Icon-192.png' : null);
+    }
+
+    /** Javna stranica autora s njegovim receptima, npr. /kuhari/12-alan-fadljevic. */
+    public function profilUrl(): string
+    {
+        return '/kuhari/'.$this->id.'-'.(\Illuminate\Support\Str::slug($this->name) ?: 'kuhar');
+    }
+
     public function posts()
     {
         return $this->hasMany(Post::class);
