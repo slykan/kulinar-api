@@ -34,7 +34,7 @@
     @endif
     <script defer src="https://puls.on-click.hr/p.js" data-site="gliu562nof" data-veza="/s/veza?id={id}"></script>
     @isset($jsonLd)
-        <script type="application/ld+json">{!! json_encode($jsonLd, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
+        <script type="application/ld+json">{!! json_encode($jsonLd, JSON_HEX_TAG | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
     @endisset
     <style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }

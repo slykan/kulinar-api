@@ -27,7 +27,7 @@
     'ads' => true,
     'ogType' => 'article',
     'ogImage' => $img,
-    'jsonLd' => $ld,
+    'jsonLd' => $img ? $ld : null,   // Google recept bez slike javlja kao grešku
 ])
 
 @section('content')
