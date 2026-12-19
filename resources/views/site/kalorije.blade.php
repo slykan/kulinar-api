@@ -38,7 +38,7 @@
     <div id="tablice">
         @foreach ($tablica as $kat => $redovi)
             <section class="kal-sek" data-k="k{{ $loop->index }}">
-                <h2 class="sec">{{ $kat }}</h2>
+                <h2 class="sec"><span>{{ $kat }} <small class="kal-na" style="font-size:.6em;font-weight:700;color:var(--muted);letter-spacing:0">/100 g</small></span></h2>
                 <div class="kal-scroll">
                     <table class="t kal">
                         <thead><tr>
@@ -153,6 +153,7 @@
             td.innerHTML = td.cellIndex === 1 ? '<strong>' + Math.round(v) + '</strong>' : nf1.format(v);
         });
         document.querySelectorAll('table.kal thead th:first-child').forEach(function (th) { th.textContent = 'Namirnica (' + (Math.round(f * 100)) + ' g)'; });
+        document.querySelectorAll('.kal-na').forEach(function (s) { s.textContent = '/' + Math.round(f * 100) + ' g'; });
         filtriraj();
     }
     document.getElementById('kat').addEventListener('click', function (e) {
