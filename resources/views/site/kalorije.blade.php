@@ -165,6 +165,7 @@
     });
     trazi.addEventListener('input', filtriraj);
     grama.addEventListener('input', preracunaj);
+    if (grama.value && grama.value !== '100') preracunaj();   // preglednik vrati upisanu količinu nakon povratka na stranicu
     filtriraj();
 })();
 </script>
