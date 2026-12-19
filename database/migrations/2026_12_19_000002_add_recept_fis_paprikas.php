@@ -48,7 +48,7 @@ return new class extends Migration
         $kada = Carbon::parse('2026-12-19 15:00:00');
         DB::table('posts')->insert([
             'user_id' => $userId,
-            'title' => 'Fiš paprikaš u kotliću (šaran, som i štuka)',
+            'title' => 'Slavonski fiš',
             'slug' => self::SLUG,
             'excerpt' => 'Pravi slavonski i baranjski fiš paprikaš iz kotlića: šaran, som i štuka kuhani na jakoj vatri s lukom, ljutom paprikom i sokom od rajčice, samo 20 do 25 minuta. Uz jednostavan omjer po kilogramu ribe, koji vrijedi za bilo koju količinu.',
             'servings' => 6,
