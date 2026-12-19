@@ -63,10 +63,10 @@ class Post extends Model
     public function oznake(): array
     {
         $o = [];
-        if ($this->obrok && $this->kcal && $this->kcal <= 500) {
+        if ($this->poPorciji() && $this->obrok && $this->kcal && $this->kcal <= 500) {
             $o[] = 'ispod-500-kcal';
         }
-        if ($this->obrok && $this->kcal && $this->kcal <= 600 && $this->bjelancevine >= 25) {
+        if ($this->poPorciji() && $this->obrok && $this->kcal && $this->kcal <= 600 && $this->bjelancevine >= 25) {
             $o[] = 'fitness';
         }
         if ($this->zdravo) {
@@ -76,12 +76,18 @@ class Post extends Model
         return $o;
     }
 
+    /** Vrijednosti po porciji (osobi); inače na 100 g. */
+    public function poPorciji(): bool
+    {
+        return ($this->nutri_po ?? 'porcija') !== '100g';
+    }
+
     /** Upit za popis recepata s oznakom (ista pravila kao oznake()). */
     public function scopeSOznakom($q, string $oznaka)
     {
         return match ($oznaka) {
-            'ispod-500-kcal' => $q->where('obrok', true)->whereNotNull('kcal')->where('kcal', '<=', 500),
-            'fitness' => $q->where('obrok', true)->whereNotNull('kcal')->where('kcal', '<=', 600)->where('bjelancevine', '>=', 25),
+            'ispod-500-kcal' => $q->where('obrok', true)->where('nutri_po', 'porcija')->whereNotNull('kcal')->where('kcal', '<=', 500),
+            'fitness' => $q->where('obrok', true)->where('nutri_po', 'porcija')->whereNotNull('kcal')->where('kcal', '<=', 600)->where('bjelancevine', '>=', 25),
             'zdravi-obroci' => $q->where('zdravo', true),
         };
     }

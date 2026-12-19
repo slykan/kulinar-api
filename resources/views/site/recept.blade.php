@@ -15,7 +15,7 @@
         'recipeCuisine' => 'Hrvatska',
         'keywords' => \App\Http\Controllers\SiteController::receptKljucneRijeci($post->title),
         'inLanguage' => 'hr',
-        'nutrition' => $post->kcal ? array_filter(['@type' => 'NutritionInformation', 'servingSize' => '1 porcija', 'calories' => $post->kcal.' kcal',
+        'nutrition' => $post->kcal ? array_filter(['@type' => 'NutritionInformation', 'servingSize' => $post->poPorciji() ? '1 porcija' : '100 g', 'calories' => $post->kcal.' kcal',
             'proteinContent' => $post->bjelancevine !== null ? $post->bjelancevine.' g' : null, 'carbohydrateContent' => $post->ugljikohidrati !== null ? $post->ugljikohidrati.' g' : null,
             'fatContent' => $post->masti !== null ? $post->masti.' g' : null]) : null,
         'aggregateRating' => $post->rating_count > 0 ? ['@type' => 'AggregateRating', 'ratingValue' => $post->rating_average, 'ratingCount' => $post->rating_count] : null,
@@ -41,13 +41,18 @@
     </div>
     @include('site._oznake', ['p' => $post, 'link' => true])
     @if ($post->kcal)
-        <div class="nutri">
+        @php($poOsobi = $post->poPorciji() && $post->servings)
+        <p class="nutri-nas">{{ $poOsobi ? 'Po osobi' : 'Na 100 g' }}</p>
+        <div class="nutri" data-kcal="{{ $post->kcal }}" data-p="{{ $post->bjelancevine }}" data-uh="{{ $post->ugljikohidrati }}" data-m="{{ $post->masti }}">
             <div class="kc"><b>{{ $post->kcal }}</b><span>kcal</span></div>
-            <div><b>{{ $post->bjelancevine }} g</b><span>bjelančevine</span></div>
-            <div><b>{{ $post->ugljikohidrati }} g</b><span>ugljikohidrati</span></div>
+            <div><b>{{ $post->bjelancevine }} g</b><span>proteini</span></div>
+            <div><b>{{ $post->ugljikohidrati }} g</b><span>UH</span></div>
             <div><b>{{ $post->masti }} g</b><span>masti</span></div>
         </div>
-        <p class="nutri-nap">Po porciji · procjena prema sastojcima · <a href="/tablica-kalorija">tablica kalorija</a></p>
+        @if ($poOsobi)
+            <p class="nutri-uk">Ukupno <span id="nutriZa">{{ \App\Http\Controllers\SiteController::osobe($post->servings, true) }}</span>: <strong id="nutriUk">{{ $post->kcal * $post->servings }} kcal · {{ $post->bjelancevine * $post->servings }} g proteina · {{ $post->ugljikohidrati * $post->servings }} g UH · {{ $post->masti * $post->servings }} g masti</strong></p>
+        @endif
+        <p class="nutri-nap">Procjena prema sastojcima · <a href="/tablica-kalorija">tablica kalorija</a></p>
     @endif
     <div class="meta" style="font-size:.95rem;margin-bottom:22px;">
         @if ($post->user)<a href="{{ $post->user->profilUrl() }}" class="autor-link">@include('site._autor-slika', ['u' => $post->user, 'vel' => 28])<span>{{ $post->user->name }}</span></a>@endif
@@ -137,7 +142,10 @@
     .nutri span { font-size: .76rem; color: var(--dim); }
     .nutri .kc { background: var(--o); border-color: var(--o); color: #fff; }
     .nutri .kc span { color: rgba(255,255,255,.88); }
-    .nutri-nap { font-size: .8rem; color: var(--dim); margin: 6px 0 14px; }
+    .nutri-nas { font-size: .8rem; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; color: var(--dim); margin: 0 0 6px; }
+    .nutri-uk { font-size: .9rem; color: var(--muted); margin: 8px 0 0; }
+    .nutri-uk strong { color: var(--text); }
+    .nutri-nap { font-size: .8rem; color: var(--dim); margin: 4px 0 14px; }
     .nutri-nap a { color: var(--o); }
     @media (max-width: 480px) { .nutri b { font-size: 1.1rem; } .nutri span { font-size: .7rem; } }
     .porcije { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: -4px 0 14px; color: var(--dim); font-weight: 600; }
@@ -181,6 +189,11 @@
         var n = Math.max(1, Math.min(500, parseInt(inp.value, 10) || osnova)), f = n / osnova;
         document.getElementById('osobaRijec').textContent = rijec(n);
         var za = document.getElementById('zaOsoba'); if (za) za.textContent = 'za ' + n + ' ' + rijec(n);
+        var nu = document.querySelector('.nutri'), uk = document.getElementById('nutriUk');
+        if (nu && uk) {
+            document.getElementById('nutriZa').textContent = 'za ' + n + ' ' + rijec(n);
+            uk.textContent = nf.format(nu.dataset.kcal * n) + ' kcal · ' + nf.format(nu.dataset.p * n) + ' g proteina · ' + nf.format(nu.dataset.uh * n) + ' g UH · ' + nf.format(nu.dataset.m * n) + ' g masti';
+        }
         document.querySelectorAll('.sastojci .kol').forEach(function (el) {
             var q = el.dataset.q, j = el.dataset.j || '', brojevi = q.split(/\s*[–-]\s*/).map(broj);
             if (brojevi.some(function (b) { return b === null; })) return;
