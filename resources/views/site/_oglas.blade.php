@@ -17,7 +17,7 @@
             <span class="ogl-oznaka">Oglas</span>
         </a>
     @elseif($oglasId === \App\Support\Oglasi::ONCLICK)
-        <a href="{{ route(oglas.klik, [$oglasId, $mjesto]) }}" target="_blank" rel="noopener" class="ogl-nas ogl-oc">
+        <a href="{{ route('oglas.klik', [$oglasId, $mjesto]) }}" target="_blank" rel="noopener" class="ogl-nas ogl-oc">
             <span class="ogl-ikona" aria-hidden="true">💻</span>
             <span class="ogl-tekst">
                 <span class="ogl-mali">ON-CLICK · on-click.hr</span>
@@ -27,7 +27,7 @@
             <span class="btn ogl-gumb">Pogledajte ON-CLICK →</span>
         </a>
     @else
-        <a href="{{ route(oglas.klik, [$oglasId, $mjesto]) }}" class="ogl-nas">
+        <a href="{{ route('oglas.klik', [$oglasId, $mjesto]) }}" class="ogl-nas">
             <span class="ogl-ikona" aria-hidden="true">📣</span>
             <span class="ogl-tekst">
                 <span class="ogl-mali">Ovdje može biti vaš oglas</span>
