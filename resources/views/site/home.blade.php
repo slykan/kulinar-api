@@ -1,5 +1,5 @@
 @extends('site.layout', [
-    'description' => 'Domaći recepti zajednice, besplatni kalkulatori za kobasice, tripice i turšiju te vodiči za domaću kuhinju — Kulinar.app.',
+    'description' => 'Domaći recepti s kalorijama i nutritivnim vrijednostima po osobi, besplatni kalkulatori za kobasice, tripice i turšiju te vodiči za domaću kuhinju — Kulinar.app.',
     'ads' => false, // list page — ads only next to recipes, guides and calculators
     'jsonLd' => [
         '@context' => 'https://schema.org',
@@ -16,7 +16,7 @@
         <div>
             <span class="eyebrow">Domaća kuhinja, bez pogađanja</span>
             <h1 class="title">Recepti, kalkulatori i vodiči za domaću kuhinju</h1>
-            <p class="lead">Koliko soli ide u 10 kg kobasica? Koliko octa za turšiju? Kulinar.app preračunava domaće recepte umjesto tebe — a zajednica dijeli svoje provjerene recepte.</p>
+            <p class="lead">Koliko soli ide u 10 kg kobasica? Koliko octa za turšiju? Kulinar.app preračunava domaće recepte umjesto tebe — a zajednica dijeli svoje provjerene recepte. Uz recepte su kalorije, proteini, UH i masti po osobi, izračunati iz namirnica.</p>
             <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px;">
                 <a href="/kalkulatori" class="btn">Kalkulatori →</a>
                 <a href="/recepti" class="btn ghost">Recepti zajednice ({{ $brojRecepata }})</a>

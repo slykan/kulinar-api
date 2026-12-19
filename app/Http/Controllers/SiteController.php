@@ -489,11 +489,31 @@ class SiteController extends Controller
     }
 
     /** Ključne riječi recepta (schema.org keywords). */
-    public static function receptKljucneRijeci(string $naslov): string
+    public static function receptKljucneRijeci(string $naslov, bool $nutritivne = false): string
     {
         $cisto = trim(preg_replace('/\s*[(—].*$/u', '', str_replace('"', '', $naslov)));
+        $nutri = $nutritivne ? [mb_strtolower($cisto).' kalorije', 'kalorije', 'nutritivne vrijednosti', 'proteini', 'ugljikohidrati', 'masti'] : [];
 
-        return implode(', ', array_unique([mb_strtolower($cisto), 'recept', mb_strtolower(self::receptKategorija($naslov)), 'domaća kuhinja', 'hrvatska kuhinja']));
+        return implode(', ', array_unique([mb_strtolower($cisto), 'recept', ...$nutri, mb_strtolower(self::receptKategorija($naslov)), 'domaća kuhinja', 'hrvatska kuhinja']));
+    }
+
+    /** „470 kcal po osobi (47 g proteina, 39 g UH, 14 g masti)" ili „… na 100 g …"; null bez vrijednosti. */
+    public static function nutriKratko(Post $p): ?string
+    {
+        if (! $p->kcal) {
+            return null;
+        }
+
+        return $p->kcal.' kcal '.($p->poPorciji() && $p->servings ? 'po osobi' : 'na 100 g')
+            .' ('.$p->bjelancevine.' g proteina, '.$p->ugljikohidrati.' g UH, '.$p->masti.' g masti)';
+    }
+
+    /** Meta opis recepta: nutritivne vrijednosti pa sažetak (da ih Google vidi u rezultatu). */
+    public static function receptOpis(Post $p, int $n = 155): string
+    {
+        $nutri = self::nutriKratko($p);
+
+        return $nutri ? Str::limit($nutri.'. '.self::sazetak($p, 300), $n) : self::sazetak($p, $n);
     }
 
     public static function osobe(int $n, bool $za = false): string

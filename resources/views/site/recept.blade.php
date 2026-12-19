@@ -7,13 +7,13 @@
         'image' => $img ? [$img] : null,
         'author' => ['@type' => 'Person', 'name' => $post->user?->name ?? 'Kulinar.app', 'url' => $post->user ? url($post->user->profilUrl()) : null],
         'datePublished' => $post->published_at?->toDateString(),
-        'description' => \App\Http\Controllers\SiteController::sazetak($post, 160),
+        'description' => \App\Http\Controllers\SiteController::receptOpis($post, 200),
         'recipeYield' => $post->servings ? \App\Http\Controllers\SiteController::osobe($post->servings) : null,
         'recipeIngredient' => $sastojci->all() ?: null,
         'recipeInstructions' => $koraci->map(fn ($k) => ['@type' => 'HowToStep', 'text' => $k])->all() ?: null,
         'recipeCategory' => \App\Http\Controllers\SiteController::receptKategorija($post->title),
         'recipeCuisine' => 'Hrvatska',
-        'keywords' => \App\Http\Controllers\SiteController::receptKljucneRijeci($post->title),
+        'keywords' => \App\Http\Controllers\SiteController::receptKljucneRijeci($post->title, (bool) $post->kcal),
         'inLanguage' => 'hr',
         'nutrition' => $post->kcal ? array_filter(['@type' => 'NutritionInformation', 'servingSize' => $post->poPorciji() ? '1 porcija' : '100 g', 'calories' => $post->kcal.' kcal',
             'proteinContent' => $post->bjelancevine !== null ? $post->bjelancevine.' g' : null, 'carbohydrateContent' => $post->ugljikohidrati !== null ? $post->ugljikohidrati.' g' : null,
@@ -22,8 +22,8 @@
     ]);
 @endphp
 @extends('site.layout', [
-    'title' => $post->title.' — recept',
-    'description' => \App\Http\Controllers\SiteController::sazetak($post, 155),
+    'title' => $post->title.($post->kcal ? ' — recept i kalorije' : ' — recept'),
+    'description' => \App\Http\Controllers\SiteController::receptOpis($post),
     'nav' => 'recepti',
     'narrow' => true,
     'index' => $indeksiraj,
@@ -52,7 +52,7 @@
         @if ($poOsobi)
             <p class="nutri-uk">Ukupno <span id="nutriZa">{{ \App\Http\Controllers\SiteController::osobe($post->servings, true) }}</span>: <strong id="nutriUk">{{ $post->kcal * $post->servings }} kcal · {{ $post->bjelancevine * $post->servings }} g proteina · {{ $post->ugljikohidrati * $post->servings }} g UH · {{ $post->masti * $post->servings }} g masti</strong></p>
         @endif
-        <p class="nutri-nap">Procjena prema sastojcima · <a href="/tablica-kalorija">tablica kalorija</a></p>
+        <p class="nutri-nap">Nutritivne vrijednosti izračunate su iz namirnica u receptu (USDA FoodData Central), procjena · <a href="/tablica-kalorija">tablica kalorija</a></p>
     @endif
     <div class="meta" style="font-size:.95rem;margin-bottom:22px;">
         @if ($post->user)<a href="{{ $post->user->profilUrl() }}" class="autor-link">@include('site._autor-slika', ['u' => $post->user, 'vel' => 28])<span>{{ $post->user->name }}</span></a>@endif

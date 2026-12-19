@@ -1,7 +1,7 @@
 @php($oznaka = $oznaka ?? null)
 @extends('site.layout', [
     'title' => $oznaka ? $popis['naslov'] : ($q !== '' ? 'Recepti: '.$q : 'Recepti zajednice'),
-    'description' => $oznaka ? $popis['opis'] : 'Domaći recepti koje su objavili korisnici Kulinar.app — sa sastojcima, postupkom i ocjenama.',
+    'description' => $oznaka ? $popis['opis'] : 'Domaći recepti sa sastojcima, postupkom i ocjenama. Uz recepte su kalorije, proteini, ugljikohidrati i masti po osobi, izračunati iz namirnica.',
     'nav' => 'recepti',
     'index' => $q === '' && $posts->currentPage() === 1,
 ])
@@ -13,7 +13,7 @@
         <p class="lead">{{ $popis['opis'] }} Kalorije su procjena prema sastojcima recepta.</p>
     @else
         <h1 class="title">Recepti zajednice</h1>
-        <p class="lead">Domaći recepti koje dijele korisnici Kulinar.app. <a href="/moj-kulinar/novi-recept" style="color:var(--o);font-weight:700;">Objavi svoj recept</a>.</p>
+        <p class="lead">Domaći recepti koje dijele korisnici Kulinar.app, uz kalorije, proteine, ugljikohidrate i masti po osobi izračunate iz namirnica. <a href="/moj-kulinar/novi-recept" style="color:var(--o);font-weight:700;">Objavi svoj recept</a>.</p>
     @endif
 
     <div class="oznake filteri" style="margin-top:20px;">
