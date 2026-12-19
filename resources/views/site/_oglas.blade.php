@@ -2,10 +2,10 @@
 @php
     $mjestoOk = \App\Support\Oglasi::mjestoPostoji($mjesto ?? null);
     $oglas = $mjestoOk ? \App\Support\Oglasi::za($mjesto) : null;
-    $oglasId = $oglas['id'] ?? \App\Support\Oglasi::REZERVNI;
+    $oglasId = $oglas['id'] ?? \App\Support\Oglasi::kucni();
 @endphp
 @if($mjestoOk)
-<aside class="ogl noprint" aria-label="{{ $oglas ? 'Oglas' : 'Oglašavanje na Kulinaru' }}" data-prikaz="{{ route('oglas.prikaz', [$oglasId, $mjesto]) }}">
+<aside class="ogl noprint" aria-label="{{ $oglas || $oglasId === \App\Support\Oglasi::ONCLICK ? 'Oglas' : 'Oglašavanje na Kulinaru' }}" data-prikaz="{{ route('oglas.prikaz', [$oglasId, $mjesto]) }}">
     @if($oglas)
         <a href="{{ route('oglas.klik', [$oglasId, $mjesto]) }}" rel="sponsored nofollow" target="_blank" class="ogl-slika">
             <picture>
@@ -16,8 +16,18 @@
             </picture>
             <span class="ogl-oznaka">Oglas</span>
         </a>
+    @elseif($oglasId === \App\Support\Oglasi::ONCLICK)
+        <a href="{{ route(oglas.klik, [$oglasId, $mjesto]) }}" target="_blank" rel="noopener" class="ogl-nas ogl-oc">
+            <span class="ogl-ikona" aria-hidden="true">💻</span>
+            <span class="ogl-tekst">
+                <span class="ogl-mali">ON-CLICK · on-click.hr</span>
+                <strong>Trebate web stranicu ili aplikaciju?</strong>
+                <span class="ogl-opis">Izrađujemo web stranice, web trgovine i mobilne aplikacije za Android i iPhone, s hostingom i održavanjem. Tim koji stoji iza Kulinara.</span>
+            </span>
+            <span class="btn ogl-gumb">Pogledajte ON-CLICK →</span>
+        </a>
     @else
-        <a href="{{ route('oglas.klik', [$oglasId, $mjesto]) }}" class="ogl-nas">
+        <a href="{{ route(oglas.klik, [$oglasId, $mjesto]) }}" class="ogl-nas">
             <span class="ogl-ikona" aria-hidden="true">📣</span>
             <span class="ogl-tekst">
                 <span class="ogl-mali">Ovdje može biti vaš oglas</span>
@@ -37,6 +47,9 @@
     .ogl-oznaka { position: absolute; left: 10px; top: 8px; background: rgba(0,0,0,.45); color: rgba(255,255,255,.9); font-size: .68rem; font-weight: 600; padding: 2px 7px; border-radius: 5px; letter-spacing: .03em; }
     .ogl-nas { display: flex; align-items: center; gap: 20px; padding: 22px 26px; border-radius: 18px; border: 1px dashed rgba(232,93,4,.55); background: linear-gradient(135deg, rgba(232,93,4,.16), rgba(232,93,4,.03)); transition: border-color .2s, transform .2s; }
     .ogl-nas:hover { border-color: var(--o); border-style: solid; transform: translateY(-2px); }
+    .ogl-oc { border: 1px solid rgba(255,255,255,.14); background: linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,.02)); }
+    .ogl-oc:hover { border-color: rgba(255,255,255,.35); }
+    .ogl-oc .ogl-mali { color: #9fd3ff; }
     .ogl-ikona { font-size: 2.3rem; flex: none; }
     .ogl-tekst { display: flex; flex-direction: column; gap: 3px; flex: 1; }
     .ogl-mali { color: #ffb27a; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }

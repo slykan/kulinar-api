@@ -13,6 +13,14 @@ class Oglasi
 {
     public const REZERVNI = 'rezervni';
 
+    /** Naš oglas za ON-CLICK (izrada stranica i aplikacija): kad nema plaćenog oglasa, pola prikaza ide njemu, pola „Oglašavajte se". */
+    public const ONCLICK = 'on-click';
+
+    public static function kucni(): string
+    {
+        return random_int(0, 1) ? self::ONCLICK : self::REZERVNI;
+    }
+
     /** Plaćeni oglas za mjesto, ili null (tada se prikazuje rezervni banner). */
     public static function za(?string $mjesto): ?array
     {
@@ -38,6 +46,9 @@ class Oglasi
     {
         if ($id === self::REZERVNI) {
             return route('oglasavanje');
+        }
+        if ($id === self::ONCLICK) {
+            return 'https://on-click.hr/?utm_source=kulinar.app&utm_medium=banner';
         }
         $o = collect(config('oglasi.oglasi', []))->firstWhere('id', $id);
 
