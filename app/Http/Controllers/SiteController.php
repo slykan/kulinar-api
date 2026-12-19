@@ -195,6 +195,23 @@ class SiteController extends Controller
         ]);
     }
 
+    /** Popisi recepata po oznaci (/recepti/ispod-500-kcal, /recepti/fitness, /recepti/zdravi-obroci). */
+    public const POPISI = [
+        'ispod-500-kcal' => ['naslov' => 'Recepti ispod 500 kcal', 'opis' => 'Obroci s najviše 500 kcal po porciji, za mršavljenje i laganu večeru. Kalorije, bjelančevine, ugljikohidrati i masti izračunati su za svaku porciju.'],
+        'fitness' => ['naslov' => 'Fitness recepti', 'opis' => 'Obroci s puno bjelančevina (barem 25 g) i najviše 600 kcal po porciji, za trening, rast mišića i sitost bez puno kalorija.'],
+        'zdravi-obroci' => ['naslov' => 'Zdravi recepti i obroci', 'opis' => 'Lakši domaći recepti s više povrća, ribe i nemasnog mesa, s manje prženja i masnoće. Uz svaki recept su kalorije i makronutrijenti po porciji.'],
+    ];
+
+    public function popis(Request $request, string $oznaka): View
+    {
+        $posts = Post::with('user')->where('published', true)->sOznakom($oznaka)
+            ->orderByRaw('kcal IS NULL')->orderBy('kcal')->latest('published_at')
+            ->paginate(24);
+        $this->withRatings($posts->getCollection());
+
+        return view('site.recepti', ['posts' => $posts, 'q' => '', 'oznaka' => $oznaka, 'popis' => self::POPISI[$oznaka]]);
+    }
+
     public function recepti(Request $request): View
     {
         $q = trim((string) $request->query('q', ''));
@@ -398,6 +415,9 @@ class SiteController extends Controller
             [url('/vodici'), '0.8', null],
             [url('/kolinje'), '0.9', '2026-11-16'],
             [url('/tablica-kalorija'), '0.9', '2026-12-01'],
+            [url('/recepti/ispod-500-kcal'), '0.8', '2026-12-19'],
+            [url('/recepti/fitness'), '0.8', '2026-12-19'],
+            [url('/recepti/zdravi-obroci'), '0.8', '2026-12-19'],
         ];
         foreach (array_keys(self::KALKULATORI) as $k) {
             $urls[] = [url('/kalkulatori/'.$k), '0.9', null];

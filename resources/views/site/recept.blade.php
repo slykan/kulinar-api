@@ -15,6 +15,9 @@
         'recipeCuisine' => 'Hrvatska',
         'keywords' => \App\Http\Controllers\SiteController::receptKljucneRijeci($post->title),
         'inLanguage' => 'hr',
+        'nutrition' => $post->kcal ? array_filter(['@type' => 'NutritionInformation', 'servingSize' => '1 porcija', 'calories' => $post->kcal.' kcal',
+            'proteinContent' => $post->bjelancevine !== null ? $post->bjelancevine.' g' : null, 'carbohydrateContent' => $post->ugljikohidrati !== null ? $post->ugljikohidrati.' g' : null,
+            'fatContent' => $post->masti !== null ? $post->masti.' g' : null]) : null,
         'aggregateRating' => $post->rating_count > 0 ? ['@type' => 'AggregateRating', 'ratingValue' => $post->rating_average, 'ratingCount' => $post->rating_count] : null,
     ]);
 @endphp
@@ -36,6 +39,16 @@
         <h1 class="title">{{ $post->title }}</h1>
         @include('site._podijeli', ['naslov' => $post->title.' — recept', 'tekst' => \App\Http\Controllers\SiteController::sazetak($post, 120)])
     </div>
+    @include('site._oznake', ['p' => $post, 'link' => true])
+    @if ($post->kcal)
+        <div class="nutri">
+            <div class="kc"><b>{{ $post->kcal }}</b><span>kcal</span></div>
+            <div><b>{{ $post->bjelancevine }} g</b><span>bjelančevine</span></div>
+            <div><b>{{ $post->ugljikohidrati }} g</b><span>ugljikohidrati</span></div>
+            <div><b>{{ $post->masti }} g</b><span>masti</span></div>
+        </div>
+        <p class="nutri-nap">Po porciji · procjena prema sastojcima · <a href="/tablica-kalorija">tablica kalorija</a></p>
+    @endif
     <div class="meta" style="font-size:.95rem;margin-bottom:22px;">
         @if ($post->user)<a href="{{ $post->user->profilUrl() }}" class="autor-link">@include('site._autor-slika', ['u' => $post->user, 'vel' => 28])<span>{{ $post->user->name }}</span></a>@endif
         @if ($post->published_at)<span>· {{ $post->published_at->format('d.m.Y.') }}</span>@endif
@@ -117,6 +130,16 @@
 
 @push('scripts')
 <style>
+    .oznake { margin: 2px 0 14px; }
+    .nutri { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; max-width: 560px; }
+    .nutri div { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 6px 8px; text-align: center; }
+    .nutri b { display: block; font-size: 1.35rem; font-weight: 800; line-height: 1.2; }
+    .nutri span { font-size: .76rem; color: var(--dim); }
+    .nutri .kc { background: var(--o); border-color: var(--o); color: #fff; }
+    .nutri .kc span { color: rgba(255,255,255,.88); }
+    .nutri-nap { font-size: .8rem; color: var(--dim); margin: 6px 0 14px; }
+    .nutri-nap a { color: var(--o); }
+    @media (max-width: 480px) { .nutri b { font-size: 1.1rem; } .nutri span { font-size: .7rem; } }
     .porcije { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: -4px 0 14px; color: var(--dim); font-weight: 600; }
     .porcije button { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line); background: transparent; color: inherit; font-size: 1.2rem; cursor: pointer; }
     .porcije input { width: 70px; height: 36px; text-align: center; font-weight: 700; background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 10px; }

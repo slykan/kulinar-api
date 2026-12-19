@@ -1,19 +1,35 @@
+@php($oznaka = $oznaka ?? null)
 @extends('site.layout', [
-    'title' => $q !== '' ? 'Recepti: '.$q : 'Recepti zajednice',
-    'description' => 'Domaći recepti koje su objavili korisnici Kulinar.app — sa sastojcima, postupkom i ocjenama.',
+    'title' => $oznaka ? $popis['naslov'] : ($q !== '' ? 'Recepti: '.$q : 'Recepti zajednice'),
+    'description' => $oznaka ? $popis['opis'] : 'Domaći recepti koje su objavili korisnici Kulinar.app — sa sastojcima, postupkom i ocjenama.',
     'nav' => 'recepti',
     'index' => $q === '' && $posts->currentPage() === 1,
 ])
 
 @section('content')
     <span class="eyebrow">Recepti</span>
-    <h1 class="title">Recepti zajednice</h1>
-    <p class="lead">Domaći recepti koje dijele korisnici Kulinar.app. <a href="/moj-kulinar/novi-recept" style="color:var(--o);font-weight:700;">Objavi svoj recept</a>.</p>
+    @if ($oznaka)
+        <h1 class="title">{{ \App\Models\Post::OZNAKE[$oznaka][0] }} {{ $popis['naslov'] }}</h1>
+        <p class="lead">{{ $popis['opis'] }} Kalorije su procjena prema sastojcima recepta.</p>
+    @else
+        <h1 class="title">Recepti zajednice</h1>
+        <p class="lead">Domaći recepti koje dijele korisnici Kulinar.app. <a href="/moj-kulinar/novi-recept" style="color:var(--o);font-weight:700;">Objavi svoj recept</a>.</p>
+    @endif
 
-    <form method="get" action="/recepti" style="margin:26px 0 8px;display:flex;gap:10px;max-width:520px;">
+    <div class="oznake filteri" style="margin-top:20px;">
+        <a href="/recepti" class="oznaka {{ $oznaka ? '' : 'on' }}">Svi recepti</a>
+        @foreach (\App\Models\Post::OZNAKE as $k => [$ik, $naziv])
+            <a href="/recepti/{{ $k }}" class="oznaka oz-{{ $k }} {{ $oznaka === $k ? 'on' : '' }}">{{ $ik }} {{ $naziv }}</a>
+        @endforeach
+    </div>
+    <style>.filteri .oznaka { font-size: .9rem; padding: 6px 14px; border-color: var(--line); } .filteri .oznaka:not([class*="oz-"]) { color: var(--muted); } .filteri .oznaka.on { outline: 2px solid currentColor; outline-offset: 1px; } .filteri .oznaka:not([class*="oz-"]).on { color: var(--text); background: var(--card); }</style>
+
+    @unless ($oznaka)
+    <form method="get" action="/recepti" style="margin:22px 0 8px;display:flex;gap:10px;max-width:520px;">
         <input name="q" value="{{ $q }}" placeholder="Traži recept…" style="flex:1;padding:12px 14px;border-radius:11px;border:1.5px solid var(--line);background:var(--card);color:var(--text);font:inherit;">
         <button class="btn" type="submit">Traži</button>
     </form>
+    @endunless
 
     @if ($posts->isEmpty())
         <p style="color:var(--muted);margin-top:24px;">Nema recepata za „{{ $q }}". <a href="/recepti" style="color:var(--o);">Prikaži sve</a></p>

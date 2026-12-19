@@ -107,6 +107,13 @@
         .autor-slika { border-radius: 50%; object-fit: cover; flex: none; display: inline-block; vertical-align: middle; }
         .autor-slovo { display: inline-grid; place-items: center; background: var(--o); color: #fff; font-weight: 800; line-height: 1; }
         .autor-cip { position: absolute; left: 10px; bottom: 10px; display: inline-flex; align-items: center; gap: 7px; max-width: calc(100% - 20px); padding: 3px 11px 3px 3px; border-radius: 99px; background: rgba(15,15,15,.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); color: #fff; font-size: .8rem; font-weight: 700; }
+        .oznake { display: flex; flex-wrap: wrap; gap: 6px; }
+        .oznaka { display: inline-flex; align-items: center; gap: 5px; padding: 3px 11px; border-radius: 99px; font-size: .8rem; font-weight: 700; border: 1px solid transparent; line-height: 1.5; white-space: nowrap; }
+        a.oznaka:hover { filter: brightness(1.2); }
+        .oz-ispod-500-kcal { background: rgba(232,93,4,.16); color: #ff9a52; border-color: rgba(232,93,4,.4); }
+        .oz-fitness { background: rgba(59,130,246,.16); color: #8db8ff; border-color: rgba(59,130,246,.4); }
+        .oz-zdravi-obroci { background: rgba(34,197,94,.14); color: #6ee29a; border-color: rgba(34,197,94,.38); }
+        .kcal-cip { position: absolute; top: 10px; right: 10px; padding: 3px 10px; border-radius: 99px; background: rgba(15,15,15,.75); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); color: #fff; font-size: .78rem; font-weight: 800; }
         .autor-cip > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .autor-link { display: inline-flex; align-items: center; gap: 8px; color: var(--text); font-weight: 700; }
         .autor-link:hover span { color: var(--o); text-decoration: underline; }

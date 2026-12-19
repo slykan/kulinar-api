@@ -25,6 +25,8 @@ class Post extends Model
 
     protected $casts = [
         'published' => 'boolean',
+        'obrok' => 'boolean',
+        'zdravo' => 'boolean',
         'published_at' => 'datetime',
         'ingredients' => 'array',
     ];
@@ -48,5 +50,39 @@ class Post extends Model
     public function ratings()
     {
         return $this->hasMany(Rating::class);
+    }
+
+    /** Oznake recepta: ključ (ujedno /recepti/{ključ}) => [ikona, naziv]. */
+    public const OZNAKE = [
+        'ispod-500-kcal' => ['🔥', 'Ispod 500 kcal'],
+        'fitness' => ['💪', 'Fitness'],
+        'zdravi-obroci' => ['🥗', 'Zdravo'],
+    ];
+
+    /** Fitness: obrok s barem 25 g bjelančevina i najviše 600 kcal po porciji. */
+    public function oznake(): array
+    {
+        $o = [];
+        if ($this->obrok && $this->kcal && $this->kcal <= 500) {
+            $o[] = 'ispod-500-kcal';
+        }
+        if ($this->obrok && $this->kcal && $this->kcal <= 600 && $this->bjelancevine >= 25) {
+            $o[] = 'fitness';
+        }
+        if ($this->zdravo) {
+            $o[] = 'zdravi-obroci';
+        }
+
+        return $o;
+    }
+
+    /** Upit za popis recepata s oznakom (ista pravila kao oznake()). */
+    public function scopeSOznakom($q, string $oznaka)
+    {
+        return match ($oznaka) {
+            'ispod-500-kcal' => $q->where('obrok', true)->whereNotNull('kcal')->where('kcal', '<=', 500),
+            'fitness' => $q->where('obrok', true)->whereNotNull('kcal')->where('kcal', '<=', 600)->where('bjelancevine', '>=', 25),
+            'zdravi-obroci' => $q->where('zdravo', true),
+        };
     }
 }

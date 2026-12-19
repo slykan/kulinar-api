@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Route;
 // Javni, server-rendered dio sajta (SEO / AdSense). Flutter web aplikacija je na /app.
 Route::get('/', [SiteController::class, 'home'])->name('home');
 Route::get('/recepti', [SiteController::class, 'recepti'])->name('recepti');
+Route::get('/recepti/{oznaka}', [SiteController::class, 'popis'])->whereIn('oznaka', ['ispod-500-kcal', 'fitness', 'zdravi-obroci'])->name('recepti.popis');
 Route::get('/recepti/{slug}', [SiteController::class, 'recept'])->name('recept');
 Route::get('/kuhari/{kljuc}', [SiteController::class, 'kuhar'])->where('kljuc', '[0-9]+(-[a-z0-9-]*)?')->name('kuhar');
 Route::get('/kalkulatori', [SiteController::class, 'kalkulatori'])->name('kalkulatori');
