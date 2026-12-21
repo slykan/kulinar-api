@@ -234,8 +234,9 @@
             <a href="/kalkulatori" class="{{ ($nav ?? '') === 'kalkulatori' ? 'on' : '' }}">Kalkulatori</a>
             <a href="/vodici" class="{{ ($nav ?? '') === 'vodici' ? 'on' : '' }}">Vodiči</a>
             <a href="/tablica-kalorija" class="{{ ($nav ?? '') === 'kalorije' ? 'on' : '' }}">Kalorije</a>
+            <a href="{{ route('moj-kulinar', ['tab' => 'popis']) }}" class="{{ ($nav ?? '') === 'moj' && request('tab') === 'popis' ? 'on' : '' }}">🛒 Popis</a>
             @auth
-                <a href="{{ route('moj-kulinar') }}" class="korisnik {{ ($nav ?? '') === 'moj' ? 'on' : '' }}" title="Moj Kulinar">
+                <a href="{{ route('moj-kulinar') }}" class="korisnik {{ ($nav ?? '') === 'moj' && request('tab') !== 'popis' ? 'on' : '' }}" title="Moj Kulinar">
                     @if (auth()->user()->avatar)<img src="{{ auth()->user()->avatar }}" alt="" class="avatar" referrerpolicy="no-referrer">@else<span class="avatar">{{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}</span>@endif
                     <span>Moj Kulinar</span>
                 </a>
