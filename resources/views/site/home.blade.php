@@ -21,6 +21,7 @@
                 <a href="/kalkulatori" class="btn">Kalkulatori →</a>
                 <a href="/recepti" class="btn ghost">Recepti zajednice ({{ $brojRecepata }})</a>
             </div>
+            @include('site._google-play', ['sirina' => 180, 'stil' => 'display:inline-block;margin-top:18px;'])
         </div>
         <div class="card" style="padding:24px;">
             <span class="pill" style="align-self:flex-start;">Primjer: 10 kg kobasica</span>

@@ -263,6 +263,7 @@
             <div>
                 <a href="/" class="brand" style="margin-bottom:10px;"><img src="/icons/Icon-192.png" alt=""><b>Kulinar<span>.app</span></b></a>
                 <p>Domaći recepti zajednice, kalkulatori i vodiči za kobasice, turšiju, tripice i ostale klasike domaće kuhinje.</p>
+                @include('site._google-play', ['sirina' => 150, 'stil' => 'display:inline-block;margin-top:14px;'])
             </div>
             <div><h4>Sadržaj</h4><ul>
                 <li><a href="/recepti">Recepti</a></li>
