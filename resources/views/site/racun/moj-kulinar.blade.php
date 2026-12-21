@@ -13,7 +13,7 @@
     <div class="mk-tabovi" role="tablist">
         <a href="?tab=moji" class="{{ $tab === 'moji' ? 'on' : '' }}">Moji recepti <b>{{ $moji->count() }}</b></a>
         <a href="?tab=spremljeni" class="{{ $tab === 'spremljeni' ? 'on' : '' }}">Spremljeni <b>{{ $spremljeni->count() }}</b></a>
-        <a href="?tab=popis" class="{{ $tab === 'popis' ? 'on' : '' }}">🛒 Popis za kupnju <b>{{ $popis->where('kupljeno', false)->count() }}</b></a>
+        <a href="?tab=popis" class="{{ $tab === 'popis' ? 'on' : '' }}">🛒 Popis za kupnju</a>
         <a href="?tab=izracuni" class="{{ $tab === 'izracuni' ? 'on' : '' }}">Izračuni <b>{{ $izracuni->count() }}</b></a>
         <a href="?tab=profil" class="{{ $tab === 'profil' ? 'on' : '' }}">Profil</a>
     </div>
@@ -45,9 +45,62 @@
     @elseif ($tab === 'popis')
         @php($nekupljeno = $popis->where('kupljeno', false))
         @php($kupljeno = $popis->where('kupljeno', true)->sortByDesc('kupljeno_at'))
-        <div class="pk" id="popisKupnje">
-            <form method="post" action="{{ route('popis.dodaj') }}" class="pk-dodaj">
+        @php($mojPopis = $aktivniPopis->user_id === $user->id)
+        @php($dijeljen = $clanovi->isNotEmpty() || ! $mojPopis)
+        @include('site.racun._greske')
+        <div class="pk" id="popisKupnje" data-popis="{{ $aktivniPopis->id }}">
+            <div class="pk-glava">
+                <select class="pk-odabir" onchange="location.href='?tab=popis&popis=' + this.value" aria-label="Odaberi popis">
+                    @foreach ($popisi as $pp)
+                        <option value="{{ $pp->id }}" @selected($pp->id === $aktivniPopis->id)>{{ $pp->naziv }}@if ($pp->user_id !== $user->id) · {{ $pp->vlasnik?->name }}@endif</option>
+                    @endforeach
+                </select>
+                <button type="button" class="btn ghost mali" data-otvori="pkNovi">＋ Novi popis</button>
+                <button type="button" class="btn ghost mali" data-otvori="pkDijeli">👥 Podijeli</button>
+                <button type="button" class="btn ghost mali" data-otvori="pkUredi" aria-label="Postavke popisa">⚙</button>
+            </div>
+            @if ($dijeljen)
+                <p class="pk-clanovi">👥 Zajednički popis: {{ collect([$aktivniPopis->vlasnik?->name])->merge($clanovi->map(fn ($c) => $c->user?->name ?? $c->email.' (pozvan)'))->filter()->join(', ') }}</p>
+            @endif
+
+            <form id="pkNovi" hidden class="pk-panel" method="post" action="{{ route('popis.novi') }}">
                 @csrf
+                <label for="pkNoviNaziv">Naziv novog popisa</label>
+                <div class="pk-red"><input id="pkNoviNaziv" type="text" name="naziv" maxlength="80" placeholder="npr. Drogerija, Kolinje, Vikendica" required><button class="btn">Napravi</button></div>
+            </form>
+            <div id="pkDijeli" hidden class="pk-panel">
+                @if ($mojPopis)
+                    <p>Upiši e-mail osobe s kojom dijeliš popis „{{ $aktivniPopis->naziv }}”. Oboje ćete vidjeti iste stavke, oboje možete dodavati i kvačiti, a drugi odmah dobije obavijest na mobitel.</p>
+                    <form method="post" action="{{ route('popis.podijeli', $aktivniPopis->id) }}" class="pk-red">
+                        @csrf
+                        <input type="email" name="email" maxlength="190" placeholder="e-mail, npr. ivana@gmail.com" required autocomplete="email">
+                        <button class="btn">Podijeli</button>
+                    </form>
+                    @foreach ($clanovi as $c)
+                        <div class="pk-clan">
+                            <div><strong>{{ $c->user?->name ?? $c->email }}</strong><small>{{ $c->user ? $c->email : 'poziv poslan, čeka registraciju' }}</small></div>
+                            <form method="post" action="{{ route('popis.makni', [$aktivniPopis->id, $c->id]) }}" onsubmit="return confirm('Maknuti dijeljenje s {{ $c->email }}?')">@csrf<button class="btn ghost mali">Makni</button></form>
+                        </div>
+                    @endforeach
+                @else
+                    <p>Popis „{{ $aktivniPopis->naziv }}” s tobom dijeli {{ $aktivniPopis->vlasnik?->name }}. Možeš dodavati i kvačiti stavke, a samo vlasnik mijenja s kim je popis podijeljen.</p>
+                    <form method="post" action="{{ route('popis.brisi', $aktivniPopis->id) }}" onsubmit="return confirm('Napustiti popis? Više ga nećeš vidjeti.')">@csrf<button class="btn ghost mali">Napusti popis</button></form>
+                @endif
+            </div>
+            <div id="pkUredi" hidden class="pk-panel">
+                <form method="post" action="{{ route('popis.preimenuj', $aktivniPopis->id) }}">
+                    @csrf
+                    <label for="pkNaziv">Naziv popisa</label>
+                    <div class="pk-red"><input id="pkNaziv" type="text" name="naziv" maxlength="80" value="{{ $aktivniPopis->naziv }}" required><button class="btn">Spremi</button></div>
+                </form>
+                @if ($mojPopis)
+                    <form method="post" action="{{ route('popis.brisi', $aktivniPopis->id) }}" onsubmit="return confirm('Obrisati popis „{{ $aktivniPopis->naziv }}” i sve stavke na njemu?')" style="margin-top:12px;">@csrf<button class="btn ghost mali">Obriši popis</button></form>
+                @endif
+            </div>
+
+            <form method="post" action="{{ route('popis.dodaj') }}" class="pk-dodaj" id="dodaj">
+                @csrf
+                <input type="hidden" name="popis" value="{{ $aktivniPopis->id }}">
                 <input type="text" name="tekst" maxlength="300" placeholder="Dodaj stavku, npr. kruh" required autocomplete="off" aria-label="Nova stavka">
                 <button type="submit" class="btn">Dodaj</button>
             </form>
@@ -58,7 +111,7 @@
                     <h3 class="pk-grupa">@if ($stavke->first()->post)<a href="{{ route('recept', $stavke->first()->post->slug) }}">{{ $grupa }}</a>@else{{ $grupa }}@endif</h3>
                     <ul class="pk-lista">
                         @foreach ($stavke as $s)
-                            <li data-id="{{ $s->id }}"><label><input type="checkbox"> <span>{{ $s->tekst }}</span></label><button type="button" class="pk-x" aria-label="Obriši stavku">×</button></li>
+                            <li data-id="{{ $s->id }}"><label><input type="checkbox"> <span>{{ $s->tekst }}</span>@if ($dijeljen && $s->user_id !== $user->id)<small class="pk-tko">{{ strtok((string) $s->dodao?->name, ' ') }}</small>@endif</label><button type="button" class="pk-x" aria-label="Obriši stavku">×</button></li>
                         @endforeach
                     </ul>
                 @endforeach
@@ -74,11 +127,16 @@
                 </details>
 
                 <div class="pk-akcije">
-                    <button type="button" class="btn ghost mali" id="pkPodijeli">Pošalji popis</button>
-                    <form method="post" action="{{ route('popis.ocisti') }}">@csrf<button type="submit" class="btn ghost mali">Očisti kupljeno</button></form>
-                    <form method="post" action="{{ route('popis.ocisti') }}" onsubmit="return confirm('Obrisati cijeli popis?')">@csrf<input type="hidden" name="sve" value="1"><button type="submit" class="btn ghost mali">Obriši sve</button></form>
+                    <button type="button" class="btn ghost mali" id="pkPodijeli">Pošalji kao poruku</button>
+                    <form method="post" action="{{ route('popis.ocisti') }}">@csrf<input type="hidden" name="popis" value="{{ $aktivniPopis->id }}"><button type="submit" class="btn ghost mali">Očisti kupljeno</button></form>
+                    <form method="post" action="{{ route('popis.ocisti') }}" onsubmit="return confirm('Obrisati sve stavke s popisa?')">@csrf<input type="hidden" name="popis" value="{{ $aktivniPopis->id }}"><input type="hidden" name="sve" value="1"><button type="submit" class="btn ghost mali">Obriši sve stavke</button></form>
                 </div>
             @endif
+            @unless (str_contains((string) request()->userAgent(), 'KulinarNative'))
+                <p class="pk-savjet">📱 U aplikaciji Kulinar za Android popis možeš staviti i kao widget na početni zaslon.</p>
+            @else
+                <p class="pk-savjet">📱 Popis možeš staviti na početni zaslon: dugo pritisni prazno mjesto na početnom zaslonu → Widgeti → Kulinar.</p>
+            @endunless
         </div>
     @elseif ($tab === 'izracuni')
         @if ($izracuni->isEmpty())
@@ -178,6 +236,19 @@
     .pk-akcije { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 22px; }
     .pk-akcije form { margin: 0; }
     .pk-gotovo { color: var(--dim); margin: 14px 0; }
+    .pk-glava { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+    .pk-odabir { flex: 1 1 200px; min-width: 0; height: 44px; padding: 0 12px; background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 12px; font-size: 1.05rem; font-weight: 700; }
+    .pk-clanovi { color: var(--dim); font-size: .92rem; margin: 0 0 12px; }
+    .pk-panel { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 16px; }
+    .pk-panel p { color: var(--dim); margin: 0 0 12px; font-size: .95rem; }
+    .pk-panel label { display: block; font-weight: 700; margin-bottom: 6px; }
+    .pk-red { display: flex; gap: 8px; }
+    .pk-red input { flex: 1; min-width: 0; height: 44px; padding: 0 12px; background: var(--bg, #121212); color: var(--text); border: 1px solid var(--line); border-radius: 11px; font-size: 1rem; }
+    .pk-clan { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+    .pk-clan small { display: block; color: var(--muted); font-size: .82rem; }
+    .pk-clan form { margin: 0; }
+    .pk-tko { margin-left: auto; color: var(--muted); font-size: .78rem; font-weight: 600; }
+    .pk-savjet { color: var(--muted); font-size: .88rem; margin-top: 26px; }
 </style>
 <script>
 (function () {
@@ -223,6 +294,16 @@
         var li = x.closest('li');
         posalji('/popis/' + li.dataset.id + '/obrisi');
         li.classList.add('odlazi'); setTimeout(function () { li.remove(); brojKupljeno(); }, 400);
+    });
+    // ＋ iz widgeta / nakon dodavanja: odmah u polje za novu stavku
+    if (location.hash === '#dodaj') { var nova = pk.querySelector('.pk-dodaj input[name=tekst]'); if (nova) { nova.focus(); nova.scrollIntoView({ block: 'center' }); } }
+    // paneli Novi popis / Podijeli / Postavke (jedan otvoren)
+    pk.querySelectorAll('[data-otvori]').forEach(function (b) {
+        b.addEventListener('click', function () {
+            var cilj = document.getElementById(b.dataset.otvori), bio = !cilj.hidden;
+            pk.querySelectorAll('.pk-panel').forEach(function (p) { p.hidden = true; });
+            cilj.hidden = bio; if (!bio) { var i = cilj.querySelector('input:not([type=hidden])'); if (i) i.focus(); }
+        });
     });
     var dijeli = document.getElementById('pkPodijeli');
     if (dijeli) dijeli.addEventListener('click', function () {

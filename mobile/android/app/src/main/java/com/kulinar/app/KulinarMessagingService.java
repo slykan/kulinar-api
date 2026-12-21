@@ -19,6 +19,8 @@ public final class KulinarMessagingService extends FirebaseMessagingService {
         Map<String, String> data = message.getData();
         String user = getSharedPreferences(NativePush.PREFERENCES, Context.MODE_PRIVATE).getString("user", "");
         if (user.isEmpty() || !user.equals(data.get("user_id"))) return;
+        // promjena na zajedničkom popisu: widget odmah povuče nove stavke
+        if (data.containsKey("popis")) PopisWidget.osvjezi(this);
         if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return;
         NotificationManager manager = getSystemService(NotificationManager.class);
         if (!manager.areNotificationsEnabled()) return;

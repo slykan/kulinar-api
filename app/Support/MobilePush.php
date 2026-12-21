@@ -19,14 +19,14 @@ class MobilePush
     }
 
     /** @return int broj uređaja kojima je FCM prihvatio poruku */
-    public static function korisniku(User $user, string $naslov, string $tekst, string $url): int
+    public static function korisniku(User $user, string $naslov, string $tekst, string $url, array $podaci = []): int
     {
         if (! $user->push_obavijesti || ! self::configured()) {
             return 0;
         }
         $sent = 0;
         foreach (MobilePushDevice::where('user_id', $user->id)->get() as $device) {
-            $sent += self::send($device, $naslov, $tekst, $url) ? 1 : 0;
+            $sent += self::send($device, $naslov, $tekst, $url, $podaci) ? 1 : 0;
         }
 
         return $sent;
@@ -79,7 +79,8 @@ class MobilePush
         });
     }
 
-    private static function send(MobilePushDevice $device, string $title, string $body, string $url): bool
+    /** @param array<string, string> $podaci dodatni podaci za aplikaciju (npr. popis => id, osvježi widget) */
+    private static function send(MobilePushDevice $device, string $title, string $body, string $url, array $podaci = []): bool
     {
         try {
             $project = config('services.firebase.project_id');
@@ -96,7 +97,7 @@ class MobilePush
                     'token' => $device->token,
                     // Samo data poruka: aplikacija odbaci obavijest ako je u međuvremenu prijavljen drugi korisnik.
                     'data' => ['user_id' => (string) $device->user_id, 'naslov' => Str::limit($title, 100),
-                        'tekst' => Str::limit(strip_tags($body), 350), 'url' => $url],
+                        'tekst' => Str::limit(strip_tags($body), 350), 'url' => $url] + array_map('strval', $podaci),
                     'android' => ['priority' => 'high', 'ttl' => '86400s'],
                 ]]);
             $unregistered = collect($response->json('error.details', []))->contains(

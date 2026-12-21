@@ -274,6 +274,7 @@ public class MainActivity extends Activity {
     @android.annotation.SuppressLint("GestureBackNavigation")
     @Override public void onBackPressed() { goBack(); }
     @Override protected void onSaveInstanceState(Bundle state) { super.onSaveInstanceState(state); web.saveState(state); }
-    @Override protected void onPause() { CookieManager.getInstance().flush(); super.onPause(); }
+    // izlazak iz aplikacije: spremi kolačiće (widget ih koristi) i osvježi widget popisa
+    @Override protected void onPause() { CookieManager.getInstance().flush(); PopisWidget.osvjezi(this); super.onPause(); }
     @Override protected void onDestroy() { launchHandler.removeCallbacks(releaseSplash); web.destroy(); super.onDestroy(); }
 }

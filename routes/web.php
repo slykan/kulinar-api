@@ -70,11 +70,20 @@ Route::middleware('auth')->group(function () {
         Route::post('/popis/{stavka}/oznaci', [\App\Http\Controllers\KupovinaController::class, 'oznaci'])->whereNumber('stavka')->name('popis.oznaci');
         Route::post('/popis/{stavka}/obrisi', [\App\Http\Controllers\KupovinaController::class, 'obrisiStavku'])->whereNumber('stavka')->name('popis.obrisi');
         Route::post('/popis/ocisti', [\App\Http\Controllers\KupovinaController::class, 'ocisti'])->name('popis.ocisti');
+        Route::post('/popisi', [\App\Http\Controllers\KupovinaController::class, 'noviPopis'])->name('popis.novi');
+        Route::post('/popisi/{popis}/preimenuj', [\App\Http\Controllers\KupovinaController::class, 'preimenuj'])->whereNumber('popis')->name('popis.preimenuj');
+        Route::post('/popisi/{popis}/obrisi', [\App\Http\Controllers\KupovinaController::class, 'obrisiPopis'])->whereNumber('popis')->name('popis.brisi');
+        Route::post('/popisi/{popis}/podijeli', [\App\Http\Controllers\KupovinaController::class, 'podijeli'])->whereNumber('popis')->middleware('throttle:20,10')->name('popis.podijeli');
+        Route::post('/popisi/{popis}/clan/{clan}/makni', [\App\Http\Controllers\KupovinaController::class, 'makniClana'])->whereNumber(['popis', 'clan'])->name('popis.makni');
+        Route::post('/popis/widget/{stavka}/kupljeno', [\App\Http\Controllers\KupovinaController::class, 'oznaci'])->whereNumber('stavka')->middleware(\App\Http\Middleware\SamoWidget::class)->name('popis.widget.oznaci');
         Route::post('/izracuni', [\App\Http\Controllers\KupovinaController::class, 'spremiIzracun'])->name('izracun.spremi');
         Route::get('/izracuni/{izracun}', [\App\Http\Controllers\KupovinaController::class, 'izracun'])->whereNumber('izracun')->name('izracun');
         Route::post('/izracuni/{izracun}/obrisi', [\App\Http\Controllers\KupovinaController::class, 'obrisiIzracun'])->whereNumber('izracun')->name('izracun.obrisi');
     });
 });
+
+// Android widget popisa za kupnju (prijava kroz kolačiće aplikacije; gost dobije prijavljen=false)
+Route::get('/popis/widget/podaci', [\App\Http\Controllers\KupovinaController::class, 'widget'])->middleware([\App\Http\Middleware\SamoWidget::class, 'throttle:120,1'])->name('popis.widget');
 
 // Stare putanje Flutter weba -> nove stranice / aplikacija
 Route::permanentRedirect('/posts/{slug}', '/recepti/{slug}');

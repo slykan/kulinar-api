@@ -28,7 +28,10 @@ class MojKulinarController extends Controller
             'user' => $user,
             'moji' => $user->posts()->with('user')->latest()->get(),
             'spremljeni' => $user->bookmarkedPosts()->with('user')->where('published', true)->latest('bookmarks.created_at')->get(),
-            'popis' => \App\Models\PopisStavka::where('user_id', $user->id)->orderBy('id')->get(),
+            'popisi' => $popisi = \App\Models\Popis::zaKorisnika($user),
+            'aktivniPopis' => $aktivni = \App\Models\Popis::aktivni($user, $request->integer('popis') ?: null),
+            'popis' => \App\Models\PopisStavka::with('dodao:id,name', 'post:id,slug')->where('popis_id', $aktivni->id)->orderBy('id')->get(),
+            'clanovi' => $aktivni->clanovi()->with('user:id,name')->orderBy('id')->get(),
             'izracuni' => \App\Models\Izracun::where('user_id', $user->id)->latest()->get(),
             'tab' => in_array($request->query('tab'), ['moji', 'spremljeni', 'popis', 'izracuni', 'profil'], true) ? $request->query('tab') : 'moji',
         ]);

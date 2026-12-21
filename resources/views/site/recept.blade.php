@@ -88,7 +88,12 @@
                 </div>
             @endif
             <ul class="sastojci">@foreach ($sastojciKol as $s)<li>@if ($s['q'] !== '')<strong class="kol" data-q="{{ $s['q'] }}" data-j="{{ $s['j'] }}">{{ trim($s['q'].' '.$s['j']) }}</strong> {{ $s['ime'] }}@else{{ trim($s['j'].' '.$s['ime']) }}@endif</li>@endforeach</ul>
-            <button type="button" class="btn ghost noprint" id="uPopis" data-url="{{ route('popis.recept', $post->id) }}" style="margin:2px 0 8px;">🛒 Dodaj u popis za kupnju</button>
+            <div class="u-popis noprint">
+                <button type="button" class="btn ghost" id="uPopis" data-url="{{ route('popis.recept', $post->id) }}">🛒 Dodaj u popis za kupnju</button>
+                @if ($popisi->count() > 1)
+                    <select id="uPopisKoji" aria-label="U koji popis">@foreach ($popisi as $pp)<option value="{{ $pp->id }}" @selected($pp->id === auth()->user()->zadnji_popis_id)>{{ $pp->naziv }}</option>@endforeach</select>
+                @endif
+            </div>
         @endif
 
         @if ($koraci->isNotEmpty())
@@ -156,6 +161,8 @@
     .porcije button { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line); background: transparent; color: inherit; font-size: 1.2rem; cursor: pointer; }
     .porcije input { width: 70px; height: 36px; text-align: center; font-weight: 700; background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 10px; }
     .sastojci .kol.prom { color: var(--o); }
+    .u-popis { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 2px 0 8px; }
+    .u-popis select { height: 44px; padding: 0 10px; background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 11px; font-weight: 600; max-width: 100%; }
 </style>
 <script>
 (function () {
@@ -226,6 +233,7 @@
         fd.append('_token', document.querySelector('meta[name=csrf-token]').content);
         stavke.forEach(function (t) { fd.append('stavke[]', t); });
         if (inp) fd.append('osobe', parseInt(inp.value, 10) || inp.defaultValue);
+        var koji = document.getElementById('uPopisKoji'); if (koji) fd.append('popis', koji.value);
         gumb.disabled = true;
         fetch(gumb.dataset.url, { method: 'POST', body: fd, headers: { Accept: 'application/json' }, credentials: 'same-origin' })
             .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw d; return d; }); })

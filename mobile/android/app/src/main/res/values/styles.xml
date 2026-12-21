@@ -11,4 +11,8 @@
     <style name="AppLaunchTheme" parent="AppTheme">
         <item name="android:windowBackground">@drawable/splash_background</item>
     </style>
+    <style name="WidgetPostavkeTheme" parent="android:style/Theme.Material.Dialog.NoActionBar">
+        <item name="android:colorAccent">#E85D04</item>
+        <item name="android:windowBackground">@drawable/widget_dijalog</item>
+    </style>
 </resources>

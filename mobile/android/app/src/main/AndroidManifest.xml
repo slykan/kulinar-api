@@ -24,5 +24,17 @@
                 <data android:scheme="kulinar" android:host="auth" android:path="/google" />
             </intent-filter>
         </activity>
+        <!-- widget popisa za kupnju -->
+        <receiver android:name=".PopisWidget" android:exported="false" android:label="Kulinar popis">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/popis_widget_info" />
+        </receiver>
+        <service android:name=".PopisWidgetService" android:exported="false" android:permission="android.permission.BIND_REMOTEVIEWS" />
+        <activity android:name=".PopisWidgetPostavke" android:exported="true" android:theme="@style/WidgetPostavkeTheme"
+            android:excludeFromRecents="true" android:taskAffinity="com.kulinar.app.widget">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" /></intent-filter>
+        </activity>
     </application>
 </manifest>

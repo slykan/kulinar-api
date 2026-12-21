@@ -14,7 +14,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->prepend(\App\Http\Middleware\TokenFromQuery::class);
         // Brojanje prikaza oglasa (samo zbirni brojač, ograničen po IP-u) ne treba sesiju ni CSRF token.
-        $middleware->validateCsrfTokens(except: ['oglas/*']);
+        $middleware->validateCsrfTokens(except: ['oglas/*', 'popis/widget/*']);   // widget: SamoWidget traži zaglavlje X-Kulinar-Widget
         // jedan poziv: redirectUsersTo() bi zasebno poništio preusmjeravanje gostiju
         $middleware->redirectTo(guests: fn (\Illuminate\Http\Request $r) => route('prijava', ['dalje' => $r->getRequestUri()]), users: '/moj-kulinar');
     })

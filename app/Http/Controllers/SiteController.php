@@ -290,6 +290,7 @@ class SiteController extends Controller
             'slicni' => $slicni,
             'pregleda' => \App\Support\Pregledi::zabiljezi(request(), 'recept', $post->slug),
             'mojaOcjena' => auth()->check() ? DB::table('ratings')->where('user_id', auth()->id())->where('post_id', $post->id)->value('rating') : null,
+            'popisi' => auth()->check() ? \App\Models\Popis::zaKorisnika(auth()->user()) : collect(),
             'spremljen' => auth()->check() && DB::table('bookmarks')->where('user_id', auth()->id())->where('post_id', $post->id)->exists(),
         ]);
     }

@@ -9,9 +9,14 @@ class PopisStavka extends Model
 {
     protected $table = 'popis_stavke';
 
-    protected $fillable = ['user_id', 'post_id', 'recept', 'tekst', 'kupljeno', 'kupljeno_at'];
+    protected $fillable = ['user_id', 'popis_id', 'post_id', 'recept', 'tekst', 'kupljeno', 'kupio_id', 'kupljeno_at'];
 
     protected $casts = ['kupljeno' => 'boolean', 'kupljeno_at' => 'datetime'];
+
+    public function dodao()
+    {
+        return $this->belongsTo(User::class, 'user_id');
+    }
 
     public function post()
     {
