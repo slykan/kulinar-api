@@ -210,8 +210,8 @@
         /* donja traka na mobitelu (i u aplikaciji) */
         nav.dolje { display: none; }
         @media (max-width: 760px) {
-            nav.dolje { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: rgba(24,24,24,.97); backdrop-filter: blur(12px); border-top: 1px solid var(--line); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); }
-            nav.dolje a { display: flex; flex-direction: column; align-items: center; gap: 1px; font-size: .7rem; font-weight: 700; color: var(--dim); padding: 4px 0; }
+            nav.dolje { display: grid; grid-template-columns: repeat(6, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: rgba(24,24,24,.97); backdrop-filter: blur(12px); border-top: 1px solid var(--line); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); }
+            nav.dolje a { display: flex; flex-direction: column; align-items: center; gap: 1px; white-space: nowrap; font-size: .68rem; font-weight: 700; color: var(--dim); padding: 4px 0; }
             nav.dolje a span { font-size: 1.3rem; line-height: 1.2; filter: grayscale(1); opacity: .75; }
             nav.dolje a.on { color: var(--o); }
             nav.dolje a.on span { filter: none; opacity: 1; }
@@ -292,10 +292,47 @@
 <nav class="dolje noprint" aria-label="Glavni izbornik">
     <a href="/" class="{{ request()->routeIs('home') ? 'on' : '' }}"><span>🏠</span>Početna</a>
     <a href="/recepti" class="{{ ($nav ?? '') === 'recepti' ? 'on' : '' }}"><span>🍲</span>Recepti</a>
-    <a href="/kalkulatori" class="{{ in_array($nav ?? '', ['kalkulatori', 'kolinje'], true) ? 'on' : '' }}"><span>🧮</span>Kalkulatori</a>
+    <a href="/kalkulatori" class="{{ in_array($nav ?? '', ['kalkulatori', 'kolinje'], true) ? 'on' : '' }}"><span>🧮</span>Računaj</a>
     <a href="/tablica-kalorija" class="{{ in_array($nav ?? '', ['kalorije', 'vodici'], true) ? 'on' : '' }}"><span>📊</span>Kalorije</a>
-    <a href="{{ auth()->check() ? route('moj-kulinar') : route('prijava') }}" class="{{ ($nav ?? '') === 'moj' ? 'on' : '' }}"><span>👤</span>{{ auth()->check() ? 'Moj Kulinar' : 'Prijava' }}</a>
+    <a href="{{ route('moj-kulinar', ['tab' => 'popis']) }}" class="{{ ($nav ?? '') === 'moj' && request('tab') === 'popis' ? 'on' : '' }}"><span>🛒</span>Popis</a>
+    <a href="{{ auth()->check() ? route('moj-kulinar') : route('prijava') }}" class="{{ ($nav ?? '') === 'moj' && request('tab') !== 'popis' ? 'on' : '' }}"><span>👤</span>{{ auth()->check() ? 'Profil' : 'Prijava' }}</a>
 </nav>
+@guest @include('site._prijava-dijalog') @endguest
+<script>
+// Radnje koje traže prijavu (spremi recept, popis za kupnju, spremi izračun).
+// Gost: radnja se zapamti u localStorageu i otvori se prijava; nakon prijave (Google, e-mail ili registracija,
+// i preko preglednika u aplikaciji) korisnik se vrati na istu stranicu i radnja se sama dovrši (događaj kulinar:nakon).
+(function () {
+    var KLJUC = 'kulinarNakon', prijavljen = !!(document.querySelector('meta[name=kulinar-native-push]') || {}).dataset?.user;
+    window.kulinarPrijavljen = prijavljen;
+    window.kulinarObavijest = function (tekst, link, linkTekst) {
+        var o = document.createElement('div'); o.className = 'tiha-obavijest'; o.setAttribute('role', 'status'); o.textContent = tekst;
+        if (link) { var a = document.createElement('a'); a.href = link; a.textContent = ' ' + (linkTekst || 'Otvori') + ' →'; a.style.cssText = 'color:#fff;text-decoration:underline;margin-left:6px;'; o.appendChild(a); }
+        document.body.appendChild(o); setTimeout(function () { o.classList.add('van'); }, link ? 5000 : 2600); setTimeout(function () { o.remove(); }, link ? 5500 : 3100);
+    };
+    window.kulinarPrijava = function (radnja, naslov, tekst) {
+        var d = document.getElementById('prijavaDijalog');
+        try { radnja.put = location.pathname; radnja.t = Date.now(); radnja.n = 0; localStorage.setItem(KLJUC, JSON.stringify(radnja)); } catch (e) {}
+        if (!d || !d.showModal) { location.href = '/prijava?dalje=' + encodeURIComponent(location.pathname); return; }
+        if (naslov) document.getElementById('pdNaslov').textContent = naslov;
+        if (tekst) document.getElementById('pdTekst').textContent = tekst;
+        d.querySelectorAll('a.google, a[data-dalje]').forEach(function (a) {
+            var u = new URL(a.href, location.href); u.searchParams.set('dalje', location.pathname); a.href = u.toString();
+        });
+        d.showModal();
+    };
+    if (!prijavljen) return;
+    var r = null;
+    try { r = JSON.parse(localStorage.getItem(KLJUC) || 'null'); } catch (e) {}
+    if (!r) return;
+    if (Date.now() - r.t > 3600e3 || r.n > 2) { localStorage.removeItem(KLJUC); return; }
+    if (location.pathname !== r.put) { r.n++; localStorage.setItem(KLJUC, JSON.stringify(r)); location.replace(r.put); return; }
+    localStorage.removeItem(KLJUC);
+    window.addEventListener('load', function () {
+        setTimeout(function () { document.dispatchEvent(new CustomEvent('kulinar:nakon', { detail: r })); }, 60);
+    });
+})();
+</script>
 <script>
 // ocjena (zvjezdice) i „Spremi” bez ponovnog učitavanja stranice: šalje se u pozadini, stranica ostaje gdje je
 (function () {

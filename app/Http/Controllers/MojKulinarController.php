@@ -28,7 +28,9 @@ class MojKulinarController extends Controller
             'user' => $user,
             'moji' => $user->posts()->with('user')->latest()->get(),
             'spremljeni' => $user->bookmarkedPosts()->with('user')->where('published', true)->latest('bookmarks.created_at')->get(),
-            'tab' => in_array($request->query('tab'), ['moji', 'spremljeni', 'profil'], true) ? $request->query('tab') : 'moji',
+            'popis' => \App\Models\PopisStavka::where('user_id', $user->id)->orderBy('id')->get(),
+            'izracuni' => \App\Models\Izracun::where('user_id', $user->id)->latest()->get(),
+            'tab' => in_array($request->query('tab'), ['moji', 'spremljeni', 'popis', 'izracuni', 'profil'], true) ? $request->query('tab') : 'moji',
         ]);
     }
 

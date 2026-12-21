@@ -99,6 +99,11 @@ class RacunController extends Controller
     public function google(Request $request)
     {
         $request->session()->forget('mobile_google_browser_state');
+        // povratak na stranicu s koje je pokrenuta prijava (npr. recept na kojem je gost kliknuo „Spremi”)
+        $dalje = (string) $request->query('dalje');
+        if ($dalje !== '' && str_starts_with($dalje, '/') && ! str_starts_with($dalje, '//')) {
+            $request->session()->put('url.intended', url($dalje));
+        }
 
         return Socialite::driver('google')->redirect();
     }

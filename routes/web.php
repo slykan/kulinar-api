@@ -62,6 +62,18 @@ Route::middleware('auth')->group(function () {
     Route::post('/push/mobile/device', [\App\Http\Controllers\MobilePushController::class, 'register'])->middleware('throttle:30,1')->name('push.mobile.register');
     Route::post('/push/mobile/test', [\App\Http\Controllers\MobilePushController::class, 'test'])->middleware('throttle:5,1')->name('push.mobile.test');
     Route::post('/recept/{post}/spremi', [MojKulinarController::class, 'spremiRecept'])->whereNumber('post')->name('recept.spremljen');
+
+    // popis za kupnju i spremljeni izračuni kalkulatora
+    Route::middleware('throttle:60,1')->group(function () {
+        Route::post('/popis/recept/{post}', [\App\Http\Controllers\KupovinaController::class, 'dodajRecept'])->whereNumber('post')->name('popis.recept');
+        Route::post('/popis', [\App\Http\Controllers\KupovinaController::class, 'dodajStavku'])->name('popis.dodaj');
+        Route::post('/popis/{stavka}/oznaci', [\App\Http\Controllers\KupovinaController::class, 'oznaci'])->whereNumber('stavka')->name('popis.oznaci');
+        Route::post('/popis/{stavka}/obrisi', [\App\Http\Controllers\KupovinaController::class, 'obrisiStavku'])->whereNumber('stavka')->name('popis.obrisi');
+        Route::post('/popis/ocisti', [\App\Http\Controllers\KupovinaController::class, 'ocisti'])->name('popis.ocisti');
+        Route::post('/izracuni', [\App\Http\Controllers\KupovinaController::class, 'spremiIzracun'])->name('izracun.spremi');
+        Route::get('/izracuni/{izracun}', [\App\Http\Controllers\KupovinaController::class, 'izracun'])->whereNumber('izracun')->name('izracun');
+        Route::post('/izracuni/{izracun}/obrisi', [\App\Http\Controllers\KupovinaController::class, 'obrisiIzracun'])->whereNumber('izracun')->name('izracun.obrisi');
+    });
 });
 
 // Stare putanje Flutter weba -> nove stranice / aplikacija

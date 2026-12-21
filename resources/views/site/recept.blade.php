@@ -88,6 +88,7 @@
                 </div>
             @endif
             <ul class="sastojci">@foreach ($sastojciKol as $s)<li>@if ($s['q'] !== '')<strong class="kol" data-q="{{ $s['q'] }}" data-j="{{ $s['j'] }}">{{ trim($s['q'].' '.$s['j']) }}</strong> {{ $s['ime'] }}@else{{ trim($s['j'].' '.$s['ime']) }}@endif</li>@endforeach</ul>
+            <button type="button" class="btn ghost noprint" id="uPopis" data-url="{{ route('popis.recept', $post->id) }}" style="margin:2px 0 8px;">🛒 Dodaj u popis za kupnju</button>
         @endif
 
         @if ($koraci->isNotEmpty())
@@ -117,8 +118,11 @@
                 @endif
             </div>
         @else
-            <div><h3>Ocijeni ili spremi recept</h3><p>Prijavi se da ocijeniš recept, spremiš ga u svoje recepte ili objaviš svoj.</p></div>
-            <a href="{{ route('prijava', ['dalje' => '/recepti/'.$post->slug]) }}" class="btn">Prijava</a>
+            <div><h3>Spremi recept u svoju kuharicu</h3><p>Spremi ga da ga brzo nađeš, ocijeni ga ili složi popis za kupnju. Prijava jednim klikom s Google računom.</p></div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button type="button" class="btn" onclick="kulinarPrijava({akcija: 'spremi'}, 'Spremi recept u svoju kuharicu')">♡ Spremi u moje recepte</button>
+                <a href="{{ route('prijava', ['dalje' => '/recepti/'.$post->slug]) }}" class="btn ghost">Ocijeni</a>
+            </div>
         @endauth
     </div>
 
@@ -207,6 +211,46 @@
     });
     inp.addEventListener('input', racunaj);
     racunaj();
+})();
+</script>
+<script>
+// popis za kupnju: sastojci kakvi su na ekranu (preračunati za odabrani broj osoba); gost se prvo prijavi
+(function () {
+    var gumb = document.getElementById('uPopis');
+    var inp = document.getElementById('brojOsoba');
+    function dodaj() {
+        var stavke = [];
+        document.querySelectorAll('.sastojci li').forEach(function (li) { var t = li.textContent.replace(/\s+/g, ' ').trim(); if (t) stavke.push(t); });
+        if (!stavke.length) return;
+        var fd = new FormData();
+        fd.append('_token', document.querySelector('meta[name=csrf-token]').content);
+        stavke.forEach(function (t) { fd.append('stavke[]', t); });
+        if (inp) fd.append('osobe', parseInt(inp.value, 10) || inp.defaultValue);
+        gumb.disabled = true;
+        fetch(gumb.dataset.url, { method: 'POST', body: fd, headers: { Accept: 'application/json' }, credentials: 'same-origin' })
+            .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw d; return d; }); })
+            .then(function (d) { gumb.textContent = '✓ U popisu za kupnju'; kulinarObavijest(d.poruka, d.url, 'Otvori popis'); })
+            .catch(function (d) { kulinarObavijest((d && d.poruka) || 'Nije uspjelo. Pokušaj ponovno.'); })
+            .finally(function () { gumb.disabled = false; });
+    }
+    if (gumb) gumb.addEventListener('click', function () {
+        if (window.kulinarPrijavljen) dodaj();
+        else kulinarPrijava({ akcija: 'popis', osobe: inp ? inp.value : null }, 'Popis za kupnju', 'Prijavi se jednim klikom i sastojci će čekati u popisu za kupnju, na mobitelu i u trgovini.');
+    });
+    // nakon prijave: dovrši radnju koju je gost htio
+    document.addEventListener('kulinar:nakon', function (e) {
+        var r = e.detail;
+        if (r.akcija === 'popis' && gumb) {
+            if (inp && r.osobe) { inp.value = r.osobe; inp.dispatchEvent(new Event('input')); }
+            dodaj();
+        }
+        if (r.akcija === 'spremi') {
+            var f = document.querySelector('form[data-tiho="spremi"]'), b = f && f.querySelector('button');
+            if (b && b.classList.contains('ghost')) f.requestSubmit ? f.requestSubmit() : f.submit();
+            else if (b) kulinarObavijest('Recept je već u tvojim receptima.');
+            var c = document.getElementById('ocjena'); if (c) c.scrollIntoView({ block: 'center' });
+        }
+    });
 })();
 </script>
 @endpush
