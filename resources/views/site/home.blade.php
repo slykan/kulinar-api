@@ -37,6 +37,33 @@
         </div>
     </section>
 
+    {{-- obavijest o novoj značajci (21.12.2026.): popis za kupnju, zajednički popisi, widget; zatvara se (localStorage) --}}
+    <div class="novo-traka" id="novoPopis" hidden>
+        <button type="button" class="novo-x" aria-label="Zatvori obavijest" onclick="localStorage.setItem('novoPopis', '1'); this.parentNode.hidden = true;">×</button>
+        <div class="novo-ico">🛒</div>
+        <div class="novo-tekst">
+            <span class="novo-oznaka">Novo</span>
+            <h2>Popis za kupnju, i zajednički s ukućanima</h2>
+            <p>Sastojke recepta ubaci u popis jednim klikom, preračunate za tvoj broj osoba. Podijeli popis s ukućanima: svi vide isto, a kad netko doda ili kupi stavku, ostali dobiju obavijest na mobitel.@unless (str_contains((string) request()->userAgent(), 'KulinarNative')) U aplikaciji za Android popis možeš staviti i kao widget na početni zaslon.@else Stavi popis i kao widget: dugo pritisni početni zaslon → Widgeti → Kulinar.@endunless</p>
+            <div class="novo-gumbi">
+                <a href="{{ route('moj-kulinar', ['tab' => 'popis']) }}" class="btn">Otvori popis za kupnju</a>
+                @include('site._google-play', ['sirina' => 140, 'stil' => 'display:inline-block;'])
+            </div>
+        </div>
+    </div>
+    <script>if (!localStorage.getItem('novoPopis')) document.getElementById('novoPopis').hidden = false;</script>
+    <style>
+        .novo-traka { position: relative; display: flex; gap: 18px; align-items: flex-start; margin: 34px 0 6px; padding: 22px 22px 20px; border-radius: 18px; border: 1px solid rgba(232,93,4,.45); background: linear-gradient(135deg, rgba(232,93,4,.16), rgba(232,93,4,.04)); }
+        .novo-traka[hidden] { display: none; }
+        .novo-ico { font-size: 2.4rem; line-height: 1; flex-shrink: 0; }
+        .novo-oznaka { display: inline-block; background: var(--o); color: #fff; font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 3px 9px; border-radius: 99px; }
+        .novo-tekst h2 { font-size: 1.3rem; margin: 8px 0 6px; }
+        .novo-tekst p { color: var(--dim); margin: 0 0 14px; max-width: 720px; }
+        .novo-gumbi { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+        .novo-x { position: absolute; top: 6px; right: 8px; background: none; border: 0; color: var(--muted); font-size: 1.5rem; width: 38px; height: 38px; cursor: pointer; }
+        @media (max-width: 600px) { .novo-traka { flex-direction: column; gap: 8px; padding: 18px 16px; } .novo-ico { font-size: 2rem; } }
+    </style>
+
     <a href="/kolinje" class="kol-banner">
         <img src="/storage/kolinje/hero.jpg" alt="" width="840" height="630">
         <div>
