@@ -77,6 +77,15 @@ class Post extends Model
         return $o;
     }
 
+    /** „1 osoba”, „2 osobe”, „5 osoba”, „21 osoba”, „22 osobe”. */
+    public function osobaTekst(): string
+    {
+        $n = (int) $this->servings;
+        $rijec = ($n % 10 >= 2 && $n % 10 <= 4 && ($n % 100 < 12 || $n % 100 > 14)) ? 'osobe' : 'osoba';
+
+        return $n.' '.$rijec;
+    }
+
     /** Vrijednosti po porciji (osobi); inače na 100 g. */
     public function poPorciji(): bool
     {
