@@ -16,7 +16,7 @@ workflows:
         distribution_type: app_store
         bundle_identifier: com.kulinar.app
       vars:
-        APP_STORE_APPLE_ID: 0000000000   # TODO: App Store Connect → Kulinar → App Information → Apple ID
+        APP_STORE_APPLE_ID: 6850684504
     triggering:
       events: []        # samo ručno pokretanje
     scripts:
