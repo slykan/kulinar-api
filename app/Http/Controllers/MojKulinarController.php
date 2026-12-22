@@ -84,6 +84,7 @@ class MojKulinarController extends Controller
         Bookmark::where('user_id', $user->id)->delete();
         Rating::where('user_id', $user->id)->delete();
         $user->tokens()->delete();
+        \App\Support\AppleLogin::revoke($user);   // Apple traži opoziv Sign in with Apple pri brisanju računa
         Auth::logout();
         $user->delete();
         $request->session()->invalidate();

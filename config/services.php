@@ -42,6 +42,15 @@ return [
         ],
     ],
 
+    // Sign in with Apple: Services ID (web), bundle ID (iOS), .p8 ključ izvan gita; bez ključa gumb se ne prikazuje
+    'apple' => [
+        'client_id' => env('APPLE_CLIENT_ID'),
+        'bundle_id' => env('APPLE_BUNDLE_ID', 'com.kulinar.app'),
+        'team_id' => env('APPLE_TEAM_ID'),
+        'key_id' => env('APPLE_KEY_ID'),
+        'key_path' => env('APPLE_KEY_PATH', storage_path('app/private/apple-signin.p8')),
+    ],
+
     'google' => [
         'client_id'     => env('GOOGLE_CLIENT_ID'),
         'client_secret' => env('GOOGLE_CLIENT_SECRET'),

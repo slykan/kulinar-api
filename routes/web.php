@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AppleController;
 use App\Http\Controllers\KupovinaController;
 use App\Http\Controllers\MobilePushController;
 use App\Http\Controllers\ModeracijaController;
@@ -31,6 +32,7 @@ Route::post('/oglas/{oglas}/{mjesto}/prikaz', [OglasController::class, 'prikaz']
 Route::get('/oglas/{oglas}/{mjesto}/klik', [OglasController::class, 'klik'])->where('oglas', '[a-z0-9-]+')->name('oglas.klik');
 Route::get('/sitemap.xml', [SiteController::class, 'sitemap'])->name('sitemap');
 Route::view('/uvjeti', 'site.uvjeti')->name('uvjeti');
+Route::post('/prijava/apple/obavijesti', [AppleController::class, 'obavijesti'])->middleware('throttle:60,1');
 
 // Sadržaj korisnika: prijava recepta (i gost), odluka admina iz maila (potpisano), blokiranje kuhara
 Route::post('/recept/{post}/prijavi', [ModeracijaController::class, 'prijavi'])->whereNumber('post')->middleware('throttle:5,1')->name('recept.prijavi');
@@ -58,6 +60,10 @@ Route::middleware('throttle:20,1')->group(function () {
     Route::get('/prijava/google/mobilno/pokreni', [RacunController::class, 'mobilnoPokreni'])->middleware('signed')->name('google.mobilno.pokreni');
     Route::get('/prijava/google/mobilno/povratak', [RacunController::class, 'mobilnoPovratak'])->name('google.mobilno.povratak');
     Route::post('/prijava/google/mobilno/dovrsi', [RacunController::class, 'mobilnoDovrsi'])->name('google.mobilno.dovrsi');
+    // Sign in with Apple (web, iOS aplikacija nativno)
+    Route::get('/prijava/apple', [AppleController::class, 'preusmjeri'])->name('apple');
+    Route::post('/prijava/apple/povratak', [AppleController::class, 'povratak'])->name('apple.povratak');
+    Route::post('/prijava/apple/aplikacija', [AppleController::class, 'aplikacija'])->name('apple.aplikacija');
 });
 
 // Moj Kulinar (prijavljeni korisnik)

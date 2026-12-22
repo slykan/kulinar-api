@@ -25,6 +25,7 @@ class User extends Authenticatable
     protected $hidden = [
         'password',
         'remember_token',
+        'apple_refresh_token',
     ];
 
     protected function casts(): array
@@ -33,6 +34,7 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'push_obavijesti' => 'boolean',
+            'apple_refresh_token' => 'encrypted',
         ];
     }
 

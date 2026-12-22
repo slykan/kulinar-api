@@ -10,7 +10,7 @@
 
         <h2>2. Koje podatke prikupljamo</h2>
         <ul>
-            <li><strong>Korisnički račun</strong> — ime, e-mail, lozinka (pohranjena samo kao kriptografski sažetak) ili podaci iz Google prijave (ime, e-mail, profilna slika).</li>
+            <li><strong>Korisnički račun</strong> — ime, e-mail, lozinka (pohranjena samo kao kriptografski sažetak) ili podaci iz Google prijave (ime, e-mail, profilna slika) odnosno Apple prijave (ime i e-mail, koji može biti Appleova skrivena adresa za prosljeđivanje).</li>
             <li><strong>Sadržaj koji objaviš</strong> — recepti, fotografije, ocjene i spremljeni recepti. Objavljeni recepti su javni i prikazuju se s tvojim imenom.</li>
             <li><strong>Tehnički podaci</strong> — IP adresa i zapisi o pristupu, radi sigurnosti i rada usluge.</li>
         </ul>
@@ -42,7 +42,7 @@
         </p>
 
         <h2>5. Kome dajemo podatke</h2>
-        <p>Podatke ne prodajemo. Koristimo pružatelje usluga koji ih obrađuju po našem nalogu: hosting poslužitelja, Cloudflare (zaštita i dostava sadržaja) i Google (prijava putem Google računa, oglasi).</p>
+        <p>Podatke ne prodajemo. Koristimo pružatelje usluga koji ih obrađuju po našem nalogu: hosting poslužitelja, Cloudflare (zaštita i dostava sadržaja) , Google (prijava putem Google računa, oglasi) i Apple (prijava putem Apple računa; pri brisanju računa Apple prijavu opozivamo).</p>
 
         <h2>6. Koliko dugo</h2>
         <p>Podatke čuvamo dok je račun aktivan. Brisanjem računa (Moj Kulinar → Profil → Obriši račun, na webu ili u aplikaciji) brišu se račun, tvoji recepti, ocjene i spremljeni recepti.</p>

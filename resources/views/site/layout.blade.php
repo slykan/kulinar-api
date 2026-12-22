@@ -209,6 +209,8 @@
         .ili::before, .ili::after { content: ''; flex: 1; height: 1px; background: var(--line); }
         .btn.google { background: #fff; color: #1f1f1f; width: 100%; justify-content: center; }
         .btn.google:hover { background: #ececec; }
+        .btn.apple { background: #000; color: #fff; width: 100%; justify-content: center; margin-top: 10px; border: 1px solid #3a3a3a; }
+        .btn.apple:hover { background: #1a1a1a; }
         .btn.mali { padding: 8px 14px; font-size: .88rem; }
         .btn.opasno { background: #b4232a; }
         .avatar { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; background: var(--card2); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; color: var(--o); }
