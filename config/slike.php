@@ -66,4 +66,9 @@ return [
     'posts/recept-piletina-riza-povrce.jpg' => ['autor' => 'MILIDZANI', 'licenca' => 'CC BY-SA 4.0', 'licenca_url' => 'https://creativecommons.org/licenses/by-sa/4.0', 'izvor' => 'https://commons.wikimedia.org/wiki/File:Garlic_chicken_stir-fry_with_rice.jpg'],
     'posts/recept-integralna-tjestenina-bolonjez.jpg' => ['autor' => 'MOs810', 'licenca' => 'CC BY-SA 4.0', 'licenca_url' => 'https://creativecommons.org/licenses/by-sa/4.0', 'izvor' => 'https://commons.wikimedia.org/wiki/File:Food_in_Lichen_Stary_(spaghetti_bolognese).jpg'],
     'posts/recept-oslic-krumpir-kupus.jpg' => ['autor' => 'Adrian louw', 'licenca' => 'CC BY-SA 4.0', 'licenca_url' => 'https://creativecommons.org/licenses/by-sa/4.0', 'izvor' => 'https://commons.wikimedia.org/wiki/File:Grilled_Hake_with_Harrisa_sauce.jpg'],
+    // 22.12.2026. — ajvar, pinđur, hren, majoneza (migracija 2026_12_22_000006)
+    'posts/recept-domaci-ajvar.jpg' => ['autor' => 'Franciop', 'licenca' => 'CC BY-SA 3.0', 'licenca_url' => 'https://creativecommons.org/licenses/by-sa/3.0', 'izvor' => 'https://commons.wikimedia.org/wiki/File:Homemade_Ajvar.jpg'],
+    'posts/recept-pindjur.jpg' => ['autor' => 'Off-shell', 'licenca' => 'CC BY-SA 4.0', 'licenca_url' => 'https://creativecommons.org/licenses/by-sa/4.0', 'izvor' => 'https://commons.wikimedia.org/wiki/File:Pindjur1.JPG'],
+    'posts/recept-domaci-hren.jpg' => ['autor' => 'Aw58', 'licenca' => 'CC BY-SA 4.0', 'licenca_url' => 'https://creativecommons.org/licenses/by-sa/4.0', 'izvor' => 'https://commons.wikimedia.org/wiki/File:Tarty_chrzan_-_2022.04.17.jpg'],
+    'posts/recept-domaca-majoneza.jpg' => ['autor' => 'Ryan Snyder', 'licenca' => 'CC BY 2.0', 'licenca_url' => 'https://creativecommons.org/licenses/by/2.0', 'izvor' => 'https://commons.wikimedia.org/wiki/File:Homemade_Mayo_(12912396585).jpg'],
 ];
