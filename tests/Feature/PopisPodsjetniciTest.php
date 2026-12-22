@@ -88,7 +88,9 @@ class PopisPodsjetniciTest extends TestCase
         $this->artisan('popis:podsjetnici --jutro')->assertSuccessful();
         $p = $this->poslano();
         $this->assertCount(1, $p);
-        $this->assertSame('☀️ Danas je tvoj dan', $p[0]['naslov']);
-        $this->assertSame('2 zakazano: 08:30 Sistematski · Ljekarna · i 1 od prije', $p[0]['tekst']);
+        $this->assertSame('☀️ Danas na rasporedu: 2 stavke', $p[0]['naslov']);
+        $this->assertSame("08:30  Sistematski\n•  Ljekarna\n⚠️ Od prije neobavljeno: 1", $p[0]['tekst']);
+        $this->assertSame('stavka', \App\Console\Commands\PopisPodsjetnici::stavki(21));
+        $this->assertSame('stavki', \App\Console\Commands\PopisPodsjetnici::stavki(12));
     }
 }

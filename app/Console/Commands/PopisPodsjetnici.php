@@ -12,7 +12,7 @@ use Illuminate\Support\Collection;
 
 /**
  * Podsjetnici za zakazane stavke popisa (push svim članovima popisa):
- *  --jutro: jednom ujutro „☀️ Danas je tvoj dan” sa svim današnjim terminima i brojem zaostalih;
+ *  --jutro: jednom ujutro „☀️ Danas na rasporedu” – svaka današnja stavka u svom retku, plus broj zaostalih;
  *  inače (svakih 5 min): MINUTA prije termina sa satom, stavke u isto vrijeme u jednom podsjetniku.
  */
 class PopisPodsjetnici extends Command
@@ -41,15 +41,44 @@ class PopisPodsjetnici extends Command
             if ($dan->isEmpty()) {
                 continue;   // samo zaostale: ne budi ga svako jutro
             }
-            $zaostalo = $njegove->count() - $dan->count();
-            $redovi = $dan->map(fn ($s) => trim($s->sat().' '.$s->tekst));
-            $tekst = ($dan->count() === 1 ? $redovi->first() : $dan->count().' zakazano: '.$redovi->take(6)->join(' · ').($dan->count() > 6 ? ' …' : ''))
-                .($zaostalo ? ' · i '.$zaostalo.' od prije' : '');
-            $poslano += MobilePush::korisniku($user, '☀️ Danas je tvoj dan', $tekst, $this->url($dan), $this->podaci($dan));
+            [$naslov, $tekst] = $this->rasporedDana($dan, $njegove->count() - $dan->count());
+            $poslano += MobilePush::korisniku($user, $naslov, $tekst, $this->url($dan), $this->podaci($dan));
         }
         $this->info("Jutarnji podsjetnik: {$poslano} uređaja.");
 
         return self::SUCCESS;
+    }
+
+    public const NAJVISE_REDOVA = 8;
+
+    /**
+     * Jutarnji raspored: naslov s brojem, u tekstu svaka stavka u svom retku (sat pa tekst),
+     * stavke bez sata na kraju, zatim koliko je zaostalo od prije.
+     *
+     * @return array{0: string, 1: string}
+     */
+    private function rasporedDana(Collection $dan, int $zaostalo): array
+    {
+        $n = $dan->count();
+        $naslov = '☀️ Danas na rasporedu: '.$n.' '.self::stavki($n);
+        $redovi = $dan->take(self::NAJVISE_REDOVA)->map(fn ($s) => ($s->sat() ?? '•').'  '.$s->tekst);
+        if ($n > self::NAJVISE_REDOVA) {
+            $redovi->push('… i još '.($n - self::NAJVISE_REDOVA));
+        }
+        if ($zaostalo) {
+            $redovi->push('⚠️ Od prije neobavljeno: '.$zaostalo);
+        }
+
+        return [$naslov, $redovi->join("\n")];
+    }
+
+    /** 1 stavka, 2–4 stavke, 5+ stavki (11–14 stavki) */
+    public static function stavki(int $n): string
+    {
+        $d = $n % 10;
+        $s = $n % 100;
+
+        return $d === 1 && $s !== 11 ? 'stavka' : ($d >= 2 && $d <= 4 && ($s < 12 || $s > 14) ? 'stavke' : 'stavki');
     }
 
     private function prije(Carbon $sad): int
