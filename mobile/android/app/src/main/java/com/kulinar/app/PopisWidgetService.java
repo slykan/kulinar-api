@@ -21,6 +21,9 @@ public final class PopisWidgetService extends RemoteViewsService {
         private final int widget;
         private final List<long[]> idovi = new ArrayList<>();
         private final List<String> tekstovi = new ArrayList<>();
+        /** Termin stavke (npr. „Sutra 15:15”) i stanje: kasni | danas | kasnije; prazno kad nema termina. */
+        private final List<String> rokovi = new ArrayList<>();
+        private final List<String> stanja = new ArrayList<>();
 
         Tvornica(Context c, int widget) { this.c = c; this.widget = widget; }
 
@@ -30,7 +33,7 @@ public final class PopisWidgetService extends RemoteViewsService {
         @Override public void onDataSetChanged() {
             JSONObject d = PopisApi.podaci(PopisWidget.popis(c, widget));
             if (d == null) return;   // nema mreže: ostavi zadnje stavke
-            idovi.clear(); tekstovi.clear();
+            idovi.clear(); tekstovi.clear(); rokovi.clear(); stanja.clear();
             if (!d.optBoolean("prijavljen")) {
                 PopisWidget.prefs(c).edit().putString("naziv_" + widget, "Prijavi se u Kulinar").apply();
             } else {
@@ -48,6 +51,8 @@ public final class PopisWidgetService extends RemoteViewsService {
                     if (o == null) continue;
                     idovi.add(new long[]{o.optLong("id")});
                     tekstovi.add(o.optString("tekst"));
+                    rokovi.add(o.optString("rok", ""));
+                    stanja.add(o.optString("rok_stanje", ""));
                 }
             }
             // naslov i boje u zaglavlju
@@ -63,7 +68,17 @@ public final class PopisWidgetService extends RemoteViewsService {
             RemoteViews r = new RemoteViews(c.getPackageName(), R.layout.widget_stavka);
             if (i >= tekstovi.size()) return r;
             r.setTextViewText(R.id.s_tekst, tekstovi.get(i));
-            r.setTextColor(R.id.s_tekst, PopisWidget.bojaTeksta(c, widget));
+            int tekst = PopisWidget.bojaTeksta(c, widget);
+            r.setTextColor(R.id.s_tekst, tekst);
+            String rok = i < rokovi.size() ? rokovi.get(i) : "";
+            if (rok.isEmpty()) {
+                r.setViewVisibility(R.id.s_rok, android.view.View.GONE);
+            } else {
+                String st = stanja.get(i);
+                r.setTextViewText(R.id.s_rok, "\uD83D\uDCC5 " + rok);
+                r.setTextColor(R.id.s_rok, "kasni".equals(st) ? 0xFFE5484D : "danas".equals(st) ? 0xFF2FB36B : (tekst & 0x00FFFFFF) | 0xA0000000);
+                r.setViewVisibility(R.id.s_rok, android.view.View.VISIBLE);
+            }
             Intent popuna = new Intent().putExtra(PopisWidget.EXTRA_STAVKA, idovi.get(i)[0]);
             r.setOnClickFillInIntent(R.id.s_red, popuna);
             return r;

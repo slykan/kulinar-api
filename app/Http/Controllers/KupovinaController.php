@@ -109,7 +109,7 @@ class KupovinaController extends Controller
     /** Vlastita stavka (npr. „kruh”). */
     public function dodajStavku(Request $request): RedirectResponse|JsonResponse
     {
-        $data = $request->validate(['tekst' => 'required|string|max:300']);
+        $data = $request->validate(['tekst' => 'required|string|max:300'] + self::PRAVILA_ROKA);
         $user = $request->user();
         $p = $this->popis($request);
         if ($this->puno($p, 1)) {
@@ -117,8 +117,8 @@ class KupovinaController extends Controller
                 ? response()->json(['poruka' => 'Popis je prepun. Očisti kupljene stavke.'], 422)
                 : back()->withErrors(['tekst' => 'Popis je prepun. Očisti kupljene stavke.']);
         }
-        $s = PopisStavka::create(['user_id' => $user->id, 'popis_id' => $p->id, 'tekst' => self::tekst($data['tekst'])]);
-        $this->javi($p, $user, 'Dodano: '.$s->tekst);
+        $s = PopisStavka::create(['user_id' => $user->id, 'popis_id' => $p->id, 'tekst' => self::tekst($data['tekst'])] + self::rokIz($data));
+        $this->javi($p, $user, 'Dodano: '.$s->tekst.(($r = $s->rok()) ? ' ('.$r['tekst'].')' : ''));
 
         return $request->wantsJson()
             ? response()->json(['id' => $s->id])
@@ -136,6 +136,29 @@ class KupovinaController extends Controller
         }
 
         return response()->json(['kupljeno' => $kupljeno]);
+    }
+
+    /** Rok stavke: datum (Y-m-d) i po želji sat (H:i); bez datuma rok se briše. */
+    private const PRAVILA_ROKA = [
+        'rok_datum' => 'nullable|date_format:Y-m-d|after:2000-01-01|before:2100-01-01',
+        'rok_vrijeme' => 'nullable|date_format:H:i',
+    ];
+
+    /** @return array{rok_datum: ?string, rok_vrijeme: ?string} */
+    private static function rokIz(array $data): array
+    {
+        $datum = $data['rok_datum'] ?? null;
+
+        return ['rok_datum' => $datum ?: null, 'rok_vrijeme' => $datum && ! empty($data['rok_vrijeme']) ? $data['rok_vrijeme'] : null];
+    }
+
+    /** Promjena ili brisanje roka postojeće stavke. */
+    public function rok(Request $request, PopisStavka $stavka): JsonResponse
+    {
+        $this->stavka($request, $stavka);
+        $stavka->update(self::rokIz($request->validate(self::PRAVILA_ROKA)) + ['podsjetnik_at' => null]);
+
+        return response()->json(['rok' => $stavka->rok()]);
     }
 
     public function obrisiStavku(Request $request, PopisStavka $stavka): JsonResponse
@@ -262,7 +285,8 @@ class KupovinaController extends Controller
             'prijavljen' => true,
             'popisi' => $svi->map(fn ($x) => ['id' => $x->id, 'naziv' => $x->naziv, 'dijeljen' => $x->user_id !== $user->id || $x->clanovi()->exists()])->values(),
             'popis' => ['id' => $p->id, 'naziv' => $p->naziv, 'url' => $this->url($p)],
-            'stavke' => PopisStavka::where('popis_id', $p->id)->where('kupljeno', false)->orderBy('id')->limit(150)->get(['id', 'tekst']),
+            'stavke' => PopisStavka::where('popis_id', $p->id)->where('kupljeno', false)->poRoku()->limit(150)->get(['id', 'tekst', 'rok_datum', 'rok_vrijeme'])
+                ->map(fn (PopisStavka $s) => ['id' => $s->id, 'tekst' => $s->tekst] + (($r = $s->rok()) ? ['rok' => $r['tekst'], 'rok_stanje' => $r['stanje']] : [])),
         ], 200, [], JSON_INVALID_UTF8_SUBSTITUTE | JSON_UNESCAPED_UNICODE);
     }
 

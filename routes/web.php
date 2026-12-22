@@ -1,8 +1,13 @@
 <?php
 
+use App\Http\Controllers\KupovinaController;
+use App\Http\Controllers\MobilePushController;
 use App\Http\Controllers\MojKulinarController;
+use App\Http\Controllers\OglasController;
+use App\Http\Controllers\PulsVezaController;
 use App\Http\Controllers\RacunController;
 use App\Http\Controllers\SiteController;
+use App\Http\Middleware\SamoWidget;
 use Illuminate\Support\Facades\Route;
 
 // Javni, server-rendered dio sajta (SEO / AdSense). Flutter web aplikacija je na /app.
@@ -21,8 +26,8 @@ Route::view('/o-nama', 'site.o-nama')->name('o-nama');
 Route::view('/kontakt', 'site.kontakt')->name('kontakt');
 Route::view('/privatnost', 'site.privatnost')->name('privatnost');
 Route::view('/oglasavanje', 'site.oglasavanje')->name('oglasavanje');
-Route::post('/oglas/{oglas}/{mjesto}/prikaz', [\App\Http\Controllers\OglasController::class, 'prikaz'])->where('oglas', '[a-z0-9-]+')->name('oglas.prikaz');
-Route::get('/oglas/{oglas}/{mjesto}/klik', [\App\Http\Controllers\OglasController::class, 'klik'])->where('oglas', '[a-z0-9-]+')->name('oglas.klik');
+Route::post('/oglas/{oglas}/{mjesto}/prikaz', [OglasController::class, 'prikaz'])->where('oglas', '[a-z0-9-]+')->name('oglas.prikaz');
+Route::get('/oglas/{oglas}/{mjesto}/klik', [OglasController::class, 'klik'])->where('oglas', '[a-z0-9-]+')->name('oglas.klik');
 Route::get('/sitemap.xml', [SiteController::class, 'sitemap'])->name('sitemap');
 
 // Račun: prijava, registracija, Google (web + Android aplikacija), nova lozinka
@@ -59,31 +64,32 @@ Route::middleware('auth')->group(function () {
     Route::post('/moj-kulinar/recept/{post}/obrisi', [MojKulinarController::class, 'obrisi'])->whereNumber('post')->name('recept.obrisi');
     Route::post('/recept/{post}/ocjena', [MojKulinarController::class, 'ocijeni'])->whereNumber('post')->name('recept.ocijeni');
     Route::post('/kalkulatori/{slug}/ocjena', [MojKulinarController::class, 'ocijeniKalkulator'])->middleware('throttle:30,1')->name('kalkulator.ocijeni');
-    Route::post('/push/mobile/device', [\App\Http\Controllers\MobilePushController::class, 'register'])->middleware('throttle:30,1')->name('push.mobile.register');
-    Route::post('/push/mobile/test', [\App\Http\Controllers\MobilePushController::class, 'test'])->middleware('throttle:5,1')->name('push.mobile.test');
+    Route::post('/push/mobile/device', [MobilePushController::class, 'register'])->middleware('throttle:30,1')->name('push.mobile.register');
+    Route::post('/push/mobile/test', [MobilePushController::class, 'test'])->middleware('throttle:5,1')->name('push.mobile.test');
     Route::post('/recept/{post}/spremi', [MojKulinarController::class, 'spremiRecept'])->whereNumber('post')->name('recept.spremljen');
 
     // popis za kupnju i spremljeni izračuni kalkulatora
     Route::middleware('throttle:60,1')->group(function () {
-        Route::post('/popis/recept/{post}', [\App\Http\Controllers\KupovinaController::class, 'dodajRecept'])->whereNumber('post')->name('popis.recept');
-        Route::post('/popis', [\App\Http\Controllers\KupovinaController::class, 'dodajStavku'])->name('popis.dodaj');
-        Route::post('/popis/{stavka}/oznaci', [\App\Http\Controllers\KupovinaController::class, 'oznaci'])->whereNumber('stavka')->name('popis.oznaci');
-        Route::post('/popis/{stavka}/obrisi', [\App\Http\Controllers\KupovinaController::class, 'obrisiStavku'])->whereNumber('stavka')->name('popis.obrisi');
-        Route::post('/popis/ocisti', [\App\Http\Controllers\KupovinaController::class, 'ocisti'])->name('popis.ocisti');
-        Route::post('/popisi', [\App\Http\Controllers\KupovinaController::class, 'noviPopis'])->name('popis.novi');
-        Route::post('/popisi/{popis}/preimenuj', [\App\Http\Controllers\KupovinaController::class, 'preimenuj'])->whereNumber('popis')->name('popis.preimenuj');
-        Route::post('/popisi/{popis}/obrisi', [\App\Http\Controllers\KupovinaController::class, 'obrisiPopis'])->whereNumber('popis')->name('popis.brisi');
-        Route::post('/popisi/{popis}/podijeli', [\App\Http\Controllers\KupovinaController::class, 'podijeli'])->whereNumber('popis')->middleware('throttle:20,10')->name('popis.podijeli');
-        Route::post('/popisi/{popis}/clan/{clan}/makni', [\App\Http\Controllers\KupovinaController::class, 'makniClana'])->whereNumber(['popis', 'clan'])->name('popis.makni');
-        Route::post('/popis/widget/{stavka}/kupljeno', [\App\Http\Controllers\KupovinaController::class, 'oznaci'])->whereNumber('stavka')->middleware(\App\Http\Middleware\SamoWidget::class)->name('popis.widget.oznaci');
-        Route::post('/izracuni', [\App\Http\Controllers\KupovinaController::class, 'spremiIzracun'])->name('izracun.spremi');
-        Route::get('/izracuni/{izracun}', [\App\Http\Controllers\KupovinaController::class, 'izracun'])->whereNumber('izracun')->name('izracun');
-        Route::post('/izracuni/{izracun}/obrisi', [\App\Http\Controllers\KupovinaController::class, 'obrisiIzracun'])->whereNumber('izracun')->name('izracun.obrisi');
+        Route::post('/popis/recept/{post}', [KupovinaController::class, 'dodajRecept'])->whereNumber('post')->name('popis.recept');
+        Route::post('/popis', [KupovinaController::class, 'dodajStavku'])->name('popis.dodaj');
+        Route::post('/popis/{stavka}/oznaci', [KupovinaController::class, 'oznaci'])->whereNumber('stavka')->name('popis.oznaci');
+        Route::post('/popis/{stavka}/rok', [KupovinaController::class, 'rok'])->whereNumber('stavka')->name('popis.rok');
+        Route::post('/popis/{stavka}/obrisi', [KupovinaController::class, 'obrisiStavku'])->whereNumber('stavka')->name('popis.obrisi');
+        Route::post('/popis/ocisti', [KupovinaController::class, 'ocisti'])->name('popis.ocisti');
+        Route::post('/popisi', [KupovinaController::class, 'noviPopis'])->name('popis.novi');
+        Route::post('/popisi/{popis}/preimenuj', [KupovinaController::class, 'preimenuj'])->whereNumber('popis')->name('popis.preimenuj');
+        Route::post('/popisi/{popis}/obrisi', [KupovinaController::class, 'obrisiPopis'])->whereNumber('popis')->name('popis.brisi');
+        Route::post('/popisi/{popis}/podijeli', [KupovinaController::class, 'podijeli'])->whereNumber('popis')->middleware('throttle:20,10')->name('popis.podijeli');
+        Route::post('/popisi/{popis}/clan/{clan}/makni', [KupovinaController::class, 'makniClana'])->whereNumber(['popis', 'clan'])->name('popis.makni');
+        Route::post('/popis/widget/{stavka}/kupljeno', [KupovinaController::class, 'oznaci'])->whereNumber('stavka')->middleware(SamoWidget::class)->name('popis.widget.oznaci');
+        Route::post('/izracuni', [KupovinaController::class, 'spremiIzracun'])->name('izracun.spremi');
+        Route::get('/izracuni/{izracun}', [KupovinaController::class, 'izracun'])->whereNumber('izracun')->name('izracun');
+        Route::post('/izracuni/{izracun}/obrisi', [KupovinaController::class, 'obrisiIzracun'])->whereNumber('izracun')->name('izracun.obrisi');
     });
 });
 
 // Android widget popisa za kupnju (prijava kroz kolačiće aplikacije; gost dobije prijavljen=false)
-Route::get('/popis/widget/podaci', [\App\Http\Controllers\KupovinaController::class, 'widget'])->middleware([\App\Http\Middleware\SamoWidget::class, 'throttle:120,1'])->name('popis.widget');
+Route::get('/popis/widget/podaci', [KupovinaController::class, 'widget'])->middleware([SamoWidget::class, 'throttle:120,1'])->name('popis.widget');
 
 // Stare putanje Flutter weba -> nove stranice / aplikacija
 Route::permanentRedirect('/posts/{slug}', '/recepti/{slug}');
@@ -93,5 +99,5 @@ foreach (['login', 'register', 'profil', 'posts/create'] as $p) {
 }
 
 // Puls: ID posjetitelja (p.js data-veza) i podaci o prijavljenom korisniku za Puls
-Route::get('/s/veza', [\App\Http\Controllers\PulsVezaController::class, 'veza'])->middleware('throttle:120,1');
-Route::get('/s/podaci', [\App\Http\Controllers\PulsVezaController::class, 'podaci'])->middleware('throttle:300,1');
+Route::get('/s/veza', [PulsVezaController::class, 'veza'])->middleware('throttle:120,1');
+Route::get('/s/podaci', [PulsVezaController::class, 'podaci'])->middleware('throttle:300,1');

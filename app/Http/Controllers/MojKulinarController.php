@@ -3,6 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Bookmark;
+use App\Models\Izracun;
+use App\Models\MobilePushDevice;
+use App\Models\Popis;
+use App\Models\PopisStavka;
 use App\Models\Post;
 use App\Models\Rating;
 use App\Support\MobilePush;
@@ -28,11 +32,11 @@ class MojKulinarController extends Controller
             'user' => $user,
             'moji' => $user->posts()->with('user')->latest()->get(),
             'spremljeni' => $user->bookmarkedPosts()->with('user')->where('published', true)->latest('bookmarks.created_at')->get(),
-            'popisi' => $popisi = \App\Models\Popis::zaKorisnika($user),
-            'aktivniPopis' => $aktivni = \App\Models\Popis::aktivni($user, $request->integer('popis') ?: null),
-            'popis' => \App\Models\PopisStavka::with('dodao:id,name', 'post:id,slug')->where('popis_id', $aktivni->id)->orderBy('id')->get(),
+            'popisi' => $popisi = Popis::zaKorisnika($user),
+            'aktivniPopis' => $aktivni = Popis::aktivni($user, $request->integer('popis') ?: null),
+            'popis' => PopisStavka::with('dodao:id,name', 'post:id,slug')->where('popis_id', $aktivni->id)->poRoku()->get(),
             'clanovi' => $aktivni->clanovi()->with('user:id,name')->orderBy('id')->get(),
-            'izracuni' => \App\Models\Izracun::where('user_id', $user->id)->latest()->get(),
+            'izracuni' => Izracun::where('user_id', $user->id)->latest()->get(),
             'tab' => in_array($request->query('tab'), ['moji', 'spremljeni', 'popis', 'izracuni', 'profil'], true) ? $request->query('tab') : 'moji',
         ]);
     }
@@ -52,7 +56,7 @@ class MojKulinarController extends Controller
         $user->email = $data['email'];
         $user->push_obavijesti = $request->boolean('push_obavijesti');
         if (! $user->push_obavijesti) {
-            \App\Models\MobilePushDevice::where('user_id', $user->id)->delete();
+            MobilePushDevice::where('user_id', $user->id)->delete();
         }
         if ($request->hasFile('avatar')) {
             $user->avatar = url('/storage/'.$request->file('avatar')->store('avatars', 'public'));

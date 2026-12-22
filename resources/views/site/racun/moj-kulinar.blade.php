@@ -101,9 +101,38 @@
             <form method="post" action="{{ route('popis.dodaj') }}" class="pk-dodaj" id="dodaj">
                 @csrf
                 <input type="hidden" name="popis" value="{{ $aktivniPopis->id }}">
-                <input type="text" name="tekst" maxlength="300" placeholder="Dodaj stavku, npr. kruh" required autocomplete="off" aria-label="Nova stavka">
+                <input type="hidden" name="rok_datum" value="">
+                <input type="hidden" name="rok_vrijeme" value="">
+                <div class="pk-unos">
+                    <input type="text" name="tekst" maxlength="300" placeholder="Dodaj stavku, npr. kruh" required autocomplete="off" aria-label="Nova stavka">
+                    <button type="button" class="pk-sat" id="pkSat" aria-label="Zakaži: datum i sat (po želji)" title="Zakaži: datum i sat (po želji)">🕒</button>
+                </div>
                 <button type="submit" class="btn">Dodaj</button>
             </form>
+            <p class="pk-novi-rok" id="pkNoviRok" hidden>🕒 <span></span> <button type="button" aria-label="Ukloni termin">×</button></p>
+            <dialog class="pk-rok-dijalog" id="pkRokDijalog" aria-labelledby="pkRokNaslov">
+                <form method="dialog">
+                    <h3 id="pkRokNaslov">🕒 Zakaži</h3>
+                    <div class="pk-rok-brzo">
+                        <button type="button" data-dana="0">Danas</button><button type="button" data-dana="1">Sutra</button><button type="button" data-dana="7">Za tjedan</button>
+                    </div>
+                    <label for="pkRokDatum">Datum</label>
+                    <div class="pk-rok-polje"><span id="pkRokHr">Odaberi datum</span> 📅<input type="date" id="pkRokDatum" aria-label="Datum"></div>
+                    <label for="pkRokSatH">Sat (po želji)</label>
+                    <div class="pk-rok-sat">
+                        <select id="pkRokSatH" aria-label="Sat"><option value="">--</option>@for ($h = 0; $h < 24; $h++)<option>{{ sprintf('%02d', $h) }}</option>@endfor</select>
+                        <b>:</b>
+                        <select id="pkRokSatM" aria-label="Minute">@for ($m = 0; $m < 60; $m += 5)<option>{{ sprintf('%02d', $m) }}</option>@endfor</select>
+                    </div>
+                    <input type="hidden" id="pkRokSat">
+                    <p class="pk-rok-info">🔔 Uz sat stiže podsjetnik 30 min prije, a ujutro u 7:30 pregled svega zakazanog za taj dan. Na zajedničkom popisu dobiju ga svi.</p>
+                    <div class="pk-rok-gumbi">
+                        <button type="button" class="btn ghost mali" id="pkRokMakni">Ukloni termin</button>
+                        <button type="button" class="btn ghost mali" value="odustani" id="pkRokOdustani">Odustani</button>
+                        <button type="button" class="btn mali" id="pkRokSpremi">Spremi</button>
+                    </div>
+                </form>
+            </dialog>
             @if ($popis->isEmpty())
                 <div class="note">Popis je prazan. Na receptu odaberi „🛒 Dodaj u popis za kupnju” i sastojci će se pojaviti ovdje, preračunati za tvoj broj osoba. Ili gore upiši što trebaš kupiti.</div>
             @else
@@ -111,7 +140,8 @@
                     <h3 class="pk-grupa">@if ($stavke->first()->post)<a href="{{ route('recept', $stavke->first()->post->slug) }}">{{ $grupa }}</a>@else{{ $grupa }}@endif</h3>
                     <ul class="pk-lista">
                         @foreach ($stavke as $s)
-                            <li data-id="{{ $s->id }}"><label><input type="checkbox"> <span>{{ $s->tekst }}</span>@if ($dijeljen && $s->user_id !== $user->id)<small class="pk-tko">{{ strtok((string) $s->dodao?->name, ' ') }}</small>@endif</label><button type="button" class="pk-x" aria-label="Obriši stavku">×</button></li>
+                            @php($rok = $s->rok())
+                            <li data-id="{{ $s->id }}" data-rok-datum="{{ $s->rok_datum?->format('Y-m-d') }}" data-rok-sat="{{ $s->sat() }}"><label><input type="checkbox"> <span class="pk-t">{{ $s->tekst }}@if ($rok)<button type="button" class="pk-rok-oz {{ $rok['stanje'] }}" aria-label="Promijeni termin">📅 {{ $rok['tekst'] }}</button>@endif</span>@if ($dijeljen && $s->user_id !== $user->id)<small class="pk-tko">{{ strtok((string) $s->dodao?->name, ' ') }}</small>@endif</label><button type="button" class="pk-x" aria-label="Obriši stavku">×</button></li>
                         @endforeach
                     </ul>
                 @endforeach
@@ -249,6 +279,29 @@
     .pk-clan form { margin: 0; }
     .pk-tko { margin-left: auto; color: var(--muted); font-size: .78rem; font-weight: 600; }
     .pk-savjet { color: var(--muted); font-size: .88rem; margin-top: 26px; }
+    .pk-unos { flex: 1; min-width: 0; position: relative; display: flex; }
+    .pk-dodaj .pk-unos input { padding-right: 48px; }
+    .pk-sat { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 40px; height: 38px; border: 0; background: none; font-size: 1.15rem; cursor: pointer; border-radius: 9px; opacity: .75; }
+    .pk-sat:hover, .pk-sat.ima { opacity: 1; background: var(--card2); }
+    .pk-novi-rok { margin: -10px 0 16px; color: var(--o); font-size: .92rem; font-weight: 700; }
+    .pk-novi-rok button { background: none; border: 0; color: var(--muted); font-size: 1.1rem; cursor: pointer; }
+    .pk-t { display: flex; flex-direction: column; gap: 2px; }
+    .pk-rok-oz { align-self: flex-start; background: none; border: 0; padding: 0; font: inherit; font-size: .84rem; font-weight: 600; color: var(--dim); cursor: pointer; text-decoration: none; }
+    .pk-rok-oz.kasni { color: #ff6b6b; }
+    .pk-rok-oz.danas { color: #5fd38d; }
+    .pk-rok-dijalog { margin: auto; background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 16px; padding: 18px; width: min(92vw, 360px); }
+    .pk-rok-dijalog::backdrop { background: rgba(0,0,0,.55); }
+    .pk-rok-dijalog h3 { margin: 0 0 12px; font-size: 1.1rem; }
+    .pk-rok-dijalog label { display: block; font-weight: 700; margin: 12px 0 0; font-size: .95rem; }
+    .pk-rok-polje, .pk-rok-sat select { height: 46px; margin-top: 6px; background: var(--bg, #121212); color: var(--text); border: 1px solid var(--line); border-radius: 11px; font-size: 1.05rem; }
+    .pk-rok-polje { position: relative; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; font-weight: 700; }
+    .pk-rok-polje input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; color-scheme: dark; }
+    .pk-rok-sat { display: flex; align-items: center; gap: 8px; }
+    .pk-rok-sat select { flex: 1; padding: 0 10px; font-weight: 700; color-scheme: dark; }
+    .pk-rok-brzo { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pk-rok-brzo button { background: var(--card2); color: var(--text); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; cursor: pointer; font: inherit; font-size: .9rem; }
+    .pk-rok-info { color: var(--muted); font-size: .84rem; margin: 12px 0 0; }
+    .pk-rok-gumbi { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; margin-top: 18px; }
 </style>
 <script>
 (function () {
@@ -295,6 +348,59 @@
         posalji('/popis/' + li.dataset.id + '/obrisi');
         li.classList.add('odlazi'); setTimeout(function () { li.remove(); brojKupljeno(); }, 400);
     });
+    // rok stavke: 🕒 u polju za unos (nova stavka) ili klik na rok postojeće stavke
+    var dlg = document.getElementById('pkRokDijalog'), dDatum = document.getElementById('pkRokDatum'), dSat = document.getElementById('pkRokSat'), dHr = document.getElementById('pkRokHr');
+    var forma = pk.querySelector('.pk-dodaj'), satGumb = document.getElementById('pkSat'), noviRok = document.getElementById('pkNoviRok');
+    var dani = ['ned', 'pon', 'uto', 'sri', 'čet', 'pet', 'sub'], zaStavku = null;
+    function dvije(n) { return (n < 10 ? '0' : '') + n; }
+    function isoDan(d) { return d.getFullYear() + '-' + dvije(d.getMonth() + 1) + '-' + dvije(d.getDate()); }
+    function rokTekst(datum, sat) {
+        if (!datum) return '';
+        var p = datum.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2]), danas = new Date(); danas.setHours(0, 0, 0, 0);
+        var r = Math.round((d - danas) / 864e5);
+        var t = r === 0 ? 'Danas' : r === 1 ? 'Sutra' : r === -1 ? 'Jučer'
+            : dani[d.getDay()] + ', ' + p[2] + '.' + p[1] + '.' + (d.getFullYear() !== danas.getFullYear() ? p[0] + '.' : '');
+        return t + (sat ? ' ' + sat : '');
+    }
+    var satH = document.getElementById('pkRokSatH'), satM = document.getElementById('pkRokSatM');
+    function hrDatum() { var v = dDatum.value; dHr.textContent = v ? v.split('-').reverse().join('.') + '.' : 'Odaberi datum'; }
+    dDatum.addEventListener('input', hrDatum); dDatum.addEventListener('change', hrDatum);
+    dDatum.addEventListener('click', function () { try { dDatum.showPicker(); } catch (e) {} });
+    function procitajSat() { dSat.value = satH.value ? satH.value + ':' + satM.value : ''; }
+    function postaviSat(v) { var p = (v || '').split(':'); satH.value = v ? p[0] : ''; satM.value = v ? dvije(Math.floor(+p[1] / 5) * 5) : '00'; procitajSat(); }
+    satH.addEventListener('change', procitajSat); satM.addEventListener('change', function () { if (!satH.value) satH.value = '09'; procitajSat(); });
+    function otvoriRok(datum, sat, stavka) {
+        zaStavku = stavka; dDatum.value = datum || ''; postaviSat(sat); hrDatum();
+        if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+            }
+    function zatvoriRok() { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
+    dlg.querySelectorAll('[data-dana]').forEach(function (b) {
+        b.addEventListener('click', function () { var d = new Date(); d.setDate(d.getDate() + +b.dataset.dana); dDatum.value = isoDan(d); hrDatum(); });
+    });
+    function postaviNovi(datum, sat) {
+        forma.rok_datum.value = datum; forma.rok_vrijeme.value = datum ? sat : '';
+        satGumb.classList.toggle('ima', !!datum);
+        noviRok.hidden = !datum; noviRok.querySelector('span').textContent = rokTekst(datum, sat);
+    }
+    function spremiRok(datum, sat) {
+        if (!zaStavku) { postaviNovi(datum, sat); zatvoriRok(); forma.tekst.focus(); return; }
+        posalji('/popis/' + zaStavku.dataset.id + '/rok', { rok_datum: datum, rok_vrijeme: datum ? sat : '' })
+            .then(function (r) { return r.ok ? location.reload() : alert('Termin nije spremljen. Pokušaj ponovno.'); });
+        zatvoriRok();
+    }
+    document.getElementById('pkRokSpremi').addEventListener('click', function () {
+        if (!dDatum.value && dSat.value) { var d = new Date(); dDatum.value = isoDan(d); }
+        spremiRok(dDatum.value, dSat.value);
+    });
+    document.getElementById('pkRokMakni').addEventListener('click', function () { spremiRok('', ''); });
+    document.getElementById('pkRokOdustani').addEventListener('click', zatvoriRok);
+    satGumb.addEventListener('click', function () { otvoriRok(forma.rok_datum.value, forma.rok_vrijeme.value, null); });
+    noviRok.querySelector('button').addEventListener('click', function () { postaviNovi('', ''); });
+    pk.addEventListener('click', function (e) {
+        var oz = e.target.closest('.pk-rok-oz'); if (!oz) return;
+        e.preventDefault(); e.stopPropagation();
+        var li = oz.closest('li'); otvoriRok(li.dataset.rokDatum, li.dataset.rokSat, li);
+    }, true);
     // ＋ iz widgeta / nakon dodavanja: odmah u polje za novu stavku
     if (location.hash === '#dodaj') { var nova = pk.querySelector('.pk-dodaj input[name=tekst]'); if (nova) { nova.focus(); nova.scrollIntoView({ block: 'center' }); } }
     // paneli Novi popis / Podijeli / Postavke (jedan otvoren)
@@ -310,7 +416,7 @@
         var t = 'Popis za kupnju (Kulinar.app)\n';
         pk.querySelectorAll('.pk-grupa').forEach(function (h) {
             var ul = h.nextElementSibling, redovi = [];
-            ul.querySelectorAll('li:not(.kupljeno) span').forEach(function (s) { redovi.push('☐ ' + s.textContent.trim()); });
+            ul.querySelectorAll('li:not(.kupljeno)').forEach(function (li) { var t = li.querySelector('.pk-t'), oz = t.querySelector('.pk-rok-oz'); redovi.push('☐ ' + t.firstChild.textContent.trim() + (oz ? ' (' + oz.textContent.replace('📅', '').trim() + ')' : '')); });
             if (redovi.length) t += '\n' + h.textContent.trim() + '\n' + redovi.join('\n') + '\n';
         });
         if (navigator.share) { navigator.share({ text: t }).catch(function () {}); }
