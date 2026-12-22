@@ -28,7 +28,27 @@ final class PopisApi {
         return zahtjev("POST", "/popis/widget/" + stavkaId + "/kupljeno", "kupljeno=1") != null;
     }
 
-    private static String zahtjev(String metoda, String put, String tijelo) {
+    /**
+     * Nova stavka na popis (popisId 0 = aktivni). datum Y-m-d i sat H:i smiju biti null.
+     * @return HTTP status, 0 ako nema mreže (401 = nije prijavljen, 422 = prepun popis / neispravno)
+     */
+    static int dodaj(long popisId, String tekst, String datum, String sat) {
+        StringBuilder t = new StringBuilder("tekst=").append(enc(tekst));
+        if (popisId > 0) t.append("&popis=").append(popisId);
+        if (datum != null) t.append("&rok_datum=").append(enc(datum));
+        if (datum != null && sat != null) t.append("&rok_vrijeme=").append(enc(sat));
+        int[] status = {0};
+        zahtjev("POST", "/popis/widget/dodaj", t.toString(), status);
+        return status[0];
+    }
+
+    private static String enc(String s) {
+        try { return java.net.URLEncoder.encode(s, "UTF-8"); } catch (Exception e) { return ""; }
+    }
+
+    private static String zahtjev(String metoda, String put, String tijelo) { return zahtjev(metoda, put, tijelo, null); }
+
+    private static String zahtjev(String metoda, String put, String tijelo, int[] statusOut) {
         HttpURLConnection c = null;
         try {
             CookieManager cm = CookieManager.getInstance();
@@ -48,6 +68,7 @@ final class PopisApi {
                 try (OutputStream o = c.getOutputStream()) { o.write(tijelo.getBytes(StandardCharsets.UTF_8)); }
             }
             int status = c.getResponseCode();
+            if (statusOut != null) statusOut[0] = status;
             List<String> novi = c.getHeaderFields().get("Set-Cookie");
             if (novi != null) { for (String k : novi) cm.setCookie(NavigationPolicy.ORIGIN, k); cm.flush(); }
             if (status < 200 || status >= 300) return null;

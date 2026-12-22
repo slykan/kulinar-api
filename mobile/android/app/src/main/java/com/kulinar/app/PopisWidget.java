@@ -11,7 +11,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.widget.RemoteViews;
 
-/** Widget „Popis za kupnju”: odabrani popis, kvačica na stavci označi kupljeno (bez otvaranja aplikacije). */
+/** Widget „Popis za kupnju”: odabrani popis, kvačica na stavci označi kupljeno, + dodaje u malom prozoru (bez otvaranja aplikacije). */
 public final class PopisWidget extends AppWidgetProvider {
     static final String PREFS = "popis_widget";
     static final String KUPI = "com.kulinar.app.widget.KUPI";
@@ -90,7 +90,11 @@ public final class PopisWidget extends AppWidgetProvider {
         v.setOnClickPendingIntent(R.id.w_osvjezi, PendingIntent.getBroadcast(c, 0, osv, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
 
         String url = prefs(c).getString("url_" + id, NavigationPolicy.ORIGIN + "/moj-kulinar?tab=popis");
-        v.setOnClickPendingIntent(R.id.w_dodaj, otvori(c, id * 10 + 1, url + "#dodaj"));
+        // + → mali prozor za brzo dodavanje (bez otvaranja aplikacije)
+        Intent dodaj = new Intent(c, PopisWidgetDodaj.class).putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        dodaj.setData(Uri.parse("kulinar://widget-dodaj/" + id));
+        v.setOnClickPendingIntent(R.id.w_dodaj, PendingIntent.getActivity(c, id * 10 + 1, dodaj, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
         v.setOnClickPendingIntent(R.id.w_prazno, otvori(c, id * 10 + 2, url));
 
         Intent postavke = new Intent(c, PopisWidgetPostavke.class).putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id)

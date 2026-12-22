@@ -49,4 +49,21 @@ class PopisRokTest extends TestCase
         $this->assertNull($s->fresh()->rok_datum);
         $this->assertNull($s->fresh()->rok_vrijeme);
     }
+
+    public function test_widget_dodaje_stavku_bez_csrf_samo_sa_zaglavljem(): void
+    {
+        $u = User::factory()->create();
+        $p = Popis::aktivni($u);
+        $h = ['X-Kulinar-Widget' => '1'];
+
+        $this->postJson('/popis/widget/dodaj', ['tekst' => 'Gost'], $h)->assertUnauthorized();
+        $this->actingAs($u)->postJson('/popis/widget/dodaj', ['tekst' => 'Bez zaglavlja'])->assertForbidden();
+        $this->postJson('/popis/widget/dodaj', ['popis' => $p->id, 'tekst' => 'Frizer', 'rok_datum' => '2027-01-05', 'rok_vrijeme' => '09:30'], $h)->assertOk()->assertJsonStructure(['id']);
+        $this->postJson('/popis/widget/dodaj', ['tekst' => 'Mlijeko'], $h)->assertOk();
+        $this->postJson('/popis/widget/dodaj', ['popis' => Popis::aktivni(User::factory()->create())->id, 'tekst' => 'Tuđi'], $h)->assertNotFound();
+
+        $s = PopisStavka::where('popis_id', $p->id)->orderBy('id')->get();
+        $this->assertSame(['Frizer', 'Mlijeko'], $s->pluck('tekst')->all());
+        $this->assertSame('09:30', $s[0]->sat());
+    }
 }

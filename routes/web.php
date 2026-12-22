@@ -81,6 +81,7 @@ Route::middleware('auth')->group(function () {
         Route::post('/popisi/{popis}/obrisi', [KupovinaController::class, 'obrisiPopis'])->whereNumber('popis')->name('popis.brisi');
         Route::post('/popisi/{popis}/podijeli', [KupovinaController::class, 'podijeli'])->whereNumber('popis')->middleware('throttle:20,10')->name('popis.podijeli');
         Route::post('/popisi/{popis}/clan/{clan}/makni', [KupovinaController::class, 'makniClana'])->whereNumber(['popis', 'clan'])->name('popis.makni');
+        Route::post('/popis/widget/dodaj', [KupovinaController::class, 'dodajStavku'])->middleware(SamoWidget::class)->name('popis.widget.dodaj');
         Route::post('/popis/widget/{stavka}/kupljeno', [KupovinaController::class, 'oznaci'])->whereNumber('stavka')->middleware(SamoWidget::class)->name('popis.widget.oznaci');
         Route::post('/izracuni', [KupovinaController::class, 'spremiIzracun'])->name('izracun.spremi');
         Route::get('/izracuni/{izracun}', [KupovinaController::class, 'izracun'])->whereNumber('izracun')->name('izracun');
