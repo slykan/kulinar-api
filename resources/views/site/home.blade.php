@@ -44,7 +44,7 @@
         <div class="novo-tekst">
             <span class="novo-oznaka">Novo</span>
             <h2>Popis za kupnju, i zajednički s ukućanima</h2>
-            <p>Sastojke recepta ubaci u popis jednim klikom, preračunate za tvoj broj osoba. Podijeli popis s ukućanima: svi vide isto, a kad netko doda ili kupi stavku, ostali dobiju obavijest na mobitel.@unless (str_contains((string) request()->userAgent(), 'KulinarNative')) U aplikaciji za Android popis možeš staviti i kao widget na početni zaslon.@else Stavi popis i kao widget: dugo pritisni početni zaslon → Widgeti → Kulinar.@endunless</p>
+            <p>Sastojke recepta ubaci u popis jednim klikom, preračunate za tvoj broj osoba. Podijeli popis s ukućanima: svi vide isto, a kad netko doda ili kupi stavku, ostali dobiju obavijest na mobitel.@if (! \App\Support\Aplikacija::da()) U aplikaciji za Android popis možeš staviti i kao widget na početni zaslon.@elseif (\App\Support\Aplikacija::android()) Stavi popis i kao widget: dugo pritisni početni zaslon → Widgeti → Kulinar.@endif</p>
             <div class="novo-gumbi">
                 <a href="{{ route('moj-kulinar', ['tab' => 'popis']) }}" class="btn">Otvori popis za kupnju</a>
                 @include('site._google-play', ['sirina' => 140, 'stil' => 'display:inline-block;'])

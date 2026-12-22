@@ -32,7 +32,7 @@
         </p>
         <p>
             Za prijavu koristimo nužne kolačiće sesije i „zapamti me”, bez kojih prijava ne radi. Oni ne služe za praćenje ni oglase.
-            Android aplikacija Kulinar.app prikazuje iste stranice kao web i koristi iste kolačiće.
+            Aplikacije Kulinar.app za Android i iPhone prikazuju iste stranice kao web i koriste iste kolačiće.
         </p>
         <p>
             Uz to na dnu stranica prikazujemo i vlastite bannere oglašivača, označene s „Oglas“, te naš banner

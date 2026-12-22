@@ -100,10 +100,12 @@
 </div>
 @endisset
 
+@unless (\App\Support\Aplikacija::da())
 <div class="cta">
     <div><h3>Kulinar u džepu</h3><p>Svi kalkulatori, tablica kalorija i recepti zajednice i u aplikaciji za Android, uz spremanje omiljenih recepata.</p></div>
     @include('site._google-play', ['sirina' => 170, 'stil' => 'display:inline-block;flex-shrink:0;'])
 </div>
+@endunless
 <h2 class="sec">Ostali kalkulatori</h2>
 <div class="grid">
     @foreach ($ostali as $slug => $o)

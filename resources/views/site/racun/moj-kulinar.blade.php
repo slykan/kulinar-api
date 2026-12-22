@@ -162,11 +162,11 @@
                     <form method="post" action="{{ route('popis.ocisti') }}" onsubmit="return confirm('Obrisati sve stavke s popisa?')">@csrf<input type="hidden" name="popis" value="{{ $aktivniPopis->id }}"><input type="hidden" name="sve" value="1"><button type="submit" class="btn ghost mali">Obriši sve stavke</button></form>
                 </div>
             @endif
-            @unless (str_contains((string) request()->userAgent(), 'KulinarNative'))
+            @if (! \App\Support\Aplikacija::da())
                 <p class="pk-savjet">📱 U aplikaciji Kulinar za Android popis možeš staviti i kao widget na početni zaslon.</p>
-            @else
+            @elseif (\App\Support\Aplikacija::android())
                 <p class="pk-savjet">📱 Popis možeš staviti na početni zaslon: dugo pritisni prazno mjesto na početnom zaslonu → Widgeti → Kulinar.</p>
-            @endunless
+            @endif
         </div>
     @elseif ($tab === 'izracuni')
         @if ($izracuni->isEmpty())

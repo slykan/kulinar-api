@@ -25,11 +25,11 @@
     {{-- Android aplikacija nakon svake stranice čita tko je prijavljen; bez oznake misli da je korisnik odjavljen --}}
     <meta name="kulinar-native-push" data-user="{{ auth()->id() }}" data-enabled="{{ auth()->user()?->push_obavijesti ? '1' : '0' }}">
     @if ($uApp)
-        {{-- Android aplikacija: ispis/PDF ide kroz Androidov ispis --}}
+        {{-- aplikacija (Android i iPhone): ispis/PDF ide kroz ispis sustava --}}
         <script>window.print = function () { window.location.href = '/__aplikacija/ispis'; };</script>
     @endif
     <meta name="google-adsense-account" content="ca-pub-3054841074530422">
-    @if (($ads ?? false) && ($index ?? true))
+    @if (($ads ?? false) && ($index ?? true) && ! \App\Support\Aplikacija::ios())
         <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3054841074530422" crossorigin="anonymous"></script>
     @endif
     <script defer src="https://puls.on-click.hr/p.js" data-site="gliu562nof" data-veza="/s/veza?id={id}"></script>
@@ -292,7 +292,7 @@
                 <li><a href="/kalkulatori" style="color:var(--o);font-weight:700;">Svi kalkulatori →</a></li>
             </ul></div>
             <div><h4>Kulinar.app</h4><ul>
-                <li><a href="https://play.google.com/store/apps/details?id=com.kulinar.app" rel="noopener">Aplikacija za Android</a></li>
+                @unless ($uApp)<li><a href="https://play.google.com/store/apps/details?id=com.kulinar.app" rel="noopener">Aplikacija za Android</a></li>@endunless
                 <li><a href="/o-nama">O nama</a></li>
                 <li><a href="/kontakt">Kontakt</a></li>
                 <li><a href="/oglasavanje">Oglašavanje</a></li>
