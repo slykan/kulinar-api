@@ -64,6 +64,10 @@
         .btn.ghost:hover { border-color: var(--o); }
         nav.main .btn { margin-left: 8px; padding: 9px 16px; color: #fff; }
         .app-btn .kratko { display: none; }
+        .app-ikone { display: inline-flex; gap: 6px; margin-left: 4px; }
+        nav.main a.app-ik, .app-ik { padding: 0; width: 36px; height: 36px; border-radius: 10px; background: var(--o); color: #fff; display: inline-flex; align-items: center; justify-content: center; transition: filter .15s, transform .15s; }
+        nav.main a.app-ik:hover, .app-ik:hover { background: var(--o); color: #fff; filter: brightness(1.1); transform: translateY(-1px); }
+        .app-ik svg { width: 20px; height: 20px; }
         /* naslov s gumbom Podijeli desno; ocjena ispod naslova */
         .naslov-red { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
         .naslov-red h1.title { min-width: 0; }
@@ -169,8 +173,11 @@
         footer.bot a:hover { color: var(--o); }
 
         @media (max-width: 760px) {
-            nav.main a:not(.btn) { display: none; }
+            nav.main a:not(.btn):not(.app-ik) { display: none; }
             /* mobitel: mala tipka u zaglavlju */
+            .app-ikone { gap: 5px; margin-left: 0; }
+            nav.main a.app-ik { width: 30px; height: 30px; border-radius: 8px; }
+            .app-ik svg { width: 17px; height: 17px; }
             nav.main .app-btn { margin-left: 0; padding: 6px 11px; font-size: .78rem; border-radius: 8px; white-space: nowrap; }
             .app-btn .dugo { display: none; }
             .app-btn .kratko { display: inline; }
@@ -244,7 +251,10 @@
                 <a href="{{ route('prijava') }}" class="{{ ($nav ?? '') === 'moj' ? 'on' : '' }}">Prijava</a>
             @endauth
             @unless ($uApp)
-                <a href="https://play.google.com/store/apps/details?id=com.kulinar.app" class="btn app-btn" rel="noopener" aria-label="Preuzmi aplikaciju"><span class="dugo">Preuzmi aplikaciju</span><span class="kratko">Aplikacija</span></a>
+                <span class="app-ikone">
+                    <a href="https://play.google.com/store/apps/details?id=com.kulinar.app" class="app-ik" rel="noopener" title="Aplikacija za Android (Google Play)" aria-label="Aplikacija za Android na Google Playu"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.65-.38l-1.86 3.22A11.4 11.4 0 0 0 12 8.08c-1.75 0-3.4.39-4.93 1.06L5.21 5.92a.38.38 0 0 0-.65.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg></a>
+                    <a href="{{ route('moj-kulinar') }}" class="app-ik" title="Web aplikacija" aria-label="Web aplikacija"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm-9 9h18M12 3c2.5 2.4 3.8 5.4 3.8 9s-1.3 6.6-3.8 9c-2.5-2.4-3.8-5.4-3.8-9S9.5 5.4 12 3z"/></svg></a>
+                </span>
             @endunless
         </nav>
     </div>
