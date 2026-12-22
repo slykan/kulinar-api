@@ -21,7 +21,7 @@
                 <div class="hint">Najmanje 8 znakova.</div>
                 <label for="password_confirmation">Ponovi lozinku</label>
                 <input id="password_confirmation" type="password" name="password_confirmation" required minlength="8" autocomplete="new-password">
-                <label class="kvacica"><input type="checkbox" name="uvjeti" value="1" required @checked(old('uvjeti'))> <span>Pročitao sam <a href="/privatnost" target="_blank" style="color:var(--o);">pravila privatnosti</a> i slažem se da objavljeni recepti budu javni, s mojim imenom.</span></label>
+                <label class="kvacica"><input type="checkbox" name="uvjeti" value="1" required @checked(old('uvjeti'))> <span>Prihvaćam <a href="/uvjeti" target="_blank" style="color:var(--o);">uvjete korištenja</a> (bez neprimjerenog sadržaja) i <a href="/privatnost" target="_blank" style="color:var(--o);">pravila privatnosti</a> te da objavljeni recepti budu javni, s mojim imenom.</span></label>
                 <button class="btn" type="submit" style="width:100%;justify-content:center;">Napravi račun</button>
             </form>
         </div>

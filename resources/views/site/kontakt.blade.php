@@ -9,7 +9,7 @@
     </div>
     <div class="prose" style="margin-top:32px;">
         <h2>Prijava sadržaja</h2>
-        <p>Ako u nekom receptu primijetiš neprimjeren sadržaj ili sadržaj koji krši tuđa autorska prava, pošalji nam poveznicu na recept i kratko objašnjenje — provjerit ćemo ga i po potrebi ukloniti.</p>
+        <p>Ako u nekom receptu primijetiš neprimjeren sadržaj ili sadržaj koji krši tuđa autorska prava, klikni <strong>⚑ Prijavi neprimjeren recept</strong> na dnu recepta ili nam pošalji poveznicu na recept i kratko objašnjenje. Prijave pregledavamo u roku od 24 sata. Kuhara čije recepte ne želiš vidjeti možeš blokirati, a pravila su u <a href="/uvjeti">uvjetima korištenja</a>.</p>
         <h2>Brisanje računa</h2>
         <p>Korisnički račun i sve svoje recepte možeš obrisati sam u Moj Kulinar → Profil (na webu ili u aplikaciji), ili nam pišite s adrese kojom ste se registrirali.</p>
     </div>

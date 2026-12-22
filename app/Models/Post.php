@@ -25,6 +25,7 @@ class Post extends Model
 
     protected $casts = [
         'published' => 'boolean',
+        'skriven_prijavom' => 'boolean',
         'obrok' => 'boolean',
         'zdravo' => 'boolean',
         'published_at' => 'datetime',
@@ -90,5 +91,16 @@ class Post extends Model
             'fitness' => $q->where('obrok', true)->where('nutri_po', 'porcija')->whereNotNull('kcal')->where('kcal', '<=', 600)->where('bjelancevine', '>=', 25),
             'zdravi-obroci' => $q->where('zdravo', true),
         };
+    }
+
+    /** Objavljeni recepti koje prijavljeni korisnik smije vidjeti (bez kuhara koje je blokirao). */
+    public function scopeVidljivo($q)
+    {
+        $q->where('published', true);
+        if ($u = auth()->user()) {
+            $q->whereNotIn('user_id', fn ($b) => $b->select('blokiran_id')->from('blokade')->where('user_id', $u->id));
+        }
+
+        return $q;
     }
 }

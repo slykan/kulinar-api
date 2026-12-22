@@ -295,6 +295,7 @@
                 <li><a href="/kontakt">Kontakt</a></li>
                 <li><a href="/oglasavanje">Oglašavanje</a></li>
                 <li><a href="/privatnost">Privatnost</a></li>
+                <li><a href="/uvjeti">Uvjeti korištenja</a></li>
             </ul></div>
         </div>
         <p>© {{ date('Y') }} Kulinar.app · Napravljeno u Hrvatskoj</p>

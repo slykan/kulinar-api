@@ -188,7 +188,7 @@ class SiteController extends Controller
     public function home(): View
     {
         return view('site.home', [
-            'recepti' => $this->withRatings(Post::with('user')->where('published', true)->latest('published_at')->take(6)->get()),
+            'recepti' => $this->withRatings(Post::with('user')->vidljivo()->latest('published_at')->take(6)->get()),
             'vodici' => self::vodici(),
             'kalkulatori' => self::KALKULATORI,
             'brojRecepata' => Post::where('published', true)->count(),
@@ -204,7 +204,7 @@ class SiteController extends Controller
 
     public function popis(Request $request, string $oznaka): View
     {
-        $posts = Post::with('user')->where('published', true)->sOznakom($oznaka)
+        $posts = Post::with('user')->vidljivo()->sOznakom($oznaka)
             ->orderByRaw('kcal IS NULL')->orderBy('kcal')->latest('published_at')
             ->paginate(24);
         $this->withRatings($posts->getCollection());
@@ -215,7 +215,7 @@ class SiteController extends Controller
     public function recepti(Request $request): View
     {
         $q = trim((string) $request->query('q', ''));
-        $posts = Post::with('user')->where('published', true)
+        $posts = Post::with('user')->vidljivo()
             ->when($q !== '', fn ($w) => $w->where('title', 'like', '%'.$q.'%'))
             ->latest('published_at')
             ->paginate(24)
@@ -278,7 +278,7 @@ class SiteController extends Controller
 
         $duljina = self::duljina($post);
 
-        $slicni = $this->withRatings(Post::with('user')->where('published', true)->where('id', '!=', $post->id)
+        $slicni = $this->withRatings(Post::with('user')->vidljivo()->where('id', '!=', $post->id)
             ->latest('published_at')->take(3)->get());
 
         return view('site.recept', [
@@ -292,6 +292,7 @@ class SiteController extends Controller
             'mojaOcjena' => auth()->check() ? DB::table('ratings')->where('user_id', auth()->id())->where('post_id', $post->id)->value('rating') : null,
             'popisi' => auth()->check() ? \App\Models\Popis::zaKorisnika(auth()->user()) : collect(),
             'spremljen' => auth()->check() && DB::table('bookmarks')->where('user_id', auth()->id())->where('post_id', $post->id)->exists(),
+            'blokiran' => auth()->check() && $post->user_id && DB::table('blokade')->where('user_id', auth()->id())->where('blokiran_id', $post->user_id)->exists(),
         ]);
     }
 
@@ -380,7 +381,7 @@ class SiteController extends Controller
     /** Kolinje: sve na jednom mjestu — kalkulatori, vodiči i recepti. */
     public function kolinje(): View
     {
-        $recepti = Post::with('user')->where('published', true)->whereIn('slug', self::RECEPTI_KOLINJE)->get()
+        $recepti = Post::with('user')->vidljivo()->whereIn('slug', self::RECEPTI_KOLINJE)->get()
             ->sortBy(fn (Post $p) => array_search($p->slug, self::RECEPTI_KOLINJE))->values();
 
         return view('site.kolinje', [

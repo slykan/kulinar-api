@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\KupovinaController;
 use App\Http\Controllers\MobilePushController;
+use App\Http\Controllers\ModeracijaController;
 use App\Http\Controllers\MojKulinarController;
 use App\Http\Controllers\OglasController;
 use App\Http\Controllers\PulsVezaController;
@@ -29,6 +30,13 @@ Route::view('/oglasavanje', 'site.oglasavanje')->name('oglasavanje');
 Route::post('/oglas/{oglas}/{mjesto}/prikaz', [OglasController::class, 'prikaz'])->where('oglas', '[a-z0-9-]+')->name('oglas.prikaz');
 Route::get('/oglas/{oglas}/{mjesto}/klik', [OglasController::class, 'klik'])->where('oglas', '[a-z0-9-]+')->name('oglas.klik');
 Route::get('/sitemap.xml', [SiteController::class, 'sitemap'])->name('sitemap');
+Route::view('/uvjeti', 'site.uvjeti')->name('uvjeti');
+
+// Sadržaj korisnika: prijava recepta (i gost), odluka admina iz maila (potpisano), blokiranje kuhara
+Route::post('/recept/{post}/prijavi', [ModeracijaController::class, 'prijavi'])->whereNumber('post')->middleware('throttle:5,1')->name('recept.prijavi');
+Route::get('/moderacija/{prijava}/{akcija}', [ModeracijaController::class, 'potvrda'])->whereNumber('prijava')->whereIn('akcija', ['sakrij', 'odbaci'])->middleware('signed')->name('moderacija');
+Route::post('/moderacija/{prijava}/{akcija}', [ModeracijaController::class, 'odluci'])->whereNumber('prijava')->whereIn('akcija', ['sakrij', 'odbaci'])->middleware('signed');
+Route::post('/kuhari/{user}/blokiraj', [ModeracijaController::class, 'blokiraj'])->whereNumber('user')->middleware(['auth', 'throttle:30,1'])->name('kuhar.blokiraj');
 
 // Račun: prijava, registracija, Google (web + Android aplikacija), nova lozinka
 Route::middleware('guest')->group(function () {

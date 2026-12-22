@@ -97,4 +97,10 @@ class User extends Authenticatable
     {
         return $this->belongsToMany(Post::class, 'bookmarks');
     }
+
+    /** Kuhari koje je korisnik blokirao: njihove recepte više ne vidi. */
+    public function blokirani()
+    {
+        return $this->belongsToMany(User::class, 'blokade', 'user_id', 'blokiran_id')->withTimestamps();
+    }
 }

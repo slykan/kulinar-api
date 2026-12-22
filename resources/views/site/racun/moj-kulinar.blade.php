@@ -214,6 +214,21 @@
                     <button class="btn ghost" type="submit">Pošalji probnu obavijest</button>
                 </form>
             @endif
+            @php($blokirani = $user->blokirani()->orderBy('name')->get(['users.id', 'users.name']))
+            @if ($blokirani->isNotEmpty())
+                <div class="forma" style="margin-top:24px;">
+                    <h3 style="margin:0 0 8px;">Blokirani kuhari</h3>
+                    <p class="hint" style="margin:0 0 10px;">Njihove recepte ne vidiš u popisima recepata.</p>
+                    @foreach ($blokirani as $b)
+                        <form method="post" action="{{ route('kuhar.blokiraj', $b->id) }}" style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0;">
+                            @csrf
+                            <input type="hidden" name="na_profil" value="1">
+                            <span>{{ $b->name }}</span>
+                            <button type="submit" class="btn ghost mali">Odblokiraj</button>
+                        </form>
+                    @endforeach
+                </div>
+            @endif
             <form method="post" action="{{ route('odjava') }}" style="margin-top:18px;">
                 @csrf
                 <button class="btn ghost" type="submit">Odjava</button>

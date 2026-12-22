@@ -54,6 +54,7 @@
         @endif
         <p class="nutri-nap">Nutritivne vrijednosti izračunate su iz namirnica u receptu (USDA FoodData Central), procjena · <a href="/tablica-kalorija">tablica kalorija</a></p>
     @endif
+    @if ($blokiran)<div class="flash" role="status" style="margin-bottom:14px;">Blokirao si kuhara {{ $post->user->name }}: njegovi recepti ti se ne prikazuju u popisima. Odblokirati ga možeš na dnu ovog recepta.</div>@endif
     <div class="meta" style="font-size:.95rem;margin-bottom:22px;">
         @if ($post->user)<a href="{{ $post->user->profilUrl() }}" class="autor-link">@include('site._autor-slika', ['u' => $post->user, 'vel' => 28])<span>{{ $post->user->name }}</span></a>@endif
         @if ($post->published_at)<span>· {{ $post->published_at->format('d.m.Y.') }}</span>@endif
@@ -131,6 +132,33 @@
         @endauth
     </div>
 
+    {{-- sadržaj korisnika: prijava neprimjerenog recepta (i gost) i blokiranje kuhara (prijavljeni) --}}
+    @if (auth()->id() !== $post->user_id)
+        <div class="moderacija noprint">
+            <details>
+                <summary>⚑ Prijavi neprimjeren recept</summary>
+                <form method="post" action="{{ route('recept.prijavi', $post->id) }}">
+                    @csrf
+                    <input type="text" name="web" value="" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+                    <label for="prRazlog">Što nije u redu?</label>
+                    <select id="prRazlog" name="razlog" required>
+                        @foreach (\App\Models\PrijavaSadrzaja::RAZLOZI as $k => $t)<option value="{{ $k }}">{{ $t }}</option>@endforeach
+                    </select>
+                    <label for="prPoruka">Pojašnjenje (nije obavezno)</label>
+                    <textarea id="prPoruka" name="poruka" rows="3" maxlength="1000"></textarea>
+                    <button type="submit" class="btn mali">Pošalji prijavu</button>
+                    <p class="hint">Prijavljene recepte pregledavamo u roku od 24 sata i uklanjamo sve što krši <a href="{{ route('uvjeti') }}">uvjete korištenja</a>.</p>
+                </form>
+            </details>
+            @if (auth()->check() && $post->user && $post->user->email !== 'urednistvo@kulinar.app')
+                <form method="post" action="{{ route('kuhar.blokiraj', $post->user_id) }}" @unless ($blokiran) onsubmit="return confirm('Blokirati kuhara {{ addslashes($post->user->name) }}? Njegove recepte više nećeš vidjeti.')" @endunless>
+                    @csrf
+                    <button type="submit" class="link">{{ $blokiran ? '↺ Odblokiraj kuhara '.$post->user->name : '🚫 Blokiraj kuhara '.$post->user->name }}</button>
+                </form>
+            @endif
+        </div>
+    @endif
+
     <div class="dno-dijeljenje noprint">
         <div><h3>Svidio ti se recept?</h3><p>Pošalji ga prijateljima ili obitelji na WhatsApp, Viber ili Facebook.</p></div>
         @include('site._podijeli', ['naslov' => $post->title.' — recept', 'tekst' => \App\Http\Controllers\SiteController::sazetak($post, 120), 'veliki' => true])
@@ -144,6 +172,13 @@
 
 @push('scripts')
 <style>
+    .moderacija { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px 22px; margin: 18px 0 6px; font-size: .9rem; color: var(--muted); }
+    .moderacija summary { cursor: pointer; }
+    .moderacija details[open] { flex-basis: 100%; }
+    .moderacija details form { margin-top: 10px; max-width: 520px; }
+    .moderacija details select, .moderacija details textarea { width: 100%; margin: 4px 0 10px; }
+    .moderacija .link { background: none; border: 0; padding: 0; color: var(--muted); font: inherit; cursor: pointer; }
+    .moderacija .link:hover, .moderacija summary:hover { color: var(--o); }
     .oznake { margin: 2px 0 14px; }
     .nutri { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; max-width: 560px; }
     .nutri div { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 6px 8px; text-align: center; }
