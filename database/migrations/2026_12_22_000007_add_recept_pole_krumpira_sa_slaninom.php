@@ -25,12 +25,12 @@ return new class extends Migration
         }
 
         $sastojci = [
-            ['1.5', 'kg', 'krumpira srednje veličine, podjednakih'],
+            ['1,5', 'kg', 'krumpira srednje veličine, podjednakih'],
             ['200', 'g', 'dimljene slanine (tanko narezane)'],
             ['2', 'žlice', 'svinjske masti ili ulja'],
             ['1', 'žličica', 'soli'],
             ['1', 'žličica', 'slatke mljevene paprike'],
-            ['0.5', 'žličice', 'kima (po želji)'],
+            ['0,5', 'žličice', 'kima (po želji)'],
             ['1', 'prstohvat', 'mljevenog papra'],
             ['1', 'kom', 'glavica crvenog luka (po želji)'],
             ['200', 'g', 'kiselog vrhnja za posluživanje'],

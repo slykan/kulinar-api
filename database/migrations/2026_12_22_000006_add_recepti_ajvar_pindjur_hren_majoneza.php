@@ -112,7 +112,7 @@ return new class extends Migration
                     ['250', 'ml', 'suncokretovog ulja'],
                     ['1', 'žličica', 'senfa'],
                     ['1', 'žlica', 'limunovog soka (ili vinskog octa)'],
-                    ['0.5', 'žličice', 'soli'],
+                    ['0,5', 'žličice', 'soli'],
                     ['1', 'prstohvat', 'šećera'],
                 ],
                 'koraci' => [
