@@ -336,7 +336,7 @@
     <a href="/kalkulatori" class="{{ in_array($nav ?? '', ['kalkulatori', 'kolinje'], true) ? 'on' : '' }}"><span>🧮</span>Računaj</a>
     <a href="/tablica-kalorija" class="{{ in_array($nav ?? '', ['kalorije', 'vodici'], true) ? 'on' : '' }}"><span>📊</span>Kalorije</a>
     <a href="{{ route('moj-kulinar', ['tab' => 'popis']) }}" class="{{ ($nav ?? '') === 'moj' && request('tab') === 'popis' ? 'on' : '' }}"><span>🛒</span>Popis</a>
-    <a href="{{ auth()->check() ? route('moj-kulinar') : route('prijava') }}" class="{{ ($nav ?? '') === 'moj' && request('tab') !== 'popis' ? 'on' : '' }}"><span>👤</span>{{ auth()->check() ? 'Profil' : 'Prijava' }}</a>
+    <a href="{{ auth()->check() ? route('moj-kulinar', ['tab' => 'profil']) : route('prijava') }}" class="{{ ($nav ?? '') === 'moj' && request('tab') !== 'popis' ? 'on' : '' }}"><span>👤</span>{{ auth()->check() ? 'Profil' : 'Prijava' }}</a>
 </nav>
 @guest @include('site._prijava-dijalog') @endguest
 <script>
