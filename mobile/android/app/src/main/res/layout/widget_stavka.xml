@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/s_red" android:layout_width="match_parent" android:layout_height="wrap_content"
-    android:minHeight="48dp" android:gravity="center_vertical" android:orientation="horizontal"
+    android:minHeight="40dp" android:gravity="center_vertical" android:orientation="horizontal"
     android:paddingStart="6dp" android:paddingEnd="6dp" android:background="?android:attr/selectableItemBackground">
-    <ImageView android:id="@+id/s_krug" android:layout_width="26dp" android:layout_height="26dp"
+    <ImageView android:id="@+id/s_krug" android:layout_width="22dp" android:layout_height="22dp"
         android:src="@drawable/ic_w_krug" android:contentDescription="Označi kao riješeno" />
     <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-        android:orientation="vertical" android:paddingStart="14dp" android:paddingTop="9dp" android:paddingBottom="9dp">
+        android:orientation="vertical" android:paddingStart="12dp" android:paddingTop="6dp" android:paddingBottom="6dp">
         <TextView android:id="@+id/s_tekst" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:textColor="#FFFFFF" android:textSize="16sp" android:maxLines="2" android:ellipsize="end" />
+            android:textColor="#FFFFFF" android:textSize="14.5sp" android:maxLines="2" android:ellipsize="end" />
         <TextView android:id="@+id/s_rok" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="2dp" android:textSize="13sp" android:maxLines="1" android:visibility="gone" />
+            android:layout_marginTop="1dp" android:textSize="12sp" android:maxLines="1" android:visibility="gone" />
     </LinearLayout>
 </LinearLayout>

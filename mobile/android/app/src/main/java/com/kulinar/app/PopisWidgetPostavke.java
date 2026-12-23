@@ -22,6 +22,9 @@ public final class PopisWidgetPostavke extends Activity {
     private int widget;
     private RadioGroup popisi, pozadine;
     private TextView poruka;
+    /** Odabir se pamti u poljima (ne preko ID-jeva radio gumba, koji se mogu poklopiti s ID-jevima popisa). */
+    private int odabranaPozadina = 0;
+    private long odabraniPopis = 0;
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
@@ -45,8 +48,11 @@ public final class PopisWidgetPostavke extends Activity {
         k.addView(tekst("Pozadina", 14, true, 0xFFE85D04));
         pozadine = new RadioGroup(this);
         int trenutna = PopisWidget.pozadina(this, widget);
+        odabranaPozadina = trenutna;
         for (int i = 0; i < PopisWidget.POZADINE_NAZIVI.length; i++) {
-            RadioButton r = radio(PopisWidget.POZADINE_NAZIVI[i], i);
+            RadioButton r = radio(PopisWidget.POZADINE_NAZIVI[i]);
+            final int indeks = i;
+            r.setOnCheckedChangeListener((b, da) -> { if (da) odabranaPozadina = indeks; });
             GradientDrawable uzorak = new GradientDrawable();
             uzorak.setShape(GradientDrawable.OVAL);
             uzorak.setSize(dp(18), dp(18));
@@ -101,28 +107,28 @@ public final class PopisWidgetPostavke extends Activity {
         for (int i = 0; a != null && i < a.length(); i++) {
             JSONObject p = a.optJSONObject(i);
             if (p == null) continue;
-            RadioButton r = radio(p.optString("naziv") + (p.optBoolean("dijeljen") ? "  👥" : ""), (int) p.optLong("id"));
+            RadioButton r = radio(p.optString("naziv") + (p.optBoolean("dijeljen") ? "  👥" : ""));
+            final long popisId = p.optLong("id");
+            r.setOnCheckedChangeListener((b, da) -> { if (da) odabraniPopis = popisId; });
             popisi.addView(r);
-            if (p.optLong("id") == aktivni) r.setChecked(true);
+            if (popisId == aktivni) r.setChecked(true);
         }
     }
 
     private void spremi() {
         android.content.SharedPreferences.Editor e = PopisWidget.prefs(this).edit();
-        int poz = pozadine.getCheckedRadioButtonId();
-        if (poz >= 0) e.putInt("pozadina_" + widget, poz);
-        int p = popisi.getCheckedRadioButtonId();
-        if (p > 0) e.putLong("popis_" + widget, p);
-        e.apply();
+        e.putInt("pozadina_" + widget, odabranaPozadina);
+        if (odabraniPopis > 0) e.putLong("popis_" + widget, odabraniPopis);
+        e.commit();
         PopisWidget.nacrtaj(this, AppWidgetManager.getInstance(this), widget);
         AppWidgetManager.getInstance(this).notifyAppWidgetViewDataChanged(new int[]{widget}, R.id.w_lista);
         setResult(RESULT_OK, new Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widget));
         finish();
     }
 
-    private RadioButton radio(String t, int id) {
+    private RadioButton radio(String t) {
         RadioButton r = new RadioButton(this);
-        r.setId(id);
+        r.setId(View.generateViewId());
         r.setText(t);
         r.setTextSize(16);
         r.setTextColor(Color.WHITE);
