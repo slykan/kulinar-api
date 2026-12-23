@@ -1,6 +1,11 @@
 @extends('site.layout', ['title' => 'Moj Kulinar', 'nav' => 'moj', 'index' => false, 'oglasMjesto' => false])
 
 @section('content')
+    {{-- u aplikaciji je Popis zaseban tab donje trake: bez zaglavlja profila i tabova --}}
+    @php($samoPopis = $tab === 'popis' && \App\Support\Aplikacija::da())
+    @if ($samoPopis)
+    <h1 class="title" style="font-size:1.6rem;margin:0 0 16px;">🛒 Popis za kupnju</h1>
+    @else
     <div class="mk-glava">
         @if ($user->avatar)<img src="{{ $user->avatar }}" alt="" class="avatar" style="width:64px;height:64px;" referrerpolicy="no-referrer">@else<span class="avatar" style="width:64px;height:64px;font-size:1.6rem;">{{ mb_strtoupper(mb_substr($user->name, 0, 1)) }}</span>@endif
         <div style="flex:1;min-width:0;">
@@ -17,6 +22,7 @@
         <a href="?tab=izracuni" class="{{ $tab === 'izracuni' ? 'on' : '' }}">Izračuni <b>{{ $izracuni->count() }}</b></a>
         <a href="?tab=profil" class="{{ $tab === 'profil' ? 'on' : '' }}">Profil</a>
     </div>
+    @endif
 
     @if ($tab === 'moji')
         @if ($moji->isEmpty())
