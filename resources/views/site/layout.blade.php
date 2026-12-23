@@ -73,7 +73,11 @@
         /* naslov s gumbom Podijeli desno; ocjena ispod naslova */
         .naslov-red { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
         .naslov-red h1.title { min-width: 0; }
-        .naslov-red .podijeli { margin-top: 10px; }
+        .naslov-red .podijeli { margin-top: 6px; }
+        /* mali gumb Podijeli: samo ikona, narančasti krug */
+        .podijeli-ikona { width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: var(--o); color: #fff; cursor: pointer; padding: 0; box-shadow: 0 2px 8px rgba(232,93,4,.35); }
+        .podijeli-ikona:hover, .podijeli-ikona:focus-visible { filter: brightness(1.1); outline: none; }
+        .podijeli-ikona svg { margin-left: -2px; }
         .podijeli { position: relative; flex: none; }
         .podijeli .btn.mali { padding: 8px 13px; font-size: .86rem; }
         .podijeli-izbor { position: absolute; right: 0; top: calc(100% + 6px); z-index: 60; min-width: 180px; background: var(--card2); border: 1px solid var(--line); border-radius: 12px; padding: 6px; box-shadow: 0 12px 30px rgba(0,0,0,.45); }
@@ -92,7 +96,7 @@
         .dno-dijeljenje h3 { margin: 0 0 4px; }
         .dno-dijeljenje p { color: var(--muted); margin: 0; font-size: .93rem; }
         /* mobitel: Podijeli iznad naslova (desno), naslov preko cijele širine */
-        @media (max-width: 560px) { .naslov-red { flex-direction: column-reverse; align-items: stretch; gap: 6px; } .naslov-red .podijeli { margin-top: 0; align-self: flex-end; } .naslov-red h1.title { width: 100%; } }
+        @media (max-width: 560px) { .naslov-red { gap: 10px; } .naslov-red .podijeli { margin-top: 4px; } .podijeli-ikona { width: 36px; height: 36px; } }
 
         main { padding: 48px 0 72px; }
         .eyebrow { display: inline-block; font-size: .78rem; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: var(--o); margin-bottom: 12px; }
