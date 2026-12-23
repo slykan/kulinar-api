@@ -105,7 +105,7 @@
         </p>
         <h3>Koliko kalorija ima krumpir?</h3>
         <p>
-            Kuhani krumpir ima oko 80–90 kcal na 100 g, pečeni s uljem oko 130–150 kcal, a pomfrit i do 300 kcal.
+            Kuhani krumpir ima oko 80–90 kcal na 100 g, pečeni s uljem oko 130–150 kcal, a pomfrit i do 300 kcal (izvor: <a href="https://fdc.nal.usda.gov/" target="_blank" rel="noopener">USDA FoodData Central</a>).
             Usporedbu nađi u <a href="/tablica-kalorija">tablici kalorija</a>.
         </p>
         <h3>Kako čuvati krumpir?</h3>

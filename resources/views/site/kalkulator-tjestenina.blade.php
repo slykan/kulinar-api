@@ -139,7 +139,7 @@
         </p>
         <h3>Koliko kalorija ima tjestenina?</h3>
         <p>
-            Suha tjestenina ima oko 350–370 kcal na 100 g, a kuhana oko 150–160 kcal na 100 g. Usporedbu s ostalim namirnicama
+            Suha tjestenina ima oko 350–370 kcal na 100 g, a kuhana oko 150–160 kcal na 100 g (izvor: <a href="https://fdc.nal.usda.gov/" target="_blank" rel="noopener">USDA FoodData Central</a>). Usporedbu s ostalim namirnicama
             nađi u <a href="/tablica-kalorija">tablici kalorija</a>.
         </p>
 

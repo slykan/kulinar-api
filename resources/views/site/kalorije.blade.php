@@ -14,6 +14,7 @@
     </div>
     @if (isset($pregleda))<p class="ocjena-sazetak">@include('site._pregledi')</p>@endif
     <p class="lead">Kalorije (kcal), ugljikohidrati (UH), šećeri, vlakna, bjelančevine i masti za {{ $ukupno }} namirnica i pića, na 100 g. Upiši naziv da brže nađeš namirnicu, a ako upišeš svoju količinu, sve vrijednosti se preračunaju.</p>
+    <p class="izvori-link">📚 Izvor podataka: <a href="https://fdc.nal.usda.gov/" target="_blank" rel="noopener">USDA FoodData Central</a> · <a href="#odakle-podaci">više o izvoru</a></p>
 
     <div class="tool kal-alat noprint">
         <div class="kal-red">
@@ -88,9 +89,9 @@
             </tbody>
         </table>
 
-        <h2>Odakle su podaci</h2>
+        <h2 id="odakle-podaci">Odakle su podaci</h2>
         <p>
-            Vrijednosti su iz baze <strong>USDA FoodData Central (SR Legacy)</strong> američkog Ministarstva poljoprivrede, jedne
+            Vrijednosti su iz baze <strong><a href="https://fdc.nal.usda.gov/" target="_blank" rel="noopener">USDA FoodData Central (SR Legacy)</a></strong> američkog Ministarstva poljoprivrede, jedne
             od najvećih javnih baza nutritivnih vrijednosti. Za domaće proizvode kojih u bazi nema uzeli smo najsličniju
             namirnicu (npr. suha kobasica s paprikom umjesto kulena), pa je vrijednost okvirna. Pakirani proizvodi
             razlikuju se od proizvođača do proizvođača, pa je za njih točniji podatak na etiketi.

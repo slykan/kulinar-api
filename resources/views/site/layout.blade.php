@@ -221,6 +221,11 @@
         .lozinka-oko .zatv { display: none; }
         .lozinka-oko.vidi .otv { display: none; }
         .lozinka-oko.vidi .zatv { display: block; }
+        /* izvori (App Review 1.4.1) */
+        .izvori-link { font-size: .88rem; color: var(--dim); margin: -6px 0 18px; }
+        .izvori-link a, ul.izvori a { color: var(--o); }
+        ul.izvori { font-size: .88rem; line-height: 1.55; color: var(--muted); }
+        ul.izvori li { margin-bottom: 8px; word-break: break-word; }
         .forma .kvacica { display: flex; gap: 10px; align-items: flex-start; font-weight: 500; color: var(--muted); font-size: .92rem; }
         .forma .kvacica input { margin-top: 5px; accent-color: var(--o); }
         .forma .btn { margin-top: 22px; }
@@ -287,7 +292,8 @@
     <div class="wrap {{ $narrow ?? false ? 'narrow' : '' }}">
         @if (session('poruka'))<div class="flash" role="status">{{ session('poruka') }}</div>@endif
         @yield('content')
-        @include('site._oglas', ['mjesto' => $oglasMjesto ?? ($nav ?? (request()->routeIs('home') ? 'naslovna' : null))])
+        {{-- iOS aplikacija: bez oglasa (App Review) --}}
+        @unless (\App\Support\Aplikacija::ios())@include('site._oglas', ['mjesto' => $oglasMjesto ?? ($nav ?? (request()->routeIs('home') ? 'naslovna' : null))])@endunless
     </div>
 </main>
 
@@ -316,7 +322,7 @@
                 @unless ($uApp)<li><a href="https://play.google.com/store/apps/details?id=com.kulinar.app" rel="noopener">Aplikacija za Android</a></li>@endunless
                 <li><a href="/o-nama">O nama</a></li>
                 <li><a href="/kontakt">Kontakt</a></li>
-                <li><a href="/oglasavanje">Oglašavanje</a></li>
+                @unless (\App\Support\Aplikacija::ios())<li><a href="/oglasavanje">Oglašavanje</a></li>@endunless
                 <li><a href="/privatnost">Privatnost</a></li>
                 <li><a href="/uvjeti">Uvjeti korištenja</a></li>
             </ul></div>

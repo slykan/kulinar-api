@@ -12,6 +12,7 @@
         Upiši svoje podatke i koliko se krećeš. Kalkulator izračuna koliko kalorija dnevno trošiš, koliko trebaš jesti da
         smršaviš željenim tempom, koliko bjelančevina, ugljikohidrata i masti, te otprilike kad ćeš doći do ciljne težine.
     </p>
+    <p class="izvori-link">📚 Formule i preporuke temelje se na znanstvenim izvorima: <a href="#izvori">pogledaj izvore</a>. Kalkulator je informativan i nije zamjena za savjet liječnika.</p>
 
     <div class="tool">
         <div class="red3">
@@ -134,6 +135,22 @@
             Ne. Kalkulator je za zdrave odrasle osobe. Trudnice, dojilje, djeca, sportaši natjecatelji i osobe s bolestima poput
             dijabetesa ili bolesti štitnjače neka se o prehrani posavjetuju s liječnikom ili nutricionistom.
         </p>
+
+        <h2 id="izvori">Izvori</h2>
+        <ul class="izvori">
+            <li><strong>Bazalni metabolizam (formula Mifflin-St Jeor):</strong> Mifflin MD, St Jeor ST i sur. A new predictive equation for resting energy expenditure in healthy individuals. <em>American Journal of Clinical Nutrition</em>, 1990; 51(2): 241–247. <a href="https://doi.org/10.1093/ajcn/51.2.241" target="_blank" rel="noopener">doi.org/10.1093/ajcn/51.2.241</a></li>
+            <li><strong>Točnost formule u odnosu na druge:</strong> Frankenfield D i sur. Comparison of predictive equations for resting metabolic rate in healthy nonobese and obese adults: a systematic review. <em>Journal of the American Dietetic Association</em>, 2005; 105(5): 775–789. <a href="https://doi.org/10.1016/j.jada.2005.02.005" target="_blank" rel="noopener">doi.org/10.1016/j.jada.2005.02.005</a></li>
+            <li><strong>Faktori tjelesne aktivnosti:</strong> FAO/WHO/UNU. Human energy requirements, Report of a Joint FAO/WHO/UNU Expert Consultation, Rim, 2004. <a href="https://www.fao.org/4/y5686e/y5686e00.htm" target="_blank" rel="noopener">fao.org</a></li>
+            <li><strong>Oko 7.700 kcal po kilogramu tjelesne masti:</strong> Hall KD. What is the required energy deficit per unit weight loss? <em>International Journal of Obesity</em>, 2008; 32(3): 573–576. <a href="https://doi.org/10.1038/sj.ijo.0803720" target="_blank" rel="noopener">doi.org/10.1038/sj.ijo.0803720</a></li>
+            <li><strong>Tempo mršavljenja (0,5 do 1 kg tjedno):</strong> Centers for Disease Control and Prevention (CDC). Losing Weight. <a href="https://www.cdc.gov/healthy-weight-growth/losing-weight/index.html" target="_blank" rel="noopener">cdc.gov</a></li>
+            <li><strong>Najmanji dnevni unos (1.200 kcal žene, 1.500 kcal muškarci) bez nadzora liječnika:</strong> Harvard Health Publishing. Calorie counting made easy. <a href="https://www.health.harvard.edu/staying-healthy/calorie-counting-made-easy" target="_blank" rel="noopener">health.harvard.edu</a></li>
+            <li><strong>Indeks tjelesne mase i zdrav raspon (18,5 do 24,9):</strong> Svjetska zdravstvena organizacija (WHO). A healthy lifestyle: WHO recommendations. <a href="https://www.who.int/europe/news-room/fact-sheets/item/a-healthy-lifestyle---who-recommendations" target="_blank" rel="noopener">who.int</a></li>
+            <li><strong>Bjelančevine (oko 1,4 do 2,0 g/kg, više pri smanjenom unosu kalorija):</strong> Jäger R i sur. International Society of Sports Nutrition Position Stand: protein and exercise. <em>Journal of the International Society of Sports Nutrition</em>, 2017; 14: 20. <a href="https://doi.org/10.1186/s12970-017-0177-8" target="_blank" rel="noopener">doi.org/10.1186/s12970-017-0177-8</a></li>
+            <li><strong>Udio masti (20 do 35 % energije) i preporučeni unos vode:</strong> Europska agencija za sigurnost hrane (EFSA). Dietary Reference Values for nutrients, Summary report, 2017. <a href="https://doi.org/10.2903/sp.efsa.2017.e15121" target="_blank" rel="noopener">doi.org/10.2903/sp.efsa.2017.e15121</a></li>
+            <li><strong>Tjelesna aktivnost:</strong> Svjetska zdravstvena organizacija (WHO). Physical activity, fact sheet. <a href="https://www.who.int/news-room/fact-sheets/detail/physical-activity" target="_blank" rel="noopener">who.int</a></li>
+            <li><strong>Kalorije u namirnicama i pićima:</strong> U.S. Department of Agriculture, FoodData Central. <a href="https://fdc.nal.usda.gov/" target="_blank" rel="noopener">fdc.nal.usda.gov</a></li>
+        </ul>
+        <p class="hint">Kalkulator daje procjenu za zdrave odrasle osobe i služi za informaciju. Nije medicinski savjet ni zamjena za savjet liječnika, nutricionista ili dijetetičara.</p>
     </div>
     @include('site._ostali-kalkulatori')
 @endsection

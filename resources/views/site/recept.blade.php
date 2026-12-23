@@ -52,7 +52,7 @@
         @if ($poOsobi)
             <p class="nutri-uk">Ukupno <span id="nutriZa">{{ \App\Http\Controllers\SiteController::osobe($post->servings, true) }}</span>: <strong id="nutriUk">{{ $post->kcal * $post->servings }} kcal · {{ $post->bjelancevine * $post->servings }} g proteina · {{ $post->ugljikohidrati * $post->servings }} g UH · {{ $post->masti * $post->servings }} g masti</strong></p>
         @endif
-        <p class="nutri-nap">Nutritivne vrijednosti izračunate su iz namirnica u receptu (USDA FoodData Central), procjena · <a href="/tablica-kalorija">tablica kalorija</a></p>
+        <p class="nutri-nap">Nutritivne vrijednosti izračunate su iz namirnica u receptu, izvor: <a href="https://fdc.nal.usda.gov/" target="_blank" rel="noopener">USDA FoodData Central</a>, procjena · <a href="/tablica-kalorija">tablica kalorija</a></p>
     @endif
     @if ($blokiran)<div class="flash" role="status" style="margin-bottom:14px;">Blokirao si kuhara {{ $post->user->name }}: njegovi recepti ti se ne prikazuju u popisima. Odblokirati ga možeš na dnu ovog recepta.</div>@endif
     <div class="meta" style="font-size:.95rem;margin-bottom:22px;">
