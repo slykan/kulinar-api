@@ -145,7 +145,7 @@
                         @foreach (\App\Models\PrijavaSadrzaja::RAZLOZI as $k => $t)<option value="{{ $k }}">{{ $t }}</option>@endforeach
                     </select>
                     <label for="prPoruka">Pojašnjenje (nije obavezno)</label>
-                    <textarea id="prPoruka" name="poruka" rows="3" maxlength="1000"></textarea>
+                    <textarea id="prPoruka" name="poruka" rows="2" maxlength="1000" placeholder="npr. recept je kopiran s druge stranice"></textarea>
                     <button type="submit" class="btn mali">Pošalji prijavu</button>
                     <p class="hint">Prijavljene recepte pregledavamo u roku od 24 sata i uklanjamo sve što krši <a href="{{ route('uvjeti') }}">uvjete korištenja</a>.</p>
                 </form>
@@ -172,13 +172,20 @@
 
 @push('scripts')
 <style>
-    .moderacija { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px 22px; margin: 18px 0 6px; font-size: .9rem; color: var(--muted); }
-    .moderacija summary { cursor: pointer; }
+    /* prijava neprimjerenog recepta i blokiranje kuhara: mali gumbi, obrazac u kartici */
+    .moderacija { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; margin: 18px 0 6px; font-size: .8rem; color: var(--dim); }
+    .moderacija summary, .moderacija .link { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--dim); font: inherit; font-size: .8rem; font-weight: 600; line-height: 1.3; cursor: pointer; list-style: none; transition: color .15s, border-color .15s; }
+    .moderacija summary::-webkit-details-marker { display: none; }
+    .moderacija summary:hover, .moderacija .link:hover, .moderacija details[open] summary { color: var(--o); border-color: var(--o); }
     .moderacija details[open] { flex-basis: 100%; }
-    .moderacija details form { margin-top: 10px; max-width: 520px; }
-    .moderacija details select, .moderacija details textarea { width: 100%; margin: 4px 0 10px; }
-    .moderacija .link { background: none; border: 0; padding: 0; color: var(--muted); font: inherit; cursor: pointer; }
-    .moderacija .link:hover, .moderacija summary:hover { color: var(--o); }
+    .moderacija details form { margin-top: 10px; max-width: 460px; padding: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+    .moderacija details label { display: block; margin: 0 0 5px; font-size: .78rem; font-weight: 700; color: var(--muted); }
+    .moderacija details select, .moderacija details textarea { display: block; width: 100%; box-sizing: border-box; margin: 0 0 12px; padding: 9px 12px; background: var(--card2); color: var(--text); border: 1px solid var(--line); border-radius: 10px; font: inherit; font-size: .9rem; outline: none; transition: border-color .15s, box-shadow .15s; }
+    .moderacija details select { appearance: none; -webkit-appearance: none; padding-right: 34px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23b5aea4' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; }
+    .moderacija details textarea { resize: vertical; min-height: 64px; }
+    .moderacija details select:focus, .moderacija details textarea:focus { border-color: var(--o); box-shadow: 0 0 0 3px var(--ol); }
+    .moderacija details .btn.mali { padding: 7px 14px; font-size: .82rem; border-radius: 9px; }
+    .moderacija details .hint { margin: 10px 0 0; font-size: .76rem; line-height: 1.45; color: var(--dim); }
     .oznake { margin: 2px 0 14px; }
     .nutri { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; max-width: 560px; }
     .nutri div { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 6px 8px; text-align: center; }
