@@ -29,7 +29,7 @@
         <script>window.print = function () { window.location.href = '/__aplikacija/ispis'; };</script>
     @endif
     <meta name="google-adsense-account" content="ca-pub-3054841074530422">
-    @if (($ads ?? false) && ($index ?? true) && ! \App\Support\Aplikacija::ios())
+    @if (($ads ?? false) && ($index ?? true) && ! \App\Support\Aplikacija::da())
         <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3054841074530422" crossorigin="anonymous"></script>
     @endif
     <script defer src="https://puls.on-click.hr/p.js" data-site="gliu562nof" data-veza="/s/veza?id={id}"></script>
