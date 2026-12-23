@@ -71,6 +71,4 @@ return [
     'posts/recept-pindjur.jpg' => ['autor' => 'Off-shell', 'licenca' => 'CC BY-SA 4.0', 'licenca_url' => 'https://creativecommons.org/licenses/by-sa/4.0', 'izvor' => 'https://commons.wikimedia.org/wiki/File:Pindjur1.JPG'],
     'posts/recept-domaci-hren.jpg' => ['autor' => 'Aw58', 'licenca' => 'CC BY-SA 4.0', 'licenca_url' => 'https://creativecommons.org/licenses/by-sa/4.0', 'izvor' => 'https://commons.wikimedia.org/wiki/File:Tarty_chrzan_-_2022.04.17.jpg'],
     'posts/recept-domaca-majoneza.jpg' => ['autor' => 'Ryan Snyder', 'licenca' => 'CC BY 2.0', 'licenca_url' => 'https://creativecommons.org/licenses/by/2.0', 'izvor' => 'https://commons.wikimedia.org/wiki/File:Homemade_Mayo_(12912396585).jpg'],
-    // 22.12.2026. — pole krumpira sa slaninom (migracija 2026_12_22_000007); zamijeniti vlastitom fotografijom
-    'posts/recept-pole-krumpira-sa-slaninom.jpg' => ['autor' => 'ParentingPatch', 'licenca' => 'CC BY-SA 3.0', 'licenca_url' => 'https://creativecommons.org/licenses/by-sa/3.0', 'izvor' => 'https://commons.wikimedia.org/wiki/File:Baked_Smashed_Potatoes.JPG'],
 ];
