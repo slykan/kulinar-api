@@ -198,8 +198,8 @@
                 <label for="email">E-mail</label>
                 <input id="email" type="email" name="email" value="{{ old('email', $user->email) }}" required>
                 <label for="avatar">Profilna slika</label>
-                <input id="avatar" type="file" name="avatar" accept="image/*">
-                <label class="kvacica" style="margin-top:18px;"><input type="hidden" name="push_obavijesti" value="0"><input type="checkbox" name="push_obavijesti" value="1" @checked(old('push_obavijesti', $user->push_obavijesti))> <span>Obavijesti na mobitelu (aplikacija za Android): kad netko ocijeni ili spremi moj recept i kad Kulinar objavi nešto novo</span></label>
+                @include('site._slika-odabir', ['id' => 'avatar', 'name' => 'avatar', 'gumb' => 'Odaberi profilnu sliku'])
+                <label class="kvacica" style="margin-top:18px;"><input type="hidden" name="push_obavijesti" value="0"><input type="checkbox" name="push_obavijesti" value="1" @checked(old('push_obavijesti', $user->push_obavijesti))> <span>Obavijesti na mobitelu (u aplikaciji Kulinar): kad netko ocijeni ili spremi moj recept i kad Kulinar objavi nešto novo</span></label>
                 <label for="password">Nova lozinka</label>
                 <input id="password" type="password" name="password" minlength="8" autocomplete="new-password">
                 <div class="hint">Ostavi prazno ako ne mijenjaš lozinku.@if ($user->google_id) Prijavljuješ se Googleom, pa lozinka nije potrebna.@endif</div>

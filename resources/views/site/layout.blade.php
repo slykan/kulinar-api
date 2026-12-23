@@ -66,6 +66,8 @@
         .app-btn .kratko { display: none; }
         .app-ikone { display: inline-flex; gap: 6px; margin-left: 4px; }
         nav.main a.app-ik, .app-ik { padding: 0; width: 36px; height: 36px; border-radius: 10px; background: var(--o); color: #fff; display: inline-flex; align-items: center; justify-content: center; transition: filter .15s, transform .15s; }
+        nav.main a.dodaj-recept { margin-left: 4px; }
+        nav.main a.dodaj-recept svg { width: 22px; height: 22px; }
         nav.main a.app-ik:hover, .app-ik:hover { background: var(--o); color: #fff; filter: brightness(1.1); transform: translateY(-1px); }
         .app-ik svg { width: 20px; height: 20px; }
         /* naslov s gumbom Podijeli desno; ocjena ispod naslova */
@@ -202,6 +204,15 @@
         .forma textarea { min-height: 120px; resize: vertical; line-height: 1.55; }
         .forma input:focus, .forma textarea:focus { outline: none; border-color: var(--o); }
         .forma .hint { color: var(--dim); font-size: .82rem; margin-top: 5px; }
+        /* odabir slike (site._slika-odabir): gumb s ikonom, ime i pregled u novom redu */
+        .slika-odabir .slika-input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+        .forma .slika-odabir .slika-gumb, .slika-odabir .slika-gumb { display: inline-flex; align-items: center; gap: 9px; margin: 0; padding: 11px 18px; border: 1.5px dashed var(--o); border-radius: 12px; background: var(--ol); color: var(--text); font-size: .95rem; font-weight: 700; cursor: pointer; transition: background .15s; }
+        .slika-odabir .slika-gumb svg { color: var(--o); flex: none; }
+        .slika-odabir .slika-gumb:hover, .slika-odabir .slika-input:focus-visible + .slika-gumb { background: rgba(232,93,4,.24); }
+        .slika-odabir .slika-ime { margin-top: 8px; font-size: .85rem; color: var(--dim); word-break: break-all; }
+        .slika-odabir .slika-ime.odabrano { color: var(--text); }
+        .slika-odabir .slika-pregled { display: block; max-width: 220px; max-height: 160px; margin-top: 10px; border-radius: 12px; object-fit: cover; }
+        .slika-odabir .slika-pregled[hidden] { display: none; }
         .forma .kvacica { display: flex; gap: 10px; align-items: flex-start; font-weight: 500; color: var(--muted); font-size: .92rem; }
         .forma .kvacica input { margin-top: 5px; accent-color: var(--o); }
         .forma .btn { margin-top: 22px; }
@@ -258,6 +269,8 @@
                     <a href="{{ route('moj-kulinar') }}" class="app-ik" title="Web aplikacija" aria-label="Web aplikacija"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm-9 9h18M12 3c2.5 2.4 3.8 5.4 3.8 9s-1.3 6.6-3.8 9c-2.5-2.4-3.8-5.4-3.8-9S9.5 5.4 12 3z"/></svg></a>
                 </span>
             @endunless
+            {{-- skroz desno: novi recept (gost ide na prijavu pa natrag) --}}
+            <a href="{{ route('recept.novi') }}" class="app-ik dodaj-recept" title="Dodaj recept" aria-label="Dodaj recept"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M12 5v14M5 12h14"/></svg></a>
         </nav>
     </div>
 </header>
@@ -381,6 +394,18 @@
             .finally(function () { f.classList.remove('salje'); });
     });
 })();
+</script>
+<script>
+// odabir slike: ime datoteke i pregled ispod gumba (site._slika-odabir)
+document.addEventListener('change', function (e) {
+    var i = e.target;
+    if (!i.matches || !i.matches('.slika-odabir .slika-input')) return;
+    var o = i.closest('.slika-odabir'), ime = o.querySelector('.slika-ime'), img = o.querySelector('.slika-pregled'), f = i.files && i.files[0];
+    ime.textContent = f ? f.name : 'Nije odabrana nijedna slika';
+    ime.classList.toggle('odabrano', !!f);
+    if (img.src) URL.revokeObjectURL(img.src);
+    if (f && /^image\//.test(f.type)) { img.src = URL.createObjectURL(f); img.hidden = false; } else { img.removeAttribute('src'); img.hidden = true; }
+});
 </script>@stack('scripts')
 </body>
 </html>

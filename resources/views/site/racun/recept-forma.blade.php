@@ -45,7 +45,7 @@
             <img src="{{ $img }}" alt="" style="max-width:240px;border-radius:12px;margin-bottom:8px;">
             <label class="kvacica" style="margin-top:0;"><input type="checkbox" name="makni_sliku" value="1"> Makni sliku</label>
         @endif
-        <input id="image" type="file" name="image" accept="image/*">
+        @include('site._slika-odabir', ['id' => 'image', 'name' => 'image', 'gumb' => $img ? 'Zamijeni fotografiju' : 'Odaberi fotografiju'])
         <div class="hint">Vlastita fotografija jela, do 8 MB.</div>
 
         <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
