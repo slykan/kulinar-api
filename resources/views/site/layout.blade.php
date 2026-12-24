@@ -67,6 +67,13 @@
         .app-ikone { display: inline-flex; gap: 6px; margin-left: 4px; }
         nav.main a.app-ik, .app-ik { padding: 0; width: 36px; height: 36px; border-radius: 10px; background: var(--o); color: #fff; display: inline-flex; align-items: center; justify-content: center; transition: filter .15s, transform .15s; }
         nav.main a.dodaj-recept { margin-left: 4px; }
+        nav.main a.trazi-gumb { margin-left: 4px; background: var(--card); color: var(--text); border: 1px solid var(--line); }
+        nav.main a.trazi-gumb:hover, nav.main a.trazi-gumb[aria-expanded="true"] { background: var(--card); color: var(--o); }
+        .trazi-traka { border-top: 1px solid var(--line); padding: 10px 0; }
+        .trazi-traka[hidden] { display: none; }
+        header.top .trazi-traka .wrap { display: flex; gap: 10px; height: auto; }
+        .trazi-traka input { flex: 1; min-width: 0; padding: 11px 14px; border-radius: 11px; border: 1.5px solid var(--line); background: var(--bg); color: var(--text); font: inherit; font-size: 1rem; }
+        .trazi-traka input:focus { outline: none; border-color: var(--o); }
         nav.main a.dodaj-recept svg { width: 22px; height: 22px; }
         nav.main a.app-ik:hover, .app-ik:hover { background: var(--o); color: #fff; filter: brightness(1.1); transform: translateY(-1px); }
         .app-ik svg { width: 20px; height: 20px; }
@@ -286,10 +293,18 @@
                     <a href="{{ route('moj-kulinar') }}" class="app-ik" title="Web aplikacija" aria-label="Web aplikacija"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm-9 9h18M12 3c2.5 2.4 3.8 5.4 3.8 9s-1.3 6.6-3.8 9c-2.5-2.4-3.8-5.4-3.8-9S9.5 5.4 12 3z"/></svg></a>
                 </span>
             @endunless
+            {{-- pretraga recepata: otvara traku ispod zaglavlja (i na mobitelu) --}}
+            <a href="/recepti" class="app-ik trazi-gumb" title="Traži recept" aria-label="Traži recept" aria-expanded="false" aria-controls="trazi-traka"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></a>
             {{-- skroz desno: novi recept (gost ide na prijavu pa natrag) --}}
             <a href="{{ route('recept.novi') }}" class="app-ik dodaj-recept" title="Dodaj recept" aria-label="Dodaj recept"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M12 5v14M5 12h14"/></svg></a>
         </nav>
     </div>
+    <form id="trazi-traka" class="trazi-traka" method="get" action="/recepti" role="search" hidden>
+        <div class="wrap">
+            <input type="search" name="q" placeholder="Traži recept…" aria-label="Traži recept" enterkeyhint="search" autocomplete="off">
+            <button class="btn" type="submit">Traži</button>
+        </div>
+    </form>
 </header>
 
 <main>
@@ -446,6 +461,18 @@ document.querySelectorAll('input[type="password"]').forEach(function (i) {
     });
     omot.appendChild(b);
 });
+(function () {
+    var g = document.querySelector('.trazi-gumb'), t = document.getElementById('trazi-traka');
+    if (!g || !t) return;
+    g.addEventListener('click', function (e) {
+        e.preventDefault();
+        var otvori = t.hidden;
+        t.hidden = !otvori;
+        g.setAttribute('aria-expanded', otvori ? 'true' : 'false');
+        if (otvori) t.querySelector('input').focus();
+    });
+    t.querySelector('input').addEventListener('keydown', function (e) { if (e.key === 'Escape') g.click(); });
+})();
 </script>@stack('scripts')
 </body>
 </html>
