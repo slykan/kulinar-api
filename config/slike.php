@@ -71,4 +71,6 @@ return [
     'posts/recept-pindjur.jpg' => ['autor' => 'Off-shell', 'licenca' => 'CC BY-SA 4.0', 'licenca_url' => 'https://creativecommons.org/licenses/by-sa/4.0', 'izvor' => 'https://commons.wikimedia.org/wiki/File:Pindjur1.JPG'],
     'posts/recept-domaci-hren.jpg' => ['autor' => 'Aw58', 'licenca' => 'CC BY-SA 4.0', 'licenca_url' => 'https://creativecommons.org/licenses/by-sa/4.0', 'izvor' => 'https://commons.wikimedia.org/wiki/File:Tarty_chrzan_-_2022.04.17.jpg'],
     'posts/recept-domaca-majoneza.jpg' => ['autor' => 'Ryan Snyder', 'licenca' => 'CC BY 2.0', 'licenca_url' => 'https://creativecommons.org/licenses/by/2.0', 'izvor' => 'https://commons.wikimedia.org/wiki/File:Homemade_Mayo_(12912396585).jpg'],
+    // 26.12.2026. — prase s ražnja (migracija 2026_12_26_000001)
+    'posts/recept-prase-s-raznja.jpg' => ['autor' => 'Jbarta', 'licenca' => 'CC0', 'licenca_url' => 'http://creativecommons.org/publicdomain/zero/1.0/deed.en', 'izvor' => 'https://commons.wikimedia.org/wiki/File:Pig_roasting_on_a_spit.jpg'],
 ];
