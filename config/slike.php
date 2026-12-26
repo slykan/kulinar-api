@@ -73,4 +73,7 @@ return [
     'posts/recept-domaca-majoneza.jpg' => ['autor' => 'Ryan Snyder', 'licenca' => 'CC BY 2.0', 'licenca_url' => 'https://creativecommons.org/licenses/by/2.0', 'izvor' => 'https://commons.wikimedia.org/wiki/File:Homemade_Mayo_(12912396585).jpg'],
     // 26.12.2026. — prase s ražnja (migracija 2026_12_26_000001)
     'posts/recept-prase-s-raznja.jpg' => ['autor' => 'Jbarta', 'licenca' => 'CC0', 'licenca_url' => 'http://creativecommons.org/publicdomain/zero/1.0/deed.en', 'izvor' => 'https://commons.wikimedia.org/wiki/File:Pig_roasting_on_a_spit.jpg'],
+    // 26.12.2026. — šaran na rašljama, perkelt od soma (migracija 2026_12_26_000002)
+    'posts/recept-saran-na-rasljama.jpg' => ['autor' => 'Al Jazeera English', 'licenca' => 'CC BY-SA 2.0', 'licenca_url' => 'https://creativecommons.org/licenses/by-sa/2.0', 'izvor' => 'https://commons.wikimedia.org/wiki/File:Grilling_masgouf_-_Flickr_-_Al_Jazeera_English.jpg'],
+    'posts/recept-perkelt-od-soma.jpg' => ['autor' => 'KajoC', 'licenca' => 'CC BY-SA 4.0', 'licenca_url' => 'https://creativecommons.org/licenses/by-sa/4.0', 'izvor' => 'https://commons.wikimedia.org/wiki/File:A_specialty_of_Baranja,_Croatia_cuisine,_fish_paprikash.jpg'],
 ];
