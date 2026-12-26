@@ -16,6 +16,23 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <!-- App Links: kulinar.app poveznice (recepti, vodiči...) otvaraju se u aplikaciji.
+                 Bez /prijava i /api, da Google prijava u pregledniku ne skoči u aplikaciju usred prijave. -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="kulinar.app" />
+                <data android:path="/" />
+                <data android:pathPrefix="/recepti" />
+                <data android:pathPrefix="/vodici" />
+                <data android:pathPrefix="/kalkulatori" />
+                <data android:pathPrefix="/tablica-kalorija" />
+                <data android:pathPrefix="/kuhari" />
+                <data android:pathPrefix="/kolinje" />
+                <data android:pathPrefix="/moj-kulinar" />
+                <data android:pathPrefix="/popis" />
+            </intent-filter>
             <!-- povratak iz preglednika nakon Google prijave -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
