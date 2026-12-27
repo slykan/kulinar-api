@@ -24,6 +24,9 @@ class SiteController extends Controller
         'kalorije-za-mrsavljenje' => ['naziv' => 'Kalkulator kalorija za mršavljenje', 'ico' => '⚖️', 'opis' => 'Koliko kalorija dnevno trošiš i koliko jesti da smršaviš: upiši spol, dob, visinu, težinu i kretanje, pa dobiješ kalorije, bjelančevine i datum do cilja.'],
         'sarma' => ['naziv' => 'Kalkulator sarme', 'ico' => '🥬', 'opis' => 'Broj sarmi, mljeveno meso, riža i glavice kiselog kupusa za tvoj broj gostiju, uz veličinu lonca.'],
         'pecenje' => ['naziv' => 'Kalkulator pečenja', 'ico' => '🍖', 'opis' => 'Koliko kg odojka, janjetine, purice ili svinjetine kupiti za goste i koliko dugo peći.'],
+        'razanj' => ['naziv' => 'Janje i odojak na ražnju', 'ico' => '🔥', 'opis' => 'Koliko kg janjeta, odojka ili praseta za tvoje goste, koliko komada naručiti, koliko dugo peći na ražnju, sol i drva.'],
+        'sunka' => ['naziv' => 'Kalkulator šunke za Uskrs', 'ico' => '🍖', 'opis' => 'Koliko šunke po osobi, koliko je namakati i kuhati, te jaja, hren, mladi luk i pinca za uskrsni stol.'],
+        'jaja' => ['naziv' => 'Kuhanje i bojanje jaja', 'ico' => '🥚', 'opis' => 'Koliko minuta kuhati jaja za pisanice prema veličini i koliko ljuski luka, cikle, kurkume ili kupusa za prirodne boje.'],
         'tjestenina' => ['naziv' => 'Koliko tjestenine po osobi', 'ico' => '🍝', 'opis' => 'Tjestenina, pakiranja, voda, sol i umak za tvoj broj osoba, i za svježu tjesteninu, tortelline i njoke.'],
         'krumpir' => ['naziv' => 'Koliko krumpira po osobi', 'ico' => '🥔', 'opis' => 'Kilogrami i broj krumpira za pire, pečeni, kuhani krumpir, krumpir salatu ili pomfrit, uz mlijeko, maslac i začine.'],
         'peka' => ['naziv' => 'Kalkulator za peku', 'ico' => '🔥', 'opis' => 'Teletina, janjetina, piletina ili hobotnica s krumpirom ispod peke: količine, veličina peke, vrijeme i drva.'],
@@ -305,7 +308,8 @@ class SiteController extends Controller
     private const KRATKO = ['kobasice' => 'Začini za kobasice', 'cevapi' => 'Ćevapi', 'kalorije-za-mrsavljenje' => 'Kalorije za mršavljenje', 'sarma' => 'Sarma',
         'pecenje' => 'Pečenje za goste', 'tjestenina' => 'Tjestenina po osobi', 'krumpir' => 'Krumpir po osobi', 'peka' => 'Peka', 'proslava' => 'Hrana za proslavu',
         'svinja' => 'Koliko mesa daje svinja', 'soljenje' => 'Soljenje šunke i slanine', 'mast-cvarci' => 'Mast i čvarci', 'kulen' => 'Kulen', 'susenje' => 'Sušenje mesa',
-        'crijeva' => 'Koliko crijeva treba', 'tripice' => 'Tripice', 'kiseli-kupus' => 'Kiseli kupus', 'tursija' => 'Salamura za turšiju'];
+        'crijeva' => 'Koliko crijeva treba', 'tripice' => 'Tripice', 'kiseli-kupus' => 'Kiseli kupus', 'tursija' => 'Salamura za turšiju',
+        'razanj' => 'Janje i odojak na ražnju', 'sunka' => 'Šunka za Uskrs', 'jaja' => 'Kuhanje i bojanje jaja'];
 
     /** @return array<string, string> najposjećeniji kalkulatori (slug => kratki naziv), za podnožje */
     public static function najposjecenijiKalkulatori(int $koliko = 5): array

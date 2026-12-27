@@ -119,7 +119,9 @@
             Kiseli kupus za sarmu možeš ukiseliti i sam, a koliko soli treba izračunaj u kalkulatoru
             <a href="/kalkulatori/kiseli-kupus">kiselog kupusa</a>. Ako je sarma dio blagdanskog ručka, pogledaj i vodič
             <a href="/vodici/advent-badnjak-bozic-stara-godina-jelovnik">jelovnik za Badnjak, Božić i Staru godinu</a> i
-            kalkulator <a href="/kalkulatori/proslava">hrane za proslavu</a>.
+            kalkulator <a href="/kalkulatori/proslava">hrane za proslavu</a>. S kiselim kupusom odlično idu i
+            <a href="/recepti/buncek-s-kiselim-kupusom">buncek s kiselim kupusom</a> i
+            <a href="/recepti/dimljene-kobasice-s-kiselim-kupusom-i-krumpirom">dimljene kobasice s kiselim kupusom i krumpirom</a>.
         </p>
     </div>
 

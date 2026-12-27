@@ -121,6 +121,12 @@
         </p>
 
         <p>
+            Recepti: <a href="/recepti/prasetina-u-pecnici-s-krumpirom">prasetina u pećnici s krumpirom</a>,
+            <a href="/recepti/janjetina-u-pecnici-s-krumpirom">janjetina u pećnici s krumpirom</a>,
+            <a href="/recepti/purica-s-mlincima">purica s mlincima</a> i <a href="/recepti/prase-s-raznja">prase s ražnja</a>.
+            Za pečenje na ražnju koristi kalkulator <a href="/kalkulatori/razanj">janje i odojak na ražnju</a>.
+        </p>
+        <p>
             Uz pečenje izračunaj i ostalo za stol u kalkulatoru <a href="/kalkulatori/proslava">hrane i pića za proslavu</a>,
             a za blagdanski jelovnik pogledaj vodič <a href="/vodici/advent-badnjak-bozic-stara-godina-jelovnik">Advent, Badnjak, Božić i Stara godina</a>.
         </p>

@@ -173,7 +173,9 @@
             <li><a href="/recepti/krumpir-paprikas-s-kobasicom">krumpir paprikaš s kobasicom</a>, <a href="/recepti/grah-varivo-s-kobasicom">grah varivo s kobasicom</a></li>
         </ul>
         <p>Cijeli postupak s izborom mesa i čuvanjem kobasica opisan je u vodiču
-            <a href="/vodici/domace-kobasice-za-pecenje">Domaće kobasice za pečenje</a>.</p>
+            <a href="/vodici/domace-kobasice-za-pecenje">Domaće kobasice za pečenje</a>. Ako kobasice dimiš, koje drvo i koliko dana
+            dimiti piše u vodiču <a href="/vodici/dimljenje-mesa-drvo-trajanje">dimljenje mesa</a>, a krvavice i tlačenku napravi po
+            receptima <a href="/recepti/krvavice-domace">domaće krvavice</a> i <a href="/recepti/svargla-tlacenka">švargla (tlačenka)</a>.</p>
     </div>
     @include('site._ostali-kalkulatori')
 @endsection
