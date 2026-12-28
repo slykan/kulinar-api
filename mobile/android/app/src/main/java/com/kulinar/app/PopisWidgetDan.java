@@ -8,7 +8,6 @@ import android.graphics.Typeface;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
-import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -24,6 +23,7 @@ public final class PopisWidgetDan extends Activity {
     static final String EXTRA_DATUM = "datum";
     private static final String[] DANI = {"nedjelja", "ponedjeljak", "utorak", "srijeda", "četvrtak", "petak", "subota"};
     private static final int NARANCASTA = 0xFFE85D04;
+    private static final int ZELENI_GUMB = 0xFF5FD38D;
 
     private int widget;
     private String datum;
@@ -59,14 +59,11 @@ public final class PopisWidgetDan extends Activity {
 
         LinearLayout gumbi = new LinearLayout(this);
         gumbi.setGravity(Gravity.END);
-        Button zatvori = new Button(this, null, android.R.attr.borderlessButtonStyle);
-        zatvori.setText("Zatvori");
-        zatvori.setTextColor(0xB3FFFFFF);
+        gumbi.setPadding(0, 0, 0, dp(6));
+        TextView zatvori = gumb("Zatvori", 0xDDFFFFFF, 0x1FFFFFFF, 0x66FFFFFF);
         zatvori.setOnClickListener(v -> finish());
-        Button dodaj = new Button(this, null, android.R.attr.borderlessButtonStyle);
-        dodaj.setText("+ Dodaj na ovaj dan");
-        dodaj.setAllCaps(false);
-        dodaj.setTextColor(NARANCASTA);
+        TextView dodaj = gumb("+ Dodaj na ovaj dan", Color.WHITE, NARANCASTA, NARANCASTA);
+        ((LinearLayout.LayoutParams) dodaj.getLayoutParams()).setMarginStart(dp(10));
         dodaj.setOnClickListener(v -> {
             Intent i = new Intent(this, PopisWidgetDodaj.class).putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widget)
                 .putExtra(EXTRA_DATUM, datum).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
@@ -120,20 +117,16 @@ public final class PopisWidgetDan extends Activity {
         r.addView(vrijeme);
         TextView opis = tekst(t, 16, false, Color.WHITE);
         r.addView(opis, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
-        Button gotovo = new Button(this, null, android.R.attr.borderlessButtonStyle);
-        gotovo.setText("✓");
-        gotovo.setTextSize(18);
-        gotovo.setTextColor(0xFF5FD38D);
+        TextView gotovo = gumb("✓ Gotovo", ZELENI_GUMB, 0x2E5FD38D, ZELENI_GUMB);
         gotovo.setContentDescription("Označi riješeno");
-        gotovo.setMinWidth(dp(44));
-        gotovo.setMinimumWidth(dp(44));
+        ((LinearLayout.LayoutParams) gotovo.getLayoutParams()).setMarginStart(dp(10));
         gotovo.setOnClickListener(v -> {
             gotovo.setEnabled(false);
             new Thread(() -> {
                 boolean ok = PopisApi.kupljeno(id);
                 runOnUiThread(() -> {
                     if (isFinishing()) return;
-                    if (ok) { r.setAlpha(0.35f); opis.setPaintFlags(opis.getPaintFlags() | android.graphics.Paint.STRIKE_THRU_TEXT_FLAG); PopisWidget.osvjezi(this); }
+                    if (ok) { gotovo.setText("Riješeno"); r.setAlpha(0.35f); opis.setPaintFlags(opis.getPaintFlags() | android.graphics.Paint.STRIKE_THRU_TEXT_FLAG); PopisWidget.osvjezi(this); }
                     else gotovo.setEnabled(true);
                 });
             }).start();
@@ -159,6 +152,27 @@ public final class PopisWidgetDan extends Activity {
         v.setTextColor(boja);
         if (bold) v.setTypeface(v.getTypeface(), Typeface.BOLD);
         return v;
+    }
+
+    /** Gumb kao zaobljena pilula (tekst, podloga, obrub). */
+    private TextView gumb(String t, int boja, int podloga, int obrub) {
+        TextView g = tekst(t, 14, true, boja);
+        g.setGravity(Gravity.CENTER);
+        g.setPadding(dp(16), dp(9), dp(16), dp(9));
+        g.setBackground(pilula(podloga, obrub));
+        g.setClickable(true);
+        g.setFocusable(true);
+        g.setLayoutParams(new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+        return g;
+    }
+
+    /** Zaobljeni gumb: blaga zelena podloga s obrubom, da se vidi da je gumb. */
+    private android.graphics.drawable.Drawable pilula(int podloga, int obrub) {
+        android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
+        g.setColor(podloga);
+        g.setStroke(dp(1), obrub);
+        g.setCornerRadius(dp(18));
+        return new android.graphics.drawable.RippleDrawable(android.content.res.ColorStateList.valueOf(0x40FFFFFF), g, null);
     }
 
     private View razmak(int h) { View v = new View(this); v.setLayoutParams(new LinearLayout.LayoutParams(1, dp(h))); return v; }
