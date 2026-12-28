@@ -103,7 +103,11 @@ public final class KalendarWidgetService extends RemoteViewsService {
             AppWidgetManager am = AppWidgetManager.getInstance(c);
             RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.widget_kalendar);
             v.setTextViewText(R.id.w_naslov, PopisWidget.prefs(c).getString("naziv_" + widget, "Popis") + "  ▾");
-            v.setTextViewText(R.id.w_k_mjesec, naslovMjeseca(m));
+            // u naslovu mjeseca i broj obaveza u tom mjesecu, da se odmah vidi ima li ih
+            String pref = ymd(m).substring(0, 7);
+            int uMj = 0;
+            for (Map.Entry<String, Integer> e : broj.entrySet()) if (e.getKey().startsWith(pref)) uMj += e.getValue();
+            v.setTextViewText(R.id.w_k_mjesec, naslovMjeseca(m) + (uMj > 0 ? "  · " + uMj : ""));
             am.partiallyUpdateAppWidget(widget, v);
         }
 
@@ -129,14 +133,13 @@ public final class KalendarWidgetService extends RemoteViewsService {
 
             Integer n = broj.get(dat);
             if (n == null || n == 0) {
-                r.setViewVisibility(R.id.d_oznaka, View.INVISIBLE);
+                r.setTextViewText(R.id.d_oznaka, "");
             } else {
                 String tocke = n >= 3 ? "•••" : n == 2 ? "••" : "•";
                 String sat = prviSat.get(dat);
                 r.setTextViewText(R.id.d_oznaka, tocke + (sat != null ? " " + sat : ""));
                 int usp = dat.compareTo(danas);   // crveno isteklo, žuto danas, zeleno kasnije
                 r.setTextColor(R.id.d_oznaka, usp < 0 ? PopisWidgetService.CRVENA : usp == 0 ? PopisWidgetService.ZUTA : PopisWidgetService.ZELENA);
-                r.setViewVisibility(R.id.d_oznaka, View.VISIBLE);
             }
             r.setOnClickFillInIntent(R.id.d_celija, new Intent().putExtra(PopisWidgetDan.EXTRA_DATUM, dat));
             return r;
@@ -145,6 +148,6 @@ public final class KalendarWidgetService extends RemoteViewsService {
         @Override public RemoteViews getLoadingView() { return null; }
         @Override public int getViewTypeCount() { return 1; }
         @Override public long getItemId(int i) { return i < dani.size() ? Long.parseLong(dani.get(i).replace("-", "")) : i; }
-        @Override public boolean hasStableIds() { return true; }
+        @Override public boolean hasStableIds() { return false; }
     }
 }
