@@ -142,6 +142,7 @@ public final class PopisWidgetDodaj extends Activity {
         d.getDatePicker().setFirstDayOfWeek(Calendar.MONDAY);
         d.setTitle("🕒 Zakaži – dan");
         d.show();
+        zbijGumbe(d);
     }
 
     private void odaberiSat() {
@@ -155,6 +156,22 @@ public final class PopisWidgetDodaj extends Activity {
         t.setTitle("Sat (po želji)");
         t.setButton(TimePickerDialog.BUTTON_NEUTRAL, "Bez sata", (di, w) -> { sat = null; osvjeziRok(); });
         t.show();
+        zbijGumbe(t);
+    }
+
+    /** Na užim ekranima tri gumba + tipkovnica ne stanu (U REDU viri): mala slova, manji razmaci. */
+    private void zbijGumbe(android.app.AlertDialog d) {
+        for (int k : new int[]{android.app.AlertDialog.BUTTON_NEUTRAL, android.app.AlertDialog.BUTTON_NEGATIVE, android.app.AlertDialog.BUTTON_POSITIVE}) {
+            Button b = d.getButton(k);
+            if (b == null) continue;
+            b.setAllCaps(false);
+            b.setTextSize(15);
+            b.setMinWidth(0);
+            b.setMinimumWidth(0);
+            b.setPadding(dp(10), b.getPaddingTop(), dp(10), b.getPaddingBottom());
+        }
+        Button ok = d.getButton(android.app.AlertDialog.BUTTON_POSITIVE);
+        if (ok != null) ok.setTypeface(ok.getTypeface(), android.graphics.Typeface.BOLD);
     }
 
     /** „Danas 08:30”, „Sutra”, „sri, 30.12.” (+ godina ako nije ova) i ✕ za uklanjanje. */
