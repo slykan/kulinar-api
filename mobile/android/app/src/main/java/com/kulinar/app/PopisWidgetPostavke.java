@@ -17,7 +17,7 @@ import android.widget.TextView;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-/** Postavke widgeta: koji popis prikazuje i pozadina (prozirna, tamna, bijela…). Otvara se pri dodavanju i iz ⚙ na widgetu. */
+/** Postavke widgeta: koji popis, prikaz (popis ili kalendar) i pozadina. Otvara se pri dodavanju i iz ⚙ na widgetu. */
 public final class PopisWidgetPostavke extends Activity {
     private int widget;
     private RadioGroup popisi, pozadine;
@@ -25,6 +25,7 @@ public final class PopisWidgetPostavke extends Activity {
     /** Odabir se pamti u poljima (ne preko ID-jeva radio gumba, koji se mogu poklopiti s ID-jevima popisa). */
     private int odabranaPozadina = 0;
     private long odabraniPopis = 0;
+    private boolean odabranKalendar = false;
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
@@ -37,13 +38,25 @@ public final class PopisWidgetPostavke extends Activity {
         k.setOrientation(LinearLayout.VERTICAL);
         k.setPadding(pad, pad, pad, dp(12));
 
-        k.addView(tekst("Widget popisa za kupnju", 20, true, Color.WHITE));
+        k.addView(tekst("Kulinar widget", 20, true, Color.WHITE));
         k.addView(razmak(14));
         k.addView(tekst("Popis", 14, true, 0xFFE85D04));
         poruka = tekst("Učitavam popise…", 15, false, 0xB3FFFFFF);
         k.addView(poruka);
         popisi = new RadioGroup(this);
         k.addView(popisi);
+        k.addView(razmak(16));
+        k.addView(tekst("Prikaz", 14, true, 0xFFE85D04));
+        RadioGroup prikaz = new RadioGroup(this);
+        odabranKalendar = PopisWidget.kalendar(this, widget);
+        RadioButton kaoPopis = radio("Popis (kupnja, zadaci)");
+        RadioButton kaoKalendar = radio("Kalendar (obaveze s datumom i satom)");
+        kaoPopis.setOnCheckedChangeListener((b, da) -> { if (da) odabranKalendar = false; });
+        kaoKalendar.setOnCheckedChangeListener((b, da) -> { if (da) odabranKalendar = true; });
+        prikaz.addView(kaoPopis);
+        prikaz.addView(kaoKalendar);
+        (odabranKalendar ? kaoKalendar : kaoPopis).setChecked(true);
+        k.addView(prikaz);
         k.addView(razmak(16));
         k.addView(tekst("Pozadina", 14, true, 0xFFE85D04));
         pozadine = new RadioGroup(this);
@@ -118,10 +131,12 @@ public final class PopisWidgetPostavke extends Activity {
     private void spremi() {
         android.content.SharedPreferences.Editor e = PopisWidget.prefs(this).edit();
         e.putInt("pozadina_" + widget, odabranaPozadina);
+        e.putBoolean("kalendar_" + widget, odabranKalendar);
+        e.putInt("mjesec_" + widget, 0);
         if (odabraniPopis > 0) e.putLong("popis_" + widget, odabraniPopis);
         e.commit();
         PopisWidget.nacrtaj(this, AppWidgetManager.getInstance(this), widget);
-        AppWidgetManager.getInstance(this).notifyAppWidgetViewDataChanged(new int[]{widget}, R.id.w_lista);
+        AppWidgetManager.getInstance(this).notifyAppWidgetViewDataChanged(new int[]{widget}, odabranKalendar ? R.id.w_k_mreza : R.id.w_lista);
         setResult(RESULT_OK, new Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widget));
         finish();
     }

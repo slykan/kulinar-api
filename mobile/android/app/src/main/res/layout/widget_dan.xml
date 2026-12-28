@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Jedan dan u kalendaru widgeta: broj (danas u krugu), ispod točkice i sat prve obaveze. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/d_celija" android:layout_width="match_parent" android:layout_height="34dp"
+    android:gravity="center" android:orientation="vertical" android:background="?android:attr/selectableItemBackground">
+    <TextView android:id="@+id/d_broj" android:layout_width="22dp" android:layout_height="20dp" android:gravity="center"
+        android:textColor="#FFFFFF" android:textSize="12.5sp" android:includeFontPadding="false" />
+    <TextView android:id="@+id/d_oznaka" android:layout_width="match_parent" android:layout_height="12dp" android:gravity="center"
+        android:textColor="#E85D04" android:textSize="8.5sp" android:maxLines="1" android:includeFontPadding="false" />
+</LinearLayout>

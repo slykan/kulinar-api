@@ -12,6 +12,9 @@ import org.json.JSONObject;
 
 /** Stavke za widget: učitava ih s weba (na pozadinskoj niti koju daje Android). */
 public final class PopisWidgetService extends RemoteViewsService {
+    /** Boje roka u widgetu (popis, kalendar, prozor dana). */
+    static final int CRVENA = 0xFFE5484D, ZUTA = 0xFFF5C518, ZELENA = 0xFF2FB36B;
+
     @Override public RemoteViewsFactory onGetViewFactory(Intent intent) {
         return new Tvornica(getApplicationContext(), intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, 0));
     }
@@ -73,11 +76,16 @@ public final class PopisWidgetService extends RemoteViewsService {
             String rok = i < rokovi.size() ? rokovi.get(i) : "";
             if (rok.isEmpty()) {
                 r.setViewVisibility(R.id.s_rok, android.view.View.GONE);
+                r.setViewVisibility(R.id.s_crta, android.view.View.INVISIBLE);
             } else {
                 String st = stanja.get(i);
+                // crveno = isteklo, žuto = danas (blizu), zeleno = kasnije; ista boja za crtu lijevo i termin
+                int boja = "kasni".equals(st) ? CRVENA : "danas".equals(st) ? ZUTA : ZELENA;
                 r.setTextViewText(R.id.s_rok, "\uD83D\uDCC5 " + rok);
-                r.setTextColor(R.id.s_rok, "kasni".equals(st) ? 0xFFE5484D : "danas".equals(st) ? 0xFF2FB36B : (tekst & 0x00FFFFFF) | 0xA0000000);
+                r.setTextColor(R.id.s_rok, boja);
                 r.setViewVisibility(R.id.s_rok, android.view.View.VISIBLE);
+                r.setInt(R.id.s_crta, "setColorFilter", boja);
+                r.setViewVisibility(R.id.s_crta, android.view.View.VISIBLE);
             }
             Intent popuna = new Intent().putExtra(PopisWidget.EXTRA_STAVKA, idovi.get(i)[0]);
             r.setOnClickFillInIntent(R.id.s_red, popuna);

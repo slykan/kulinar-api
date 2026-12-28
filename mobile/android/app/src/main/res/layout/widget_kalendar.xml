@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Widget u načinu „Kalendar”: isto zaglavlje kao popis, mjesec s ‹ ›, dani u tjednu i mreža dana (točkice + sat). -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/w_korijen" android:layout_width="match_parent" android:layout_height="match_parent">
+
+    <ImageView android:id="@+id/w_pozadina" android:layout_width="match_parent" android:layout_height="match_parent"
+        android:src="@drawable/widget_pozadina" android:scaleType="fitXY" android:importantForAccessibility="no" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+        <LinearLayout android:id="@+id/w_glava" android:layout_width="match_parent" android:layout_height="48dp"
+            android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="12dp" android:paddingEnd="4dp">
+            <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@mipmap/ic_launcher" android:importantForAccessibility="no" />
+            <TextView android:id="@+id/w_naslov" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+                android:gravity="center_vertical" android:paddingStart="10dp" android:paddingEnd="6dp"
+                android:text="Obaveze ▾" android:textColor="#FFFFFF" android:textSize="16sp" android:textStyle="bold"
+                android:maxLines="1" android:ellipsize="end" android:background="?android:attr/selectableItemBackground" />
+            <ImageView android:id="@+id/w_osvjezi" android:layout_width="42dp" android:layout_height="42dp" android:padding="10dp"
+                android:src="@drawable/ic_w_osvjezi" android:contentDescription="Osvježi" android:background="?android:attr/selectableItemBackgroundBorderless" />
+            <ImageView android:id="@+id/w_dodaj" android:layout_width="42dp" android:layout_height="42dp" android:padding="9dp"
+                android:src="@drawable/ic_w_plus" android:contentDescription="Dodaj stavku" android:background="?android:attr/selectableItemBackgroundBorderless" />
+            <ImageView android:id="@+id/w_postavke" android:layout_width="42dp" android:layout_height="42dp" android:padding="10dp"
+                android:src="@drawable/ic_w_postavke" android:contentDescription="Postavke widgeta" android:background="?android:attr/selectableItemBackgroundBorderless" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="28dp" android:gravity="center_vertical"
+            android:orientation="horizontal" android:paddingStart="8dp" android:paddingEnd="8dp">
+            <TextView android:id="@+id/w_k_nazad" android:layout_width="40dp" android:layout_height="match_parent" android:gravity="center"
+                android:text="‹" android:textColor="#FFFFFF" android:textSize="20sp" android:contentDescription="Prethodni mjesec"
+                android:background="?android:attr/selectableItemBackgroundBorderless" />
+            <TextView android:id="@+id/w_k_mjesec" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent"
+                android:gravity="center" android:text="Prosinac 2026." android:textColor="#FFFFFF" android:textSize="14sp" android:textStyle="bold"
+                android:background="?android:attr/selectableItemBackground" />
+            <TextView android:id="@+id/w_k_naprijed" android:layout_width="40dp" android:layout_height="match_parent" android:gravity="center"
+                android:text="›" android:textColor="#FFFFFF" android:textSize="20sp" android:contentDescription="Sljedeći mjesec"
+                android:background="?android:attr/selectableItemBackgroundBorderless" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="18dp" android:orientation="horizontal"
+            android:paddingStart="8dp" android:paddingEnd="8dp">
+            <TextView android:id="@+id/w_k_d1" style="@style/KalendarDanUTjednu" android:text="P" />
+            <TextView android:id="@+id/w_k_d2" style="@style/KalendarDanUTjednu" android:text="U" />
+            <TextView android:id="@+id/w_k_d3" style="@style/KalendarDanUTjednu" android:text="S" />
+            <TextView android:id="@+id/w_k_d4" style="@style/KalendarDanUTjednu" android:text="Č" />
+            <TextView android:id="@+id/w_k_d5" style="@style/KalendarDanUTjednu" android:text="P" />
+            <TextView android:id="@+id/w_k_d6" style="@style/KalendarDanUTjednu" android:text="S" />
+            <TextView android:id="@+id/w_k_d7" style="@style/KalendarDanUTjednu" android:text="N" />
+        </LinearLayout>
+
+        <GridView android:id="@+id/w_k_mreza" android:layout_width="match_parent" android:layout_height="match_parent"
+            android:numColumns="7" android:stretchMode="columnWidth" android:verticalSpacing="0dp" android:horizontalSpacing="0dp"
+            android:paddingStart="8dp" android:paddingEnd="8dp" android:paddingBottom="6dp" android:listSelector="@android:color/transparent" />
+    </LinearLayout>
+</FrameLayout>

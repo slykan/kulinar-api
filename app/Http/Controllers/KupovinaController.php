@@ -286,7 +286,8 @@ class KupovinaController extends Controller
             'popisi' => $svi->map(fn ($x) => ['id' => $x->id, 'naziv' => $x->naziv, 'dijeljen' => $x->user_id !== $user->id || $x->clanovi()->exists()])->values(),
             'popis' => ['id' => $p->id, 'naziv' => $p->naziv, 'url' => $this->url($p)],
             'stavke' => PopisStavka::where('popis_id', $p->id)->where('kupljeno', false)->poRoku()->limit(150)->get(['id', 'tekst', 'rok_datum', 'rok_vrijeme'])
-                ->map(fn (PopisStavka $s) => ['id' => $s->id, 'tekst' => $s->tekst] + (($r = $s->rok()) ? ['rok' => $r['tekst'], 'rok_stanje' => $r['stanje']] : [])),
+                // datum (Y-m-d) i sat (H:i) za kalendar u widgetu; rok/rok_stanje za prikaz popisa
+                ->map(fn (PopisStavka $s) => ['id' => $s->id, 'tekst' => $s->tekst] + (($r = $s->rok()) ? ['rok' => $r['tekst'], 'rok_stanje' => $r['stanje'], 'datum' => $s->rok_datum->format('Y-m-d'), 'sat' => $s->sat()] : [])),
         ], 200, [], JSON_INVALID_UTF8_SUBSTITUTE | JSON_UNESCAPED_UNICODE);
     }
 
