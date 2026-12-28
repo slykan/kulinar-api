@@ -113,8 +113,19 @@ public final class PopisWidgetDodaj extends Activity {
         polje.requestFocus();
 
         // iz kalendara („+ Dodaj na ovaj dan”): datum je već odabran, sat po želji preko 🕒
+        datum = zadaniDatum();
+        if (datum != null) osvjeziRok();
+    }
+
+    /**
+     * Datum s kojim se prozor otvara: dan iz kalendara („+ Dodaj na ovaj dan”), a kod widgeta u načinu
+     * Kalendar i za „+” u zaglavlju danas (✕ ga miče), da se obaveza vidi u kalendaru.
+     */
+    private String zadaniDatum() {
         String zadani = getIntent().getStringExtra(PopisWidgetDan.EXTRA_DATUM);
-        if (zadani != null && zadani.matches("\\d{4}-\\d{2}-\\d{2}")) { datum = zadani; osvjeziRok(); }
+        if (zadani != null && zadani.matches("\\d{4}-\\d{2}-\\d{2}")) return zadani;
+        if (widget != AppWidgetManager.INVALID_APPWIDGET_ID && PopisWidget.kalendar(this, widget)) return KalendarWidgetService.ymd(Calendar.getInstance());
+        return null;
     }
 
     private void odaberiDatum() {
@@ -184,8 +195,7 @@ public final class PopisWidgetDodaj extends Activity {
         if (isFinishing()) return;
         if (status >= 200 && status < 300) {
             polje.setText("");
-            String zadani = getIntent().getStringExtra(PopisWidgetDan.EXTRA_DATUM);
-            datum = zadani != null && zadani.matches("\\d{4}-\\d{2}-\\d{2}") ? zadani : null;
+            datum = zadaniDatum();
             sat = null;
             osvjeziRok();
             prikazi("✓ Dodano: " + t + ". Upiši sljedeće ili Gotovo.", 0xFF5FD38D);

@@ -134,12 +134,15 @@ public final class KalendarWidgetService extends RemoteViewsService {
             Integer n = broj.get(dat);
             if (n == null || n == 0) {
                 r.setTextViewText(R.id.d_oznaka, "");
+                r.setInt(R.id.d_celija, "setBackgroundResource", 0);
             } else {
                 String tocke = n >= 3 ? "•••" : n == 2 ? "••" : "•";
                 String sat = prviSat.get(dat);
                 r.setTextViewText(R.id.d_oznaka, tocke + (sat != null ? " " + sat : ""));
                 int usp = dat.compareTo(danas);   // crveno isteklo, žuto danas, zeleno kasnije
                 r.setTextColor(R.id.d_oznaka, usp < 0 ? PopisWidgetService.CRVENA : usp == 0 ? PopisWidgetService.ZUTA : PopisWidgetService.ZELENA);
+                // cijelo polje lagano obojeno istom bojom
+                r.setInt(R.id.d_celija, "setBackgroundResource", usp < 0 ? R.drawable.widget_dan_crveno : usp == 0 ? R.drawable.widget_dan_zuto : R.drawable.widget_dan_zeleno);
             }
             r.setOnClickFillInIntent(R.id.d_celija, new Intent().putExtra(PopisWidgetDan.EXTRA_DATUM, dat));
             return r;
