@@ -192,7 +192,7 @@
             nav.main a.app-ik { width: 30px; height: 30px; border-radius: 8px; }
             .app-ik svg { width: 17px; height: 17px; }
             /* mobitel: Android + iPhone; web aplikacija je ovdje sama stranica */
-            .app-ikone .app-web { display: none; }
+            nav.main .app-ikone a.app-web { display: none; }
             nav.main .app-btn { margin-left: 0; padding: 6px 11px; font-size: .78rem; border-radius: 8px; white-space: nowrap; }
             .app-btn .dugo { display: none; }
             .app-btn .kratko { display: inline; }
