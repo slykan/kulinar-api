@@ -47,9 +47,10 @@ class KupovinaController extends Controller
         return route('moj-kulinar', ['tab' => 'popis', 'popis' => $p->id]);
     }
 
-    /** Push ostalim članovima popisa (nakon odgovora, da korisnik ne čeka FCM). */
+    /** Push ostalim članovima popisa (nakon odgovora, da korisnik ne čeka FCM); autoru samo tiho osvježi widget. */
     private function javi(Popis $p, User $tko, string $tekst): void
     {
+        $this->osvjeziWidget($p, [$tko]);
         $primatelji = $p->korisnici()->where('id', '!=', $tko->id);
         if ($primatelji->isEmpty()) {
             return;
@@ -62,6 +63,12 @@ class KupovinaController extends Controller
                 MobilePush::korisniku($u, $naslov, $tekst.' · '.$ime, $url, ['popis' => $p->id]);
             }
         });
+    }
+
+    /** Tiha poruka: widget popisa na mobitelima (bez obavijesti); bez popisa korisnika = svi članovi. */
+    private function osvjeziWidget(Popis $p, ?array $korisnici = null): void
+    {
+        app()->terminating(fn () => MobilePush::osvjeziWidget($korisnici ?? $p->korisnici(), $p->id));
     }
 
     /** Tekst stavke: jedan red, ispravan UTF-8 (neispravni bajtovi se izbace). */
@@ -155,7 +162,7 @@ class KupovinaController extends Controller
     /** Promjena ili brisanje roka postojeće stavke. */
     public function rok(Request $request, PopisStavka $stavka): JsonResponse
     {
-        $this->stavka($request, $stavka);
+        $this->osvjeziWidget($this->stavka($request, $stavka));
         $stavka->update(self::rokIz($request->validate(self::PRAVILA_ROKA)) + ['podsjetnik_at' => null]);
 
         return response()->json(['rok' => $stavka->rok()]);
@@ -163,7 +170,7 @@ class KupovinaController extends Controller
 
     public function obrisiStavku(Request $request, PopisStavka $stavka): JsonResponse
     {
-        $this->stavka($request, $stavka);
+        $this->osvjeziWidget($this->stavka($request, $stavka));
         $stavka->delete();
 
         return response()->json(['ok' => true]);
@@ -178,6 +185,7 @@ class KupovinaController extends Controller
             $q->where('kupljeno', true);
         }
         $q->delete();
+        $this->osvjeziWidget($p);
 
         return redirect()->to($this->url($p))->with('poruka', $request->boolean('sve') ? 'Sve stavke su obrisane.' : 'Kupljene stavke su obrisane.');
     }

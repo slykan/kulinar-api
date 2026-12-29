@@ -89,7 +89,7 @@ final class NativePush {
             connection.setRequestProperty("Accept", "application/json");
             connection.setRequestProperty("Origin", NavigationPolicy.ORIGIN);
             connection.setRequestProperty("Content-Type", "application/json");
-            byte[] data = new JSONObject().put("token", token).toString().getBytes(StandardCharsets.UTF_8);
+            byte[] data = new JSONObject().put("token", token).put("tiho", true).toString().getBytes(StandardCharsets.UTF_8);
             try (java.io.OutputStream output = connection.getOutputStream()) { output.write(data); }
             return connection.getResponseCode() == 200;
         } catch (Exception ignored) { return false; }

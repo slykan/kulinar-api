@@ -11,7 +11,7 @@ class MobilePushController extends Controller
 {
     public function register(Request $request)
     {
-        $data = $request->validate(['token' => ['required', 'string', 'min:20', 'max:4096']]);
+        $data = $request->validate(['token' => ['required', 'string', 'min:20', 'max:4096'], 'tiho' => ['nullable', 'boolean']]);
         abort_unless($request->user()->push_obavijesti, 403);
         $sessionHash = hash('sha256', $request->session()->getId());
         $hash = hash('sha256', $data['token']);
@@ -20,6 +20,8 @@ class MobilePushController extends Controller
             ->where('token_hash', '!=', $hash)->delete();
         MobilePushDevice::updateOrCreate(['token_hash' => $hash], [
             'user_id' => $request->user()->id, 'token' => $data['token'], 'session_hash' => $sessionHash,
+            // aplikacija 2.0.11+ javlja da zna primiti tihu poruku (samo osvježi widget)
+            'tiho' => $request->boolean('tiho'),
         ]);
 
         return response()->json(['ok' => true]);

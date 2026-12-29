@@ -32,6 +32,26 @@ class MobilePush
         return $sent;
     }
 
+    /**
+     * Tiha poruka: aplikacija samo osvježi widget popisa, bez obavijesti. Ide samo uređajima koji to znaju (Android 2.0.11+),
+     * jer bi starija aplikacija pokazala praznu obavijest. @param iterable<User> $korisnici
+     */
+    public static function osvjeziWidget(iterable $korisnici, int $popisId): void
+    {
+        if (! self::configured()) {
+            return;
+        }
+        foreach ($korisnici as $u) {
+            foreach (MobilePushDevice::where('user_id', $u->id)->where('tiho', true)->get() as $device) {
+                self::posalji($device, ['message' => [
+                    'token' => $device->token,
+                    'data' => ['user_id' => (string) $device->user_id, 'popis' => (string) $popisId, 'tiho' => '1'],
+                    'android' => ['priority' => 'high', 'ttl' => '3600s'],
+                ]]);
+            }
+        }
+    }
+
     /** Svim korisnicima s uključenim obavijestima (npr. novi vodič). @return int broj uređaja */
     public static function svima(string $naslov, string $tekst, string $url): int
     {
@@ -82,33 +102,40 @@ class MobilePush
     /** @param array<string, string> $podaci dodatni podaci za aplikaciju (npr. popis => id, osvježi widget) */
     private static function send(MobilePushDevice $device, string $title, string $body, string $url, array $podaci = []): bool
     {
+        // U obavijest idu samo poveznice na kulinar.app.
+        $origin = rtrim(config('app.url'), '/');
+        if (! str_starts_with($url, $origin.'/')) {
+            $url = $origin.'/moj-kulinar';
+        }
+
+        return self::posalji($device, ['message' => [
+            'token' => $device->token,
+            // Samo data poruka: aplikacija odbaci obavijest ako je u međuvremenu prijavljen drugi korisnik.
+            'data' => ['user_id' => (string) $device->user_id, 'naslov' => Str::limit($title, 100),
+                'tekst' => Str::limit(strip_tags($body), 350), 'url' => $url] + array_map('strval', $podaci),
+            'android' => ['priority' => 'high', 'ttl' => '86400s'],
+            // iPhone: obavijest koja nosi samo podatke se ne prikazuje, pa APNs dobiva i vidljivi naslov i tekst
+            // (Android ovaj dio ne čita i dalje sam slaže obavijest iz podataka).
+            'apns' => [
+                'headers' => ['apns-priority' => '10', 'apns-expiration' => (string) (time() + 86400)],
+                'payload' => ['aps' => [
+                    'alert' => ['title' => Str::limit($title, 100), 'body' => Str::limit(strip_tags($body), 350)],
+                    'sound' => 'default',
+                ]],
+            ],
+        ]]);
+    }
+
+    /** Pošalje gotovu FCM poruku; neregistriran token briše. */
+    private static function posalji(MobilePushDevice $device, array $poruka): bool
+    {
         try {
             $project = config('services.firebase.project_id');
             if (! preg_match('/\A[a-z][a-z0-9-]{4,61}[a-z0-9]\z/', $project)) {
                 return false;
             }
-            // U obavijest idu samo poveznice na kulinar.app.
-            $origin = rtrim(config('app.url'), '/');
-            if (! str_starts_with($url, $origin.'/')) {
-                $url = $origin.'/moj-kulinar';
-            }
             $response = Http::timeout(10)->withToken(self::accessToken())->post(
-                'https://fcm.googleapis.com/v1/projects/'.$project.'/messages:send', ['message' => [
-                    'token' => $device->token,
-                    // Samo data poruka: aplikacija odbaci obavijest ako je u međuvremenu prijavljen drugi korisnik.
-                    'data' => ['user_id' => (string) $device->user_id, 'naslov' => Str::limit($title, 100),
-                        'tekst' => Str::limit(strip_tags($body), 350), 'url' => $url] + array_map('strval', $podaci),
-                    'android' => ['priority' => 'high', 'ttl' => '86400s'],
-                    // iPhone: obavijest koja nosi samo podatke se ne prikazuje, pa APNs dobiva i vidljivi naslov i tekst
-                    // (Android ovaj dio ne čita i dalje sam slaže obavijest iz podataka).
-                    'apns' => [
-                        'headers' => ['apns-priority' => '10', 'apns-expiration' => (string) (time() + 86400)],
-                        'payload' => ['aps' => [
-                            'alert' => ['title' => Str::limit($title, 100), 'body' => Str::limit(strip_tags($body), 350)],
-                            'sound' => 'default',
-                        ]],
-                    ],
-                ]]);
+                'https://fcm.googleapis.com/v1/projects/'.$project.'/messages:send', $poruka);
             $unregistered = collect($response->json('error.details', []))->contains(
                 fn ($detail) => ($detail['@type'] ?? '') === 'type.googleapis.com/google.firebase.fcm.v1.FcmError'
                     && ($detail['errorCode'] ?? '') === 'UNREGISTERED');
