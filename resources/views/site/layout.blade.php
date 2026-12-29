@@ -191,6 +191,8 @@
             .app-ikone { gap: 5px; margin-left: 0; }
             nav.main a.app-ik { width: 30px; height: 30px; border-radius: 8px; }
             .app-ik svg { width: 17px; height: 17px; }
+            /* mobitel: Android + iPhone; web aplikacija je ovdje sama stranica */
+            .app-ikone .app-web { display: none; }
             nav.main .app-btn { margin-left: 0; padding: 6px 11px; font-size: .78rem; border-radius: 8px; white-space: nowrap; }
             .app-btn .dugo { display: none; }
             .app-btn .kratko { display: inline; }
@@ -291,7 +293,7 @@
                 <span class="app-ikone">
                     <a href="https://play.google.com/store/apps/details?id=com.kulinar.app" class="app-ik" rel="noopener" title="Aplikacija za Android (Google Play)" aria-label="Aplikacija za Android na Google Playu"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.65-.38l-1.86 3.22A11.4 11.4 0 0 0 12 8.08c-1.75 0-3.4.39-4.93 1.06L5.21 5.92a.38.38 0 0 0-.65.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg></a>
                     <a href="https://apps.apple.com/hr/app/kulinar-recepti-i-popis/id6850684504" class="app-ik" rel="noopener" title="Aplikacija za iPhone (App Store)" aria-label="Aplikacija za iPhone na App Storeu"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.37 12.8c-.02-2.3 1.88-3.4 1.97-3.46-1.07-1.57-2.74-1.78-3.33-1.8-1.42-.14-2.77.83-3.49.83-.72 0-1.83-.81-3.01-.79-1.55.02-2.98.9-3.78 2.29-1.61 2.8-.41 6.94 1.16 9.21.77 1.11 1.68 2.36 2.88 2.31 1.16-.05 1.6-.75 3-.75s1.79.75 3.01.72c1.25-.02 2.04-1.13 2.8-2.25.88-1.29 1.24-2.54 1.26-2.6-.03-.01-2.42-.93-2.47-3.71zM14.08 6.05c.64-.77 1.07-1.85.95-2.92-.92.04-2.03.61-2.69 1.38-.59.68-1.1 1.78-.97 2.83 1.03.08 2.07-.52 2.71-1.29z"/></svg></a>
-                    <a href="{{ route('moj-kulinar') }}" class="app-ik" title="Web aplikacija" aria-label="Web aplikacija"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm-9 9h18M12 3c2.5 2.4 3.8 5.4 3.8 9s-1.3 6.6-3.8 9c-2.5-2.4-3.8-5.4-3.8-9S9.5 5.4 12 3z"/></svg></a>
+                    <a href="{{ route('moj-kulinar') }}" class="app-ik app-web" title="Web aplikacija" aria-label="Web aplikacija"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zm-9 9h18M12 3c2.5 2.4 3.8 5.4 3.8 9s-1.3 6.6-3.8 9c-2.5-2.4-3.8-5.4-3.8-9S9.5 5.4 12 3z"/></svg></a>
                 </span>
             @endunless
             {{-- pretraga recepata: otvara traku ispod zaglavlja (i na mobitelu) --}}
