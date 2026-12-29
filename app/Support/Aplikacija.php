@@ -22,4 +22,21 @@ class Aplikacija
     {
         return self::da() && ! self::android();
     }
+
+    /**
+     * AdSense: na webu i u Android aplikaciji od 2.0.12 (Google Mobile Ads SDK, MobileAds.registerWebView).
+     * Starije Android verzije i iPhone aplikacija bez oglasa.
+     */
+    public static function oglasi(): bool
+    {
+        if (! self::da()) {
+            return true;
+        }
+        if (! self::android()) {
+            return false;
+        }
+        preg_match('~KulinarNative/(\d+(?:\.\d+)*)~', (string) request()->userAgent(), $m);
+
+        return isset($m[1]) && version_compare($m[1], '2.0.12', '>=');
+    }
 }

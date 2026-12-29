@@ -7,6 +7,8 @@
         android:enableOnBackInvokedCallback="true" android:usesCleartextTraffic="false"
         android:supportsRtl="true">
         <meta-data android:name="firebase_messaging_auto_init_enabled" android:value="false" />
+        <!-- WebView API for Ads: AdSense na kulinar.app, bez AdMob APPLICATION_ID -->
+        <meta-data android:name="com.google.android.gms.ads.INTEGRATION_MANAGER" android:value="webview" />
         <service android:name=".KulinarMessagingService" android:exported="false">
             <intent-filter><action android:name="com.google.firebase.MESSAGING_EVENT" /></intent-filter>
         </service>

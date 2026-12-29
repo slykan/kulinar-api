@@ -42,8 +42,8 @@ android {
         minSdk 26
         targetSdk 36
         // Flutter verzija na Play Storeu bila je 1.0.12 (13); WebView aplikacija nastavlja od 14.
-        versionCode 25
-        versionName '2.0.11'
+        versionCode 26
+        versionName '2.0.12'
     }
     buildFeatures { buildConfig true }
     compileOptions {
@@ -55,5 +55,7 @@ android {
 dependencies {
     implementation platform('com.google.firebase:firebase-bom:35.1.0')
     implementation 'com.google.firebase:firebase-messaging'
+    // AdSense u WebViewu: WebView API for Ads (MobileAds.registerWebView), bez AdMob jedinica
+    implementation 'com.google.android.gms:play-services-ads:25.6.0'
     testImplementation 'junit:junit:4.13.2'
 }

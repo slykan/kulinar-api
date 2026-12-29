@@ -104,7 +104,10 @@ public class MainActivity extends Activity {
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         settings.setUserAgentString(settings.getUserAgentString() + " KulinarNative/" + BuildConfig.VERSION_NAME + " Android");
         CookieManager.getInstance().setAcceptCookie(true);
-        CookieManager.getInstance().setAcceptThirdPartyCookies(web, false);
+        // AdSense (WebView API for Ads) treba kolačiće trećih strana i registraciju WebViewa.
+        CookieManager.getInstance().setAcceptThirdPartyCookies(web, true);
+        settings.setMediaPlaybackRequiresUserGesture(false);
+        com.google.android.gms.ads.MobileAds.registerWebView(web);
         WebView.setWebContentsDebuggingEnabled(BuildConfig.DEBUG);
 
         web.setWebChromeClient(new android.webkit.WebChromeClient() {
@@ -126,7 +129,16 @@ public class MainActivity extends Activity {
         web.setWebViewClient(new WebViewClient() {
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 Uri uri = request.getUrl();
-                if (!request.isForMainFrame()) return !NavigationPolicy.isInternal(uri.toString());
+                if (!request.isForMainFrame()) {
+                    // Oglasi su u iframeovima: https se smije učitati u okviru, klik na oglas otvara preglednik.
+                    String u = uri.toString();
+                    if (NavigationPolicy.isInternal(u)) return false;
+                    if (request.hasGesture() && NavigationPolicy.isAllowedExternal(u)) {
+                        openExternal(uri, "Nema aplikacije za otvaranje poveznice.");
+                        return true;
+                    }
+                    return !"https".equalsIgnoreCase(uri.getScheme());
+                }
                 if (NavigationPolicy.isPrintRequest(uri.toString())) {
                     printPage();
                     return true;
