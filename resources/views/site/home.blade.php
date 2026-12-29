@@ -21,7 +21,7 @@
                 <a href="/kalkulatori" class="btn">Kalkulatori →</a>
                 <a href="/recepti" class="btn ghost">Recepti zajednice ({{ $brojRecepata }})</a>
             </div>
-            @include('site._google-play', ['sirina' => 180, 'stil' => 'display:inline-block;margin-top:18px;'])
+            @include('site._trgovine', ['sirina' => 180, 'stil' => 'display:inline-block;margin-top:18px;'])
         </div>
         <div class="card" style="padding:24px;">
             <span class="pill" style="align-self:flex-start;">Primjer: 10 kg kobasica</span>
@@ -47,7 +47,7 @@
             <p>Sastojke recepta ubaci u popis jednim klikom, preračunate za tvoj broj osoba. Podijeli popis s ukućanima: svi vide isto, a kad netko doda ili kupi stavku, ostali dobiju obavijest na mobitel.@if (! \App\Support\Aplikacija::da()) U aplikaciji za Android popis možeš staviti i kao widget na početni zaslon.@elseif (\App\Support\Aplikacija::android()) Stavi popis i kao widget: dugo pritisni početni zaslon → Widgeti → Kulinar.@endif</p>
             <div class="novo-gumbi">
                 <a href="{{ route('moj-kulinar', ['tab' => 'popis']) }}" class="btn">Otvori popis za kupnju</a>
-                @include('site._google-play', ['sirina' => 140, 'stil' => 'display:inline-block;'])
+                @include('site._trgovine', ['sirina' => 140, 'stil' => 'display:inline-block;'])
             </div>
         </div>
     </div>

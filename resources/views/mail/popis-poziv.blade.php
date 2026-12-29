@@ -26,7 +26,7 @@
                 @else
                     <p style="margin:0 0 22px">Registriraj se besplatno <strong>ovim e-mailom</strong> (ili se prijavi Google računom s tim e-mailom) i popis će se odmah pojaviti u tvom Kulinaru.</p>
                     <a href="{{ $url }}" style="display:inline-block;background:#e85d04;color:#ffffff;text-decoration:none;font-weight:800;padding:13px 24px;border-radius:11px">Registriraj se</a>
-                    <p style="margin:22px 0 0;font-size:14px;color:#6b6259">Na mobitelu je najlakše s aplikacijom Kulinar: <a href="https://play.google.com/store/apps/details?id=com.kulinar.app" style="color:#e85d04">Google Play</a>. Uz aplikaciju možeš staviti i widget s popisom na početni zaslon.</p>
+                    <p style="margin:22px 0 0;font-size:14px;color:#6b6259">Na mobitelu je najlakše s aplikacijom Kulinar: <a href="https://play.google.com/store/apps/details?id=com.kulinar.app" style="color:#e85d04">Google Play</a> ili <a href="https://apps.apple.com/hr/app/kulinar-recepti-i-popis/id6850684504" style="color:#e85d04">App Store</a>. Uz aplikaciju za Android možeš staviti i widget s popisom na početni zaslon.</p>
                 @endif
                 <p style="margin:26px 0 0;font-size:13px;color:#8a8078">Ako ne poznaješ osobu koja te pozvala, slobodno zanemari ovaj e-mail.</p>
             </td></tr>

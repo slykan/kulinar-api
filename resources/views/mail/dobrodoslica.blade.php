@@ -83,7 +83,7 @@
                 <table role="presentation" cellpadding="0" cellspacing="0"><tr>
                     <td style="background:{{ $o }};border-radius:12px"><a href="{{ url('/') }}" style="display:inline-block;padding:14px 28px;color:#ffffff;font-size:16px;font-weight:800;text-decoration:none;{{ $font }}">Otvori Kulinar.app</a></td>
                 </tr></table>
-                <div style="color:#6b635a;font-size:13.5px;line-height:1.55;margin-top:16px">Kuhaš s mobitelom u ruci? <a href="https://play.google.com/store/apps/details?id=com.kulinar.app" style="color:{{ $o }};font-weight:700;text-decoration:none">Preuzmi aplikaciju za Android</a>, uz obavijesti o receptu tjedna.</div>
+                <div style="color:#6b635a;font-size:13.5px;line-height:1.55;margin-top:16px">Kuhaš s mobitelom u ruci? <a href="https://play.google.com/store/apps/details?id=com.kulinar.app" style="color:{{ $o }};font-weight:700;text-decoration:none">Preuzmi aplikaciju za Android</a> ili <a href="https://apps.apple.com/hr/app/kulinar-recepti-i-popis/id6850684504" style="color:{{ $o }};font-weight:700;text-decoration:none">za iPhone</a>, uz obavijesti o receptu tjedna.</div>
             </td></tr>
 
             {{-- podnožje --}}
