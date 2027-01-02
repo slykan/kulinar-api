@@ -8,6 +8,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.widget.RemoteViews;
 
@@ -59,7 +60,7 @@ public final class PopisWidget extends AppWidgetProvider {
             if (stavka <= 0) return;
             PendingResult r = goAsync();
             new Thread(() -> {
-                try { PopisApi.kupljeno(stavka); osvjezi(c); } finally { r.finish(); }
+                try { PopisApi.kupljeno(stavka); osvjeziIzravno(c, 0); } finally { r.finish(); }
             }).start();
         } else if (OSVJEZI.equals(a)) {
             osvjezi(c);
@@ -85,7 +86,51 @@ public final class PopisWidget extends AppWidgetProvider {
         m.notifyAppWidgetViewDataChanged(ids, R.id.w_k_mreza);
     }
 
-    static void nacrtaj(Context c, AppWidgetManager m, int id) {
+    /**
+     * Push s promjenom popisa: aplikacija sama povuče stavke i preda widgetu gotov popis (Android 12+, RemoteCollectionItems).
+     * Sustav ga pamti, pa se prikaže i kad launcher u tom trenutku ne učitava widget (ugašen ekran, druga aplikacija).
+     * Zove se s pozadinske niti; popisId 0 = svi widgeti. Bez mreže ili na starijem Androidu ostaje obično osvježavanje.
+     */
+    static void osvjeziIzravno(Context c, long popisId) {
+        if (Build.VERSION.SDK_INT < 31) { osvjezi(c); return; }
+        AppWidgetManager m = AppWidgetManager.getInstance(c);
+        int[] ids = m.getAppWidgetIds(new ComponentName(c, PopisWidget.class));
+        boolean ostali = false;
+        for (int id : ids) {
+            long p = popis(c, id);
+            if (popisId > 0 && p > 0 && p != popisId) continue;   // widget drugog popisa se nije promijenio
+            try {
+                if (kalendar(c, id)) {
+                    KalendarWidgetService.Tvornica t = new KalendarWidgetService.Tvornica(c, id);
+                    t.onDataSetChanged();
+                    if (!t.ucitano) { ostali = true; continue; }
+                    nacrtaj(c, m, id, stavke(t));
+                    t.zaglavlje();
+                } else {
+                    PopisWidgetService.Tvornica t = new PopisWidgetService.Tvornica(c, id);
+                    t.onDataSetChanged();
+                    if (!t.ucitano) { ostali = true; continue; }
+                    nacrtaj(c, m, id, stavke(t));
+                }
+            } catch (RuntimeException e) {
+                ostali = true;
+            }
+        }
+        if (ostali) osvjezi(c);
+    }
+
+    @android.annotation.TargetApi(31)
+    private static RemoteViews.RemoteCollectionItems stavke(android.widget.RemoteViewsService.RemoteViewsFactory t) {
+        RemoteViews.RemoteCollectionItems.Builder b = new RemoteViews.RemoteCollectionItems.Builder()
+            .setHasStableIds(t.hasStableIds()).setViewTypeCount(Math.max(1, t.getViewTypeCount()));
+        for (int i = 0; i < t.getCount(); i++) b.addItem(t.getItemId(i), t.getViewAt(i));
+        return b.build();
+    }
+
+    static void nacrtaj(Context c, AppWidgetManager m, int id) { nacrtaj(c, m, id, null); }
+
+    /** @param gotove stavke već učitane (osvjeziIzravno) ili null = učitava ih RemoteViewsService */
+    static void nacrtaj(Context c, AppWidgetManager m, int id, RemoteViews.RemoteCollectionItems gotove) {
         boolean kal = kalendar(c, id);
         RemoteViews v = new RemoteViews(c.getPackageName(), kal ? R.layout.widget_kalendar : R.layout.widget_popis);
         int p = pozadina(c, id), boja = POZADINE_BOJE[p], tekst = bojaTeksta(c, id);
@@ -98,12 +143,13 @@ public final class PopisWidget extends AppWidgetProvider {
         v.setTextViewText(R.id.w_naslov, naziv + "  ▾");
 
         if (kal) {
-            kalendarDio(c, v, id, tekst);
+            kalendarDio(c, v, id, tekst, gotove);
         } else {
             // lista stavki (RemoteViewsService); jedinstveni URI po widgetu da Android ne miješa adaptere
             Intent servis = new Intent(c, PopisWidgetService.class).putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id);
             servis.setData(Uri.parse("kulinar://widget/" + id));
-            v.setRemoteAdapter(R.id.w_lista, servis);
+            if (gotove != null && Build.VERSION.SDK_INT >= 31) v.setRemoteAdapter(R.id.w_lista, gotove);
+            else v.setRemoteAdapter(R.id.w_lista, servis);
             v.setEmptyView(R.id.w_lista, R.id.w_prazno);
 
             // dodir na stavku → broadcast KUPI (popunjava se id stavke)
@@ -132,7 +178,7 @@ public final class PopisWidget extends AppWidgetProvider {
     }
 
     /** Mjesec s ‹ ›, dani u tjednu i mreža dana (KalendarWidgetService); dodir na dan otvara PopisWidgetDan. */
-    private static void kalendarDio(Context c, RemoteViews v, int id, int tekst) {
+    private static void kalendarDio(Context c, RemoteViews v, int id, int tekst, RemoteViews.RemoteCollectionItems gotove) {
         v.setTextViewText(R.id.w_k_mjesec, KalendarWidgetService.naslovMjeseca(KalendarWidgetService.mjesec(c, id)));
         for (int t : new int[]{R.id.w_k_nazad, R.id.w_k_mjesec, R.id.w_k_naprijed}) v.setTextColor(t, tekst);
         for (int t : new int[]{R.id.w_k_d1, R.id.w_k_d2, R.id.w_k_d3, R.id.w_k_d4, R.id.w_k_d5, R.id.w_k_d6, R.id.w_k_d7})
@@ -143,7 +189,8 @@ public final class PopisWidget extends AppWidgetProvider {
 
         Intent servis = new Intent(c, KalendarWidgetService.class).putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id);
         servis.setData(Uri.parse("kulinar://widget-kalendar/" + id));
-        v.setRemoteAdapter(R.id.w_k_mreza, servis);
+        if (gotove != null && Build.VERSION.SDK_INT >= 31) v.setRemoteAdapter(R.id.w_k_mreza, gotove);
+        else v.setRemoteAdapter(R.id.w_k_mreza, servis);
 
         Intent dan = new Intent(c, PopisWidgetDan.class).putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);

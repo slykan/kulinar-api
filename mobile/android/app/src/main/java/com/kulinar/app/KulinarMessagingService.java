@@ -20,7 +20,11 @@ public final class KulinarMessagingService extends FirebaseMessagingService {
         String user = getSharedPreferences(NativePush.PREFERENCES, Context.MODE_PRIVATE).getString("user", "");
         if (user.isEmpty() || !user.equals(data.get("user_id"))) return;
         // promjena na zajedničkom popisu: widget odmah povuče nove stavke
-        if (data.containsKey("popis")) PopisWidget.osvjezi(this);
+        if (data.containsKey("popis")) {
+            long popis = 0;
+            try { popis = Long.parseLong(data.get("popis")); } catch (NumberFormatException ignored) {}
+            PopisWidget.osvjeziIzravno(this, popis);
+        }
         // tiha poruka (npr. sam si dodao stavku na webu): samo osvježi widget, bez obavijesti
         if ("1".equals(data.get("tiho"))) return;
         if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return;

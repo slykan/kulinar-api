@@ -42,7 +42,9 @@ public final class KalendarWidgetService extends RemoteViewsService {
         return String.format(Locale.ROOT, "%04d-%02d-%02d", d.get(Calendar.YEAR), d.get(Calendar.MONTH) + 1, d.get(Calendar.DAY_OF_MONTH));
     }
 
-    private static final class Tvornica implements RemoteViewsFactory {
+    static final class Tvornica implements RemoteViewsFactory {
+        /** true kad je zadnji onDataSetChanged dobio odgovor servera (za izravno osvježavanje iz pusha). */
+        boolean ucitano;
         private final Context c;
         private final int widget;
         private final List<String> dani = new ArrayList<>();          // Y-m-d svake ćelije
@@ -58,6 +60,7 @@ public final class KalendarWidgetService extends RemoteViewsService {
 
         @Override public void onDataSetChanged() {
             JSONObject d = PopisApi.podaci(PopisWidget.popis(c, widget));
+            ucitano = d != null;
             if (d != null) {
                 broj.clear(); prviSat.clear();
                 if (!d.optBoolean("prijavljen")) {
@@ -99,7 +102,12 @@ public final class KalendarWidgetService extends RemoteViewsService {
                 uMjesecu.add(dan.get(Calendar.MONTH) == mj);
                 dan.add(Calendar.DAY_OF_MONTH, 1);
             }
+            zaglavlje();
+        }
 
+        /** Naziv popisa i mjesec s brojem obaveza u zaglavlju widgeta. */
+        void zaglavlje() {
+            Calendar m = mjesec(c, widget);
             AppWidgetManager am = AppWidgetManager.getInstance(c);
             RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.widget_kalendar);
             v.setTextViewText(R.id.w_naslov, PopisWidget.prefs(c).getString("naziv_" + widget, "Popis") + "  ▾");

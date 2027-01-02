@@ -19,7 +19,9 @@ public final class PopisWidgetService extends RemoteViewsService {
         return new Tvornica(getApplicationContext(), intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, 0));
     }
 
-    private static final class Tvornica implements RemoteViewsFactory {
+    static final class Tvornica implements RemoteViewsFactory {
+        /** true kad je zadnji onDataSetChanged dobio odgovor servera (za izravno osvježavanje iz pusha). */
+        boolean ucitano;
         private final Context c;
         private final int widget;
         private final List<long[]> idovi = new ArrayList<>();
@@ -35,6 +37,7 @@ public final class PopisWidgetService extends RemoteViewsService {
 
         @Override public void onDataSetChanged() {
             JSONObject d = PopisApi.podaci(PopisWidget.popis(c, widget));
+            ucitano = d != null;
             if (d == null) return;   // nema mreže: ostavi zadnje stavke
             idovi.clear(); tekstovi.clear(); rokovi.clear(); stanja.clear();
             if (!d.optBoolean("prijavljen")) {
