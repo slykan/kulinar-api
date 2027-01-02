@@ -76,4 +76,8 @@ return [
     // 26.12.2026. — šaran na rašljama, perkelt od soma (migracija 2026_12_26_000002)
     'posts/recept-saran-na-rasljama.jpg' => ['autor' => 'Al Jazeera English', 'licenca' => 'CC BY-SA 2.0', 'licenca_url' => 'https://creativecommons.org/licenses/by-sa/2.0', 'izvor' => 'https://commons.wikimedia.org/wiki/File:Grilling_masgouf_-_Flickr_-_Al_Jazeera_English.jpg'],
     'posts/recept-perkelt-od-soma.jpg' => ['autor' => 'KajoC', 'licenca' => 'CC BY-SA 4.0', 'licenca_url' => 'https://creativecommons.org/licenses/by-sa/4.0', 'izvor' => 'https://commons.wikimedia.org/wiki/File:A_specialty_of_Baranja,_Croatia_cuisine,_fish_paprikash.jpg'],
+    // 02.01.2027. — lagani recepti nakon blagdana (migracija 2027_01_02_000002)
+    'posts/recept-zeleni-smoothie.jpg' => ['autor' => 'Kari Sullivan from Austin, TX', 'licenca' => 'CC BY 2.0', 'licenca_url' => 'https://creativecommons.org/licenses/by/2.0', 'izvor' => 'https://commons.wikimedia.org/wiki/File:Green_Smoothie_(3652108873).jpg'],
+    'posts/recept-juha-od-povrca-s-dumbirom.jpg' => ['autor' => 'Scott Teresi', 'licenca' => 'CC BY-SA 2.0', 'licenca_url' => 'https://creativecommons.org/licenses/by-sa/2.0', 'izvor' => 'https://commons.wikimedia.org/wiki/File:Simple_vegetable_soup_2009.jpg'],
+    'posts/recept-salata-od-cikle.jpg' => ['autor' => 'Wiki leylek', 'licenca' => 'CC BY 4.0', 'licenca_url' => 'https://creativecommons.org/licenses/by/4.0', 'izvor' => 'https://commons.wikimedia.org/wiki/File:Red_Beet_Salad_in_Turkey.jpg'],
 ];
