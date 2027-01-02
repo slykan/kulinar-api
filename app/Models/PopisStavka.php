@@ -29,10 +29,10 @@ class PopisStavka extends Model
         return $this->belongsTo(Post::class);
     }
 
-    /** Stavke s rokom prve (najraniji rok gore), zatim ostale redom dodavanja. */
+    /** Stavke s rokom prve (najraniji rok gore), zatim ostale od najnovije prema starijoj. */
     public function scopePoRoku(Builder $q): Builder
     {
-        return $q->orderByRaw('rok_datum IS NULL')->orderBy('rok_datum')->orderByRaw('rok_vrijeme IS NULL')->orderBy('rok_vrijeme')->orderBy('id');
+        return $q->orderByRaw('rok_datum IS NULL')->orderBy('rok_datum')->orderByRaw('rok_vrijeme IS NULL')->orderBy('rok_vrijeme')->orderByDesc('id');
     }
 
     /** Sat roka kao HH:MM ili null. */
