@@ -198,11 +198,12 @@ class SiteController extends Controller
         ]);
     }
 
-    /** Popisi recepata po oznaci (/recepti/ispod-500-kcal, /recepti/fitness, /recepti/zdravi-obroci). */
+    /** Popisi recepata po oznaci (/recepti/ispod-500-kcal, /recepti/fitness, /recepti/zdravi-obroci, /recepti/low-carb). */
     public const POPISI = [
         'ispod-500-kcal' => ['naslov' => 'Recepti ispod 500 kcal', 'opis' => 'Obroci s najviše 500 kcal po porciji, za mršavljenje i laganu večeru. Kalorije, bjelančevine, ugljikohidrati i masti izračunati su za svaku porciju.'],
         'fitness' => ['naslov' => 'Fitness recepti', 'opis' => 'Obroci s puno bjelančevina (barem 25 g) i najviše 600 kcal po porciji, za trening, rast mišića i sitost bez puno kalorija.'],
         'zdravi-obroci' => ['naslov' => 'Zdravi recepti i obroci', 'opis' => 'Lakši domaći recepti s više povrća, ribe i nemasnog mesa, s manje prženja i masnoće. Uz svaki recept su kalorije i makronutrijenti po porciji.'],
+        'low-carb' => ['naslov' => 'Low carb recepti', 'opis' => 'Obroci s najviše 20 g ugljikohidrata po porciji, za prehranu s malo ugljikohidrata (low carb, keto). Kalorije, bjelančevine, ugljikohidrati i masti izračunati su za svaku porciju.'],
     ];
 
     public function popis(Request $request, string $oznaka): View
@@ -424,6 +425,7 @@ class SiteController extends Controller
             [url('/recepti/ispod-500-kcal'), '0.8', '2026-12-19'],
             [url('/recepti/fitness'), '0.8', '2026-12-19'],
             [url('/recepti/zdravi-obroci'), '0.8', '2026-12-19'],
+            [url('/recepti/low-carb'), '0.8', '2027-01-02'],
         ];
         foreach (array_keys(self::KALKULATORI) as $k) {
             $urls[] = [url('/kalkulatori/'.$k), '0.9', null];

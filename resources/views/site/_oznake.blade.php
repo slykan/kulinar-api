@@ -1,4 +1,4 @@
-{{-- Oznake recepta (🔥 Ispod 500 kcal, 💪 Fitness, 🥗 Zdravo); $p = Post, $link = vode na popis --}}
+{{-- Oznake recepta (🔥 Ispod 500 kcal, 💪 Fitness, 🥗 Zdravo, 🥩 Low carb); $p = Post, $link = vode na popis --}}
 @php($ozn = $p->oznake())
 @if ($ozn)
     <div class="oznake">

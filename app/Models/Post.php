@@ -58,9 +58,10 @@ class Post extends Model
         'ispod-500-kcal' => ['🔥', 'Ispod 500 kcal'],
         'fitness' => ['💪', 'Fitness'],
         'zdravi-obroci' => ['🥗', 'Zdravo'],
+        'low-carb' => ['🥩', 'Low carb'],
     ];
 
-    /** Fitness: obrok s barem 25 g bjelančevina i najviše 600 kcal po porciji. */
+    /** Low carb: obrok s najviše 20 g ugljikohidrata po porciji. Fitness: obrok s barem 25 g bjelančevina i najviše 600 kcal po porciji. */
     public function oznake(): array
     {
         $o = [];
@@ -72,6 +73,9 @@ class Post extends Model
         }
         if ($this->zdravo) {
             $o[] = 'zdravi-obroci';
+        }
+        if ($this->poPorciji() && $this->obrok && $this->ugljikohidrati !== null && $this->ugljikohidrati <= 20) {
+            $o[] = 'low-carb';
         }
 
         return $o;
@@ -99,6 +103,7 @@ class Post extends Model
             'ispod-500-kcal' => $q->where('obrok', true)->where('nutri_po', 'porcija')->whereNotNull('kcal')->where('kcal', '<=', 500),
             'fitness' => $q->where('obrok', true)->where('nutri_po', 'porcija')->whereNotNull('kcal')->where('kcal', '<=', 600)->where('bjelancevine', '>=', 25),
             'zdravi-obroci' => $q->where('zdravo', true),
+            'low-carb' => $q->where('obrok', true)->where('nutri_po', 'porcija')->whereNotNull('ugljikohidrati')->where('ugljikohidrati', '<=', 20),
         };
     }
 

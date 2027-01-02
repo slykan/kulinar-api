@@ -129,6 +129,7 @@
         a.oznaka:hover { filter: brightness(1.2); }
         .oz-ispod-500-kcal { background: rgba(232,93,4,.16); color: #ff9a52; border-color: rgba(232,93,4,.4); }
         .oz-fitness { background: rgba(59,130,246,.16); color: #8db8ff; border-color: rgba(59,130,246,.4); }
+        .oz-low-carb { background: rgba(168,85,247,.15); color: #c9a2ff; border-color: rgba(168,85,247,.4); }
         .oz-zdravi-obroci { background: rgba(34,197,94,.14); color: #6ee29a; border-color: rgba(34,197,94,.38); }
         .kcal-cip { position: absolute; top: 10px; right: 10px; padding: 3px 10px; border-radius: 99px; background: rgba(15,15,15,.75); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); color: #fff; font-size: .78rem; font-weight: 800; }
         .autor-cip > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
